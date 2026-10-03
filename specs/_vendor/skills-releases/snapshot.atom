@@ -4,7 +4,7 @@
   <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/releases"/>
   <link type="application/atom+xml" rel="self" href="https://github.com/anthropics/skills/releases.atom"/>
   <title>Release notes from skills</title>
-  <updated>2026-09-24T09:21:56Z</updated>
+  <updated>2026-10-01T09:24:14Z</updated>
 </feed>
 
 <?xml version="1.0" encoding="UTF-8"?>
@@ -13,7 +13,79 @@
   <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commits/main"/>
   <link type="application/atom+xml" rel="self" href="https://github.com/anthropics/skills/commits/main.atom"/>
   <title>Recent Commits to skills:main</title>
-  <updated>2026-09-10T19:44:08Z</updated>
+  <updated>2026-09-29T02:20:03Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4</id>
+    <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commit/8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4"/>
+    <title>
+        Update claude-api skill: Claude Opus 5.5 default, Claude Sonnet 5.5, …
+    </title>
+    <updated>2026-09-29T02:20:03Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/122662504?s=30&amp;v=4"/>
+    <author>
+      <name>rlancemartin</name>
+      <uri>https://github.com/rlancemartin</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update claude-api skill: Claude Opus 5.5 default, Claude Sonnet 5.5, build-eval and hillclimb guides (#1930)
+
+* Update claude-api skill: Claude Opus 5.5 default, Claude Sonnet 5.5, build-eval and hillclimb guides
+
+- Make Claude Opus 5.5 (`claude-opus-5-5`) the default model across SKILL.md,
+  models.md, and every language&amp;#39;s examples, with Claude Opus 5 as the previous
+  Opus; add &amp;quot;Migrating to Claude Opus 5.5&amp;quot; to shared/model-migration.md
+- Add Claude Sonnet 5.5 (`claude-sonnet-5-5`) as the current Sonnet, with
+  Claude Sonnet 5 as the previous one, and update pricing, model-support
+  callouts, and platform availability to match
+- Add the build-eval and hillclimb flows under shared/evals/ (build-eval,
+  eval-hillclimb, cost-hillclimb, eval-audit), the report schema, the lite HTML
+  report builder, and the runner scaffold
+- Add the preserved-thinking-migration subcommand with its cause reference and
+  probe scripts, and note that drop_block can raise token usage
+- Update cost-optimize for preserved thinking and per-model cache rates, and
+  point cache misses at cache diagnostics
+- Default streaming client tools to eager_input_streaming; document model
+  access as a 404 and beta gating as a 400, not a 403
+- Recommend `ant apply` for version-controlled Managed Agents resources; fix
+  the thinking-binding default, Bedrock/Vertex header, and Managed Agents beta
+  headers
+- Use current-generation model ids in the Go, Java, and C# samples, and repoint
+  dead live-sources URLs
+
+* Update claude-api skill: drop references to files not shipped with the skill
+
+- Remove the pointer to an examples directory that is not part of the skill
+  from build-eval.md
+- Remove the notes about a prebuilt report viewer&amp;#39;s install source from
+  SKILL.md, build-eval.md, and eval-hillclimb.md; the lite report builder
+  remains the documented default
+- Trim pre-launch behavior history from the thinking-block replay note and
+  reword two &amp;quot;early-access&amp;quot; mentions in model-migration.md&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/33375500bcea98d610eb30ce10ac4e59b89c390d</id>
+    <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commit/33375500bcea98d610eb30ce10ac4e59b89c390d"/>
+    <title>
+        Update claude-api skill: link refusal billing to the docs (#1825)
+    </title>
+    <updated>2026-09-24T16:20:35Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/286490957?s=30&amp;v=4"/>
+    <author>
+      <name>cj-ant</name>
+      <uri>https://github.com/cj-ant</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update claude-api skill: link refusal billing to the docs (#1825)
+
+Point each refusal billing sentence at the &amp;quot;How refusals are billed&amp;quot;
+docs section instead of restating the rules in the skill.
+
+Also correct two claims to match that section: a refusal before any
+output counts against rate limits, and a mid-stream refusal bills
+input tokens as well as the output already streamed.&lt;/pre&gt;
+    </content>
+  </entry>
   <entry>
     <id>tag:github.com,2008:Grit::Commit/34040c9c568585f6929bedeaad110ad08f079624</id>
     <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commit/34040c9c568585f6929bedeaad110ad08f079624"/>
@@ -564,62 +636,6 @@ Trim the skill docs to the guidance that earns its place.&lt;/pre&gt;
   managed-agents docs (previously rewritten to live-sources.md pointers)
 - Restore Claude Platform on AWS provider taxonomy in SKILL.md, the
   migration-guide section, and live-sources rows&lt;/pre&gt;
-    </content>
-  </entry>
-  <entry>
-    <id>tag:github.com,2008:Grit::Commit/da20c92503b2e8ff1cf28ca81a0df4673debdbf7</id>
-    <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commit/da20c92503b2e8ff1cf28ca81a0df4673debdbf7"/>
-    <title>
-        Add Opus 4.8 migration guide and model updates to claude-api skill (#…
-    </title>
-    <updated>2026-05-29T02:02:26Z</updated>
-    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/122662504?s=30&amp;v=4"/>
-    <author>
-      <name>rlancemartin</name>
-      <uri>https://github.com/rlancemartin</uri>
-    </author>
-    <content type="html">
-      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Add Opus 4.8 migration guide and model updates to claude-api skill (#1216)
-
-* Add Managed Agents self-hosted sandboxes + mid-session agent updates + MCP tool-output offload to claude-api skill
-
-Self-hosted sandboxes: new shared/managed-agents-self-hosted-sandboxes.md for config:{type:&amp;quot;self_hosted&amp;quot;} — agent loop on Anthropic&amp;#39;s orchestration, tool execution on customer infra via outbound-polling worker. Covers EnvironmentWorker.run()/.run_one() (Py/TS), ant beta:worker poll/run, mid-level work.poller()/WorkPoller (Py/TS/Go only; Go has no auto_stop opt-out), AgentToolContext/beta_agent_toolset/tool_runner(), monitoring (environments.work.stats/stop — x-api-key, call from outside worker host), runtime deps, cloud-vs-self_hosted delta table, credentials, security ownership split. Cross-refs in environments.md, overview.md (Reading Guide + rewrote cloud-only pitfall), api-reference.md (SDK row + naming-quirks + schema + work REST rows), tools.md (Who-runs-it carve-out), onboarding.md, live-sources.md.
-
-Mid-session agent updates: sessions.update(session_id, agent={tools, mcp_servers}, vault_ids=[...]) — session-local override (doesn&amp;#39;t bump agent version), full-replacement semantics, session must be idle. New core.md section + pointers in tools.md, api-reference.md (UpdateSession row), overview.md.
-
-Large MCP tool outputs → files: &amp;gt;100K tokens → automatic offload to sandbox file; agent gets truncated preview + path. Plus: invalid vault credentials don&amp;#39;t block sessions.create() — session.error event fires, auth retries on next idle→running. Both in tools.md.
-
-* Point ant CLI install ref to live-sources.md (OSS has no anthropic-cli.md)
-
-* Add Opus 4.8 model migration guide to claude-api skill
-
-* Add prescriptive tool-description guidance for Opus 4.8 to claude-api skill&lt;/pre&gt;
-    </content>
-  </entry>
-  <entry>
-    <id>tag:github.com,2008:Grit::Commit/690f15cac7f7b4c055c5ab109c79ed9259934081</id>
-    <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commit/690f15cac7f7b4c055c5ab109c79ed9259934081"/>
-    <title>
-        Add CMA claude-api skill updates (#1164)
-    </title>
-    <updated>2026-05-19T14:11:06Z</updated>
-    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/122662504?s=30&amp;v=4"/>
-    <author>
-      <name>rlancemartin</name>
-      <uri>https://github.com/rlancemartin</uri>
-    </author>
-    <content type="html">
-      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Add CMA claude-api skill updates (#1164)
-
-* Add Managed Agents self-hosted sandboxes + mid-session agent updates + MCP tool-output offload to claude-api skill
-
-Self-hosted sandboxes: new shared/managed-agents-self-hosted-sandboxes.md for config:{type:&amp;quot;self_hosted&amp;quot;} — agent loop on Anthropic&amp;#39;s orchestration, tool execution on customer infra via outbound-polling worker. Covers EnvironmentWorker.run()/.run_one() (Py/TS), ant beta:worker poll/run, mid-level work.poller()/WorkPoller (Py/TS/Go only; Go has no auto_stop opt-out), AgentToolContext/beta_agent_toolset/tool_runner(), monitoring (environments.work.stats/stop — x-api-key, call from outside worker host), runtime deps, cloud-vs-self_hosted delta table, credentials, security ownership split. Cross-refs in environments.md, overview.md (Reading Guide + rewrote cloud-only pitfall), api-reference.md (SDK row + naming-quirks + schema + work REST rows), tools.md (Who-runs-it carve-out), onboarding.md, live-sources.md.
-
-Mid-session agent updates: sessions.update(session_id, agent={tools, mcp_servers}, vault_ids=[...]) — session-local override (doesn&amp;#39;t bump agent version), full-replacement semantics, session must be idle. New core.md section + pointers in tools.md, api-reference.md (UpdateSession row), overview.md.
-
-Large MCP tool outputs → files: &amp;gt;100K tokens → automatic offload to sandbox file; agent gets truncated preview + path. Plus: invalid vault credentials don&amp;#39;t block sessions.create() — session.error event fires, auth retries on next idle→running. Both in tools.md.
-
-* Point ant CLI install ref to live-sources.md (OSS has no anthropic-cli.md)&lt;/pre&gt;
     </content>
   </entry>
 </feed>
