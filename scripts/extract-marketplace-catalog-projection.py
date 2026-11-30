@@ -345,6 +345,23 @@ def _extract_current_reference_doc(lines: list[str]) -> dict[str, Any]:
     inheritance = _current_anchor(entries, "an entry also accepts every", "manifest inheritance")
     if "directory listing fields" not in inheritance or "plugin.json" not in inheritance:
         _refuse("manifest inheritance/exclusion reference missing")
+    # The entry table is intentionally partial. Keep fields explicitly named in
+    # the combination rules separate from fields whose type the table specifies.
+    prose_fields: set[str] = set()
+    if "#entry-and-plugin-json" in inheritance:
+        combination = _current_section(entries, "### How an entry combines with plugin.json", ("## ", "### "))
+        for marker, start, end in (
+            ("Both the entry and the plugin", "the display fields ", ". "),
+            ("**No `plugin.json`**", "including [", "]("),
+            ("**`plugin.json` present**", "six component fields, ", ", are combined"),
+        ):
+            line = _current_anchor(combination, marker, "entry field precedence")
+            _, found, rest = line.partition(start)
+            listing, closed, _ = rest.partition(end)
+            names = _BACKTICK.findall(listing)
+            if not found or not closed or not re.fullmatch(r"`[A-Za-z][A-Za-z0-9]*`(?:, (?:and )?`[A-Za-z][A-Za-z0-9]*`)*", listing):
+                _refuse("unrecognized entry field list in precedence rules")
+            prose_fields.update(names)
     strict = _current_section(entries, _STRICT_SUB, ("## ", "### "))
     _current_anchor(strict, "`strict: true`, the default", "strict default")
     if (
@@ -441,6 +458,7 @@ def _extract_current_reference_doc(lines: list[str]) -> dict[str, Any]:
         "owner_fields": owner,
         "plugin_entry": {
             "fields": fields,
+            "fields_named_in_precedence_rules": sorted(prose_fields),
             "manifest_passthrough_documented": True,
             "manifest_passthrough_reference": inheritance,
             "marketplace_specific_fields": None,
@@ -769,7 +787,7 @@ def build_projection(vendor_dir: str, reference_doc_path: str | None = None) -> 
 
     documented_top_parents = {f.split(".", 1)[0] for f in top}
     sample_facts["top_level_keys_not_documented"] = sorted(observed_top - documented_top_parents)
-    sample_facts["entry_fields_not_documented"] = sorted(observed_entry - set(entry_fields))
+    sample_facts["entry_fields_not_documented"] = sorted(observed_entry - set(entry_fields) - set(doc["plugin_entry"].get("fields_named_in_precedence_rules", [])))
     object_types = doc["sources"]["object_types"]
     sample_facts["object_source_types_outside_documented"] = sorted(
         set(sample_facts["object_source_types_observed"]) - set(object_types)
@@ -901,10 +919,7 @@ KERNEL_EXPECTATIONS = {
     "source_unmodeled": True,  # kernel requires `source` on items but gives it no schema (no forms/types)
 }
 
-# The expected finding sets for the CURRENT capture (plugin-marketplaces.md @
-# sha 1f37e87f… + the official catalog @ eb1510e1). A re-capture that shifts
-# either set fails the self-test loud; a human reconciles (and only a human
-# ever promotes anything into the kernel).
+# Exact findings for the reference pinned by vendor-meta.json and the independently pinned samples.
 EXPECTED_AGREEMENTS = [
     "top-level-required-exact-name-owner-plugins-both-sides",
     "owner-shape-inner-name-required-email-optional-both-sides",
@@ -925,11 +940,12 @@ EXPECTED_AGREEMENTS = [
 EXPECTED_DIVERGENCES = [
     "owner-shape:doc-optional-owner-fields-not-in-kernel:url",
     "plugins-min-items:kernel-requires-minItems-1;doc-states-no-minimum",
-    "doc-top-level-optional-fields-not-in-kernel:$schema,allowCrossMarketplaceDependenciesOn,description,renames,version",
-    "doc-plugin-entry-optional-fields-not-in-kernel:agents,author,category,commands,defaultEnabled,description,"
-    "displayName,homepage,hooks,keywords,license,lspServers,mcpServers,metadata,relevance,repository,skills,strict,tags,version",
+    "doc-top-level-optional-fields-not-in-kernel:$schema,allowCrossMarketplaceDependenciesOn,description,forceRemoveDeletedPlugins,renames,version",
+    "doc-plugin-entry-optional-fields-not-in-kernel:agents,author,category,channels,commands,defaultEnabled,dependencies,description,"
+    "displayName,engines,headers,headersHelper,homepage,hooks,keywords,license,lspServers,mcpServers,metadata,outputStyles,relevance,"
+    "repository,skills,strict,tags,themes,userConfig,version",
     "source-forms:doc-documents-relative-path-string-plus-6-object-types;kernel-leaves-source-unmodeled",
-    "name-constraints:kernel-adds-maxLength-64-and-kebab-regex;doc-prose-kebab-case-plus-17-reserved-names-not-encoded",
+    "name-constraints:kernel-adds-maxLength-64-and-kebab-regex;doc-prose-kebab-case-plus-19-reserved-names-not-encoded",
     "samples:tolerances-outside-documented-surface:github:commit,url:path,plugin-name:wordpress.com",
 ]
 
@@ -995,7 +1011,9 @@ def kernel_cross_check(projection: dict[str, Any]) -> tuple[list[str], list[str]
     if doc_top_only:
         divergences.append("doc-top-level-optional-fields-not-in-kernel:" + ",".join(doc_top_only))
 
-    entry_only = sorted(set(f for f, e in entry_fields.items() if not e["required"]) - set(k["plugin_item_properties"]))
+    optional = {f for f, e in entry_fields.items() if not e["required"]}
+    optional.update(projection["plugin_entry"].get("fields_named_in_precedence_rules", []))
+    entry_only = sorted(optional - set(k["plugin_item_properties"]))
     if entry_only:
         divergences.append("doc-plugin-entry-optional-fields-not-in-kernel:" + ",".join(entry_only))
 
@@ -1312,14 +1330,16 @@ def cmd_self_test(vendor_dir: str) -> int:
     top = projection["catalog"]["top_level_fields"]
     entry_fields = projection["plugin_entry"]["fields"]
     samples = projection["samples"]
-    check("real capture: 9 documented top-level fields (3 required)", len(top) == 9 and len([f for f, e in top.items() if e["required"]]) == 3)
-    check("real capture: 17 reserved marketplace names", len(projection["catalog"]["reserved_names"]) == 17)
+    check("real capture: 12 documented top-level table rows (3 required)", len(top) == 12 and len([f for f, e in top.items() if e["required"]]) == 3)
+    check("real capture: 19 reserved marketplace names", len(projection["catalog"]["reserved_names"]) == 19)
     check(
-        "real capture: 22 documented plugin-entry fields (2 required, 14 standard-metadata, 6 component-config)",
-        len(entry_fields) == 22
-        and len([f for f, e in entry_fields.items() if e["required"]]) == 2
-        and len([f for f, e in entry_fields.items() if e["scope"] == "standard-metadata"]) == 14
-        and len([f for f, e in entry_fields.items() if e["scope"] == "component-config"]) == 6,
+        "real capture: 15 entry table fields; manifest passthrough and precedence are explicit",
+        len(entry_fields) == 15
+        and sorted(f for f, e in entry_fields.items() if e["required"]) == ["name", "source"]
+        and projection["plugin_entry"]["manifest_passthrough_documented"]
+        and set(projection["plugin_entry"]["fields_named_in_precedence_rules"])
+        == {"commands", "agents", "skills", "hooks", "outputStyles", "themes", "mcpServers", "lspServers", "userConfig", "channels",
+            "displayName", "description", "author", "homepage", "repository", "license", "keywords"},
     )
     check(
         "real capture: 7 source forms with sha-beats-ref + strict default true",

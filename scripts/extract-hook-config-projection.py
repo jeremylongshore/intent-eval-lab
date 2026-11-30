@@ -557,10 +557,7 @@ KERNEL_EXPECTATIONS = {
     "matcher_min_length": 1,  # kernel requires an explicit non-empty matcher
 }
 
-# The expected finding sets for the CURRENT capture (hooks.md @ sha 94e33cf5…, re-vendored 2026-10-01,
-# + 4 claude-plugins-official samples @ eb1510e1). A re-capture that shifts
-# either set fails the self-test loud; a human reconciles (and only a human
-# ever promotes anything into the kernel).
+# Exact findings for the reference pinned by vendor-meta.json and the independently pinned samples.
 EXPECTED_AGREEMENTS = [
     "type-enum-exact-5-handler-kinds",
     "command-required-for-command-handlers-both-sides",
@@ -569,11 +566,11 @@ EXPECTED_AGREEMENTS = [
 EXPECTED_DIVERGENCES = [
     # Since the 2026-10-01 re-vendor: three documented events the kernel's closed
     # enum (30 values) rejects. A kernel fold, tracked separately; never fixed here.
-    "event-enum:doc-events-kernel-rejects:DirectoryAdded,PostModelSwitch,PreModelSwitch",
+    "event-enum:doc-events-kernel-rejects:DirectoryAdded,PostModelSwitch,PreModelSwitch,PreSkillShellCommand",
     "shape:kernel-flattens-3-level-nesting-to-single-hook-entry-carrying-event-and-matcher",
     "matcher:doc-allows-omit-empty-star-match-all;kernel-requires-explicit-non-empty",
     "doc-handler-fields-not-in-kernel:allowedEnvVars,args,async,asyncRewake,headers,if,"
-    "input,model,once,prompt,server,shell,statusMessage,timeout,tool,url",
+    "input,model,onFailure,once,prompt,server,shell,statusMessage,timeout,tool,url",
     "kernel-only-fields-not-documented-upstream:metadata",
     "per-type-required-fields:kernel-models-command-handler-only;unmodeled-required:prompt,server,tool,url",
     "samples:handler-fields-outside-documented-set:rewakeMessage,rewakeSummary",
@@ -869,10 +866,10 @@ def cmd_self_test(vendor_dir: str) -> int:
     check("committed projection is fresh (--check)", cmd_check(vendor_dir) == 0)
     projection = build_projection(vendor_dir)
     fields = projection["handler_fields"]
-    check("real capture: 33 documented lifecycle events", projection["events"]["count"] == 33)
+    check("real capture: 34 documented lifecycle events", projection["events"]["count"] == 34)
     check(
-        "real capture: 18 documented handler fields (6 required)",
-        len(fields) == 18 and len([f for f, e in fields.items() if e["required"]]) == 6,
+        "real capture: 19 documented handler fields (6 required)",
+        len(fields) == 19 and fields["onFailure"]["scope"] == "mcp_tool" and len([f for f, e in fields.items() if e["required"]]) == 6,
     )
     check(
         "real capture: provenance rule — rewake fields observed-in-samples only",

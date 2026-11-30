@@ -15,6 +15,11 @@
   "contract": "agent-definition",
   "frontmatter": {
     "fields": {
+      "autoCompactWindow": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented"
+      },
       "background": {
         "observed_in_samples": false,
         "required": false,
@@ -205,5 +210,5 @@
       "tools"
     ]
   },
-  "spec_version": "unversioned-2026-09-30"
+  "spec_version": "unversioned-2026-11-29"
 }
