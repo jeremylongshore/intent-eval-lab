@@ -230,7 +230,7 @@
     "specs/snapshots/.sha/skills-releases.sha": "698ed71afca22f55068c34b7d92ea5b6551f6bd4ce8a126a5b1b4c68de349668",
     "specs/snapshots/.sha/sub-agents.sha": "d08046caa2909005cf6e348c4222ff9c6a3807780e114d7c7d2e465164eb74cf",
     "specs/snapshots/.state.json": "254cc778a529a43f330eba6da5efa4fe7e5901cb4ff6f138b20a9c0c2beb6250",
-    "specs/upstream-surface-registry.v1.json": "b62095d44e1499c8c440ebaf8c116b6c958646d586360b6035b1fa274f8ebf85"
+    "specs/upstream-surface-registry.v1.json": "bdf5f4d516328c1ca1ce93a21bb72df7f1b366d5d96d47b3cee950d590af2146"
   },
   "lineage": {
     "convergence_triggers_fired": 0,
