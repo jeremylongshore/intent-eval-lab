@@ -564,8 +564,8 @@ EXPECTED_AGREEMENTS = [
     "samples-corroborate:events-and-types-within-documented-enums",
 ]
 EXPECTED_DIVERGENCES = [
-    # Since the 2026-10-01 re-vendor: three documented events the kernel's closed
-    # enum (30 values) rejects. A kernel fold, tracked separately; never fixed here.
+    # The reference includes additional events beyond the kernel's closed enum.
+    # Changes to the kernel are tracked separately.
     "event-enum:doc-events-kernel-rejects:DirectoryAdded,PostModelSwitch,PreModelSwitch,PreSkillShellCommand",
     "shape:kernel-flattens-3-level-nesting-to-single-hook-entry-carrying-event-and-matcher",
     "matcher:doc-allows-omit-empty-star-match-all;kernel-requires-explicit-non-empty",
