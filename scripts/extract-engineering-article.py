@@ -21,7 +21,8 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 
 def carousel_class(attrs: dict[str, str | None], suffix: str) -> bool:
     return any(
-        token.startswith("HeroCarousel-") and token.endswith("__" + suffix)
+        (token.startswith("HeroCarousel-") and token.endswith("__" + suffix))
+        or re.fullmatch(r"_[A-Za-z0-9]{6}_" + re.escape(suffix), token) is not None
         for token in (attrs.get("class") or "").split()
     )
 
