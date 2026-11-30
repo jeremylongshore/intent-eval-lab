@@ -11,14 +11,262 @@
   },
   "contract": "plugin-manifest",
   "manifest": {
-    "complete_schema_example_fields": [
+    "complete_schema_example_fields": [],
+    "fields": {
+      "$schema": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "agents": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, or array of paths"
+      },
+      "author": {
+        "observed_in_samples": true,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Object"
+      },
+      "channels": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Array of objects"
+      },
+      "commands": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, array of paths, or object"
+      },
+      "defaultEnabled": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Boolean"
+      },
+      "dependencies": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Array of strings or objects"
+      },
+      "description": {
+        "observed_in_samples": true,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "displayName": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "documentationUrl": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "engines": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Object"
+      },
+      "experimental": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Object"
+      },
+      "experimental.evals": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, or array of paths"
+      },
+      "experimental.monitors": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, or inline array"
+      },
+      "experimental.themes": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, or array of paths"
+      },
+      "homepage": {
+        "observed_in_samples": true,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "hooks": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, object, or array of either"
+      },
+      "icon": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "keywords": {
+        "observed_in_samples": true,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Array of strings"
+      },
+      "license": {
+        "observed_in_samples": true,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "lspServers": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, object, or array of either"
+      },
+      "mcpServers": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, object, or array of either"
+      },
+      "metadata": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Object"
+      },
+      "name": {
+        "observed_in_samples": true,
+        "required": true,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "network": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Object"
+      },
+      "outputStyles": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, or array of paths"
+      },
+      "privacyPolicyUrl": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "repository": {
+        "observed_in_samples": true,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "skills": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, or array of paths"
+      },
+      "supportUrl": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "termsOfServiceUrl": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "types": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path"
+      },
+      "userConfig": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Object"
+      },
+      "version": {
+        "observed_in_samples": true,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "String"
+      },
+      "workflows": {
+        "observed_in_samples": false,
+        "required": false,
+        "source": "documented",
+        "table": "fields",
+        "type": "Path, or array of paths"
+      }
+    },
+    "manifest_example_fields": [
       "agents",
       "author",
       "commands",
+      "defaultEnabled",
       "dependencies",
       "description",
       "displayName",
-      "experimental.evals",
       "experimental.monitors",
       "experimental.themes",
       "homepage",
@@ -32,201 +280,15 @@
       "outputStyles",
       "repository",
       "skills",
+      "userConfig",
       "version"
     ],
-    "fields": {
-      "$schema": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "string"
-      },
-      "agents": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array"
-      },
-      "author": {
-        "observed_in_samples": true,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "object"
-      },
-      "channels": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "array"
-      },
-      "commands": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array"
-      },
-      "defaultEnabled": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "boolean"
-      },
-      "dependencies": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "array"
-      },
-      "description": {
-        "observed_in_samples": true,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "string"
-      },
-      "displayName": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "string"
-      },
-      "experimental.evals": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array"
-      },
-      "experimental.monitors": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array"
-      },
-      "experimental.themes": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array"
-      },
-      "homepage": {
-        "observed_in_samples": true,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "string"
-      },
-      "hooks": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array|object"
-      },
-      "keywords": {
-        "observed_in_samples": true,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "array"
-      },
-      "license": {
-        "observed_in_samples": true,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "string"
-      },
-      "lspServers": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array|object"
-      },
-      "mcpServers": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array|object"
-      },
-      "metadata": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "object"
-      },
-      "name": {
-        "observed_in_samples": true,
-        "required": true,
-        "source": "documented",
-        "table": "required",
-        "type": "string"
-      },
-      "outputStyles": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array"
-      },
-      "repository": {
-        "observed_in_samples": true,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "string"
-      },
-      "skills": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array"
-      },
-      "userConfig": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "object"
-      },
-      "version": {
-        "observed_in_samples": true,
-        "required": false,
-        "source": "documented",
-        "table": "metadata",
-        "type": "string"
-      },
-      "workflows": {
-        "observed_in_samples": false,
-        "required": false,
-        "source": "documented",
-        "table": "component-path",
-        "type": "string|array"
-      }
-    },
     "manifest_optional": true,
     "name_kebab_case_prose": true,
     "name_only_required": true,
     "unrecognized_top_level_ignored": true,
     "wrong_type_fails": true,
-    "wrong_type_ignored_fields": [
-      "experimental",
-      "metadata"
-    ]
+    "wrong_type_ignored_fields": []
   },
   "projection_version": "spec-projection/v1",
   "samples": {
@@ -258,5 +320,5 @@
       "version"
     ]
   },
-  "spec_version": "unversioned-2026-09-23"
+  "spec_version": "unversioned-2026-11-28"
 }
