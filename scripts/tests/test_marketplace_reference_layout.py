@@ -228,7 +228,9 @@ def test_fenced_subsection_decoy_does_not_override_visible_anchor(tmp_path, head
     assert extract(tmp_path, decoy + original) == extract(tmp_path, original)
 
 
-@pytest.mark.parametrize("category", ["Official marketplace names", "Community marketplace names", "Plugin directory names"])
+@pytest.mark.parametrize(
+    "category", ["Official marketplace names", "Community marketplace names", "Plugin directory names"]
+)
 def test_repeated_reserved_rule_category_refuses_even_with_one_heading(tmp_path, category):
     text = reference()
     line = next(line for line in text.splitlines() if line.startswith(f"* **{category}**:"))
@@ -259,4 +261,47 @@ def test_tilde_fenced_requiredness_cannot_supply_normative_prose(tmp_path):
     text = reference().replace("`name` and `source` are required.", "~~~text\n`name` and `source` are required.\n~~~")
     with pytest.raises(SystemExit) as exc:
         extract(tmp_path, text)
+    assert exc.value.code == 2
+
+
+def precedence_reference():
+    link = "[How an entry combines with plugin.json](#entry-and-plugin-json)"
+    rules = """### How an entry combines with plugin.json
+Both the entry and the plugin use the display fields `alpha`, and `beta`. Fixture display.
+* **No `plugin.json`**: use extra fields, including [`gamma`, and `delta`](fixture).
+* **`plugin.json` present**: six component fields, `a`, `b`, `c`, `d`, `e`, and `f`, are combined.
+"""
+    return (
+        reference()
+        .replace("field](fixture).", f"field](fixture). See {link}.")
+        .replace("### Strict mode", rules + "### Strict mode")
+    )
+
+
+def test_precedence_lists_contribute_only_explicit_fields(tmp_path):
+    result = extract(tmp_path, precedence_reference())
+    assert result["plugin_entry"]["fields_named_in_precedence_rules"] == sorted(
+        ["alpha", "beta", "gamma", "delta", "a", "b", "c", "d", "e", "f"]
+    )
+    assert extract(tmp_path, reference())["plugin_entry"]["fields_named_in_precedence_rules"] == []
+
+
+@pytest.mark.parametrize(
+    "marker", ["Both the entry and the plugin", "**No `plugin.json`**", "**`plugin.json` present**"]
+)
+@pytest.mark.parametrize("copies", [0, 2])
+def test_precedence_markers_must_be_unique(tmp_path, marker, copies):
+    doc = precedence_reference()
+    line = next(line for line in doc.splitlines(keepends=True) if marker in line)
+    with pytest.raises(SystemExit) as exc:
+        extract(tmp_path, doc.replace(line, line * copies))
+    assert exc.value.code == 2
+
+
+@pytest.mark.parametrize(
+    "old,new", [("(#entry-and-plugin-json)", "(#renamed)"), ("`alpha`, and `beta`", "`alpha`, or maybe beta")]
+)
+def test_unrecognized_precedence_structure_refuses(tmp_path, old, new):
+    with pytest.raises(SystemExit) as exc:
+        extract(tmp_path, precedence_reference().replace(old, new))
     assert exc.value.code == 2

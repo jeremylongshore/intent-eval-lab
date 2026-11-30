@@ -348,8 +348,15 @@ def _extract_current_reference_doc(lines: list[str]) -> dict[str, Any]:
     # The entry table is intentionally partial. Keep fields explicitly named in
     # the combination rules separate from fields whose type the table specifies.
     prose_fields: set[str] = set()
-    if "#entry-and-plugin-json" in inheritance:
-        combination = _current_section(entries, "### How an entry combines with plugin.json", ("## ", "### "))
+    heading = "### How an entry combines with plugin.json"
+    has_heading = any(
+        line.strip() == heading for line, fenced in zip(entries, _fence_mask(entries), strict=True) if not fenced
+    )
+    link = "[How an entry combines with plugin.json](#entry-and-plugin-json)"
+    if has_heading or "How an entry combines with plugin.json" in inheritance or "#entry-and-plugin-json" in inheritance:
+        if link not in inheritance:
+            _refuse("entry field precedence section link missing or changed")
+        combination = _current_section(entries, heading, ("## ", "### "))
         for marker, start, end in (
             ("Both the entry and the plugin", "the display fields ", ". "),
             ("**No `plugin.json`**", "including [", "]("),
