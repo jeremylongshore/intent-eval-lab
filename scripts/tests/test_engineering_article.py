@@ -53,13 +53,24 @@ def test_legacy_nonempty_sentinel_keeps_exact_hash_bytes():
 
 
 def test_actual_frozen_capture_preserves_original_baseline():
-    body = (ROOT / "specs/_vendor/anthropic-engineering/snapshot.html").read_text()
-    expected = re.search(r'href="/engineering/[a-z0-9-]+"', body).group() + "\n"
+    body = (ROOT / "archive/raw/anthropic-engineering/20260929T092310Z.body").read_text()
     result = run(body)
     assert result.returncode == 0, result.stderr
-    assert result.stdout == expected
-    baseline = (ROOT / "specs/snapshots/.sha/anthropic-engineering.sha").read_text().strip()
-    assert hashlib.sha256(result.stdout.encode()).hexdigest() == baseline
+    assert result.stdout == 'href="/engineering/how-we-contain-claude"\n'
+    assert (
+        hashlib.sha256(result.stdout.encode()).hexdigest()
+        == "f99507064aeba1e13c4ff77d3b1d84a9f74a575bbeb088038dbaa505a31ae70f"
+    )
+
+
+def test_archived_compact_css_carousel_and_current_promoted_index():
+    body = (ROOT / "archive/raw/anthropic-engineering/20261126T185649Z.body").read_text()
+    result = run(body)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout == 'href="/research/components-of-agent-memory"\n'
+    current = run((ROOT / "specs/_vendor/anthropic-engineering/snapshot.html").read_text())
+    assert current.returncode == 0, current.stderr
+    assert re.fullmatch(r'href="/(?:engineering|research)/[A-Za-z0-9-]+"\n', current.stdout)
 
 
 def test_capture_shape_requires_index_identity_and_supports_both_path_layouts():
