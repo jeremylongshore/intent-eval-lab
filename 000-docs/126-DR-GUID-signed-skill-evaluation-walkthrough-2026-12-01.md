@@ -74,9 +74,13 @@ raw="$lab/evidence/signed-skill-walkthrough"
 signed="$raw"
 ```
 
-With either source, inspect the five case/criterion pairs and the promotion assessment.
+With either source, first verify the preserved grader result and signing manifest
+against their hashes from the checked producer archives. The grader result
+contains 20,065 bytes. The producer manifest covers the signed-row set.
 
 ```bash
+echo "32958c95e5df0a51b522dd85adab275bf7327c30379d878848b518fb04fb540d  $raw/audit-tests.result.json" | sha256sum -c -
+echo "a8be08738fcec392cf8a5983b14398b362d972647102b8ddc932825d2ad1c3fc  $signed/signed-row-provenance.json" | sha256sum -c -
 jq -r '.["MiniMax-M3"].criterion_results[] | [.test_case_id,.criterion_id,.verdict] | @tsv' \
   "$raw/audit-tests.result.json"
 jq '.["MiniMax-M3"].promotion | {thresholds,regression,promotion_eligible}' \
