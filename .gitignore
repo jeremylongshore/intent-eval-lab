@@ -120,3 +120,9 @@ credentials/
 # public corpus exists. Local residue (a person-name list and brain-derived
 # candidate docs) must never be committed to this public repo.
 evals/bbb-seed-v1/
+
+# Frozen audit-tests evidence from J-Rig production run 46584384876 (guide 126).
+!evidence/signed-skill-walkthrough/audit-tests.result.json
+!evidence/signed-skill-walkthrough/evidence-payload-11.json
+!evidence/signed-skill-walkthrough/evidence-payload-11.signed-rows.json
+!evidence/signed-skill-walkthrough/signed-row-provenance.json

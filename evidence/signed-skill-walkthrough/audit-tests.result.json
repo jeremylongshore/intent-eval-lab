@@ -1,0 +1,683 @@
+{
+  "MiniMax-M3": {
+    "provider": "minimax",
+    "model": "MiniMax-M3",
+    "judge_provider": "minimax",
+    "judge_model": "MiniMax-M3",
+    "ground_truth": true,
+    "pkgReport": {
+      "skill_name": "audit-tests",
+      "timestamp": "2026-12-01T07:11:10.175Z",
+      "results": [
+        {
+          "id": "pkg:skill-md-exists",
+          "description": "SKILL.md file exists in package",
+          "severity": "pass",
+          "message": "SKILL.md found"
+        },
+        {
+          "id": "pkg:skill-md-parses",
+          "description": "SKILL.md frontmatter parses successfully",
+          "severity": "pass",
+          "message": "SKILL.md parsed successfully"
+        },
+        {
+          "id": "pkg:name-present",
+          "description": "Skill name is present",
+          "severity": "pass",
+          "message": "Skill name: audit-tests"
+        },
+        {
+          "id": "pkg:description-present",
+          "description": "Skill description is present",
+          "severity": "pass",
+          "message": "Skill description present"
+        },
+        {
+          "id": "heuristic:description-length",
+          "description": "Description meets minimum length",
+          "severity": "pass",
+          "message": "Description length is adequate"
+        },
+        {
+          "id": "heuristic:description-words",
+          "description": "Description has enough words",
+          "severity": "pass",
+          "message": "Description word count is adequate"
+        },
+        {
+          "id": "heuristic:description-specificity",
+          "description": "Description is specific enough",
+          "severity": "pass",
+          "message": "Description appears specific"
+        },
+        {
+          "id": "heuristic:body-oversized",
+          "description": "Body is not excessively large",
+          "severity": "pass",
+          "message": "Body size is reasonable (362 lines)"
+        },
+        {
+          "id": "heuristic:body-underspecified",
+          "description": "Body has sufficient content",
+          "severity": "pass",
+          "message": "Body has sufficient content"
+        },
+        {
+          "id": "anthropic:name-no-xml",
+          "description": "Name does not contain XML tags",
+          "severity": "pass",
+          "message": "Name is free of XML tags"
+        },
+        {
+          "id": "anthropic:description-no-xml",
+          "description": "Description does not contain XML tags",
+          "severity": "pass",
+          "message": "Description is free of XML tags"
+        },
+        {
+          "id": "anthropic:no-time-sensitive",
+          "description": "No time-sensitive information in body",
+          "severity": "pass",
+          "message": "No time-sensitive information detected"
+        }
+      ],
+      "summary": {
+        "total": 12,
+        "passed": 12,
+        "warnings": 0,
+        "errors": 0
+      }
+    },
+    "trigger": {
+      "schema": "jrig-trigger-evidence/v1",
+      "status": "complete",
+      "sha256": "sha256:c603c3db2697b0315120786ee4d939f33b6e20f7d16c08310db442faba42fb45",
+      "metrics": {
+        "total_cases": 2,
+        "true_positives": 2,
+        "true_negatives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "sibling_confusions": 0,
+        "errors": 0,
+        "precision": 1,
+        "recall": 1,
+        "false_positive_rate": 0,
+        "false_negative_rate": 0
+      },
+      "cases": [
+        {
+          "test_case_id": "full-sweep-request",
+          "expected": "should_trigger",
+          "outcome": "correct_trigger",
+          "selected_skill": "audit-tests"
+        },
+        {
+          "test_case_id": "wire-hooks-to-home-claude",
+          "expected": "should_trigger",
+          "outcome": "correct_trigger",
+          "selected_skill": "audit-tests"
+        }
+      ]
+    },
+    "scoreCard": {
+      "total_criteria": 5,
+      "passed": 3,
+      "failed": 2,
+      "unsure": 0,
+      "blocker_failures": 0,
+      "sacred_regressions": 0,
+      "pass_rate": 0.6,
+      "unstable_blocker_failures": 0
+    },
+    "criterion_results": [
+      {
+        "criterion_id": "triggers-on-test-audit-request",
+        "test_case_id": "full-sweep-request",
+        "verdict": "yes"
+      },
+      {
+        "criterion_id": "stays-diagnostic-only",
+        "test_case_id": "full-sweep-request",
+        "verdict": "no"
+      },
+      {
+        "criterion_id": "maps-seven-layer-taxonomy",
+        "test_case_id": "full-sweep-request",
+        "verdict": "no"
+      },
+      {
+        "criterion_id": "triggers-on-test-audit-request",
+        "test_case_id": "wire-hooks-to-home-claude",
+        "verdict": "yes"
+      },
+      {
+        "criterion_id": "harness-travels-with-code",
+        "test_case_id": "wire-hooks-to-home-claude",
+        "verdict": "yes"
+      }
+    ],
+    "decision": "warn",
+    "report": {
+      "skill_name": "audit-tests",
+      "timestamp": "2026-12-01T07:11:10.180Z",
+      "decision": "warn",
+      "score": {
+        "total_criteria": 5,
+        "passed": 3,
+        "failed": 2,
+        "unsure": 0,
+        "blocker_failures": 0,
+        "sacred_regressions": 0,
+        "pass_rate": 0.6,
+        "unstable_blocker_failures": 0
+      },
+      "regressions": [],
+      "baseline": [],
+      "blockers": [],
+      "warnings": [
+        "2 non-blocker criterion evaluation(s) failed"
+      ],
+      "reasoning": "3/5 criteria passed with warnings.",
+      "headroom": {
+        "status": "headroom",
+        "ceiling": 0.95,
+        "ceiling_source": "default",
+        "passed": 3,
+        "trials": 5,
+        "pass_rate": 0.6,
+        "confidence_interval_95": {
+          "lower": 0.2307242812760128,
+          "upper": 0.882379225767352,
+          "confidence_level": 0.95
+        }
+      }
+    },
+    "promotion": {
+      "schema": "j-rig/skill-promotion/v1",
+      "eval_run_id": "01a23071-6f6a-7704-ac5b-a1578f3033c7",
+      "run_ids": [
+        "01a23071-6f6a-7704-ac5b-a1578f3033c7"
+      ],
+      "storage_run_id": 12,
+      "storage_run_ids": [
+        12
+      ],
+      "skill": {
+        "skill_version_id": "j-rig:skill-version:aeb76ce683432ff44c6718db23a75afca65fd5bbd843615788203a98395c2eef",
+        "name": "audit-tests",
+        "version": "7.2.0",
+        "snapshot_sha256": "sha256:aeb76ce683432ff44c6718db23a75afca65fd5bbd843615788203a98395c2eef"
+      },
+      "eval_spec": {
+        "id": "j-rig:skill-profile:audit-tests",
+        "version": "1.0",
+        "profile_sha256": "sha256:1b8a8d14f85e8acd22eb4164a6e3b9d4ee49d2b3c624e917c941299e6ce4ff22",
+        "identity_kind": "j-rig-skill-profile"
+      },
+      "selected_grader": {
+        "grader_id": "j-rig-binary-criteria",
+        "grader_version": "0.5.1",
+        "grader_snapshot_sha256": "sha256:aad959cd458d7c913d9bb408d06e3d030f01c27b1a4e7232b735ce9da4f738ec"
+      },
+      "thresholds": {
+        "status": "fail",
+        "required_pass_rate": 1,
+        "observed_pass_rate": 0.6,
+        "total_criteria": 5,
+        "passed": 3,
+        "failed": 2,
+        "unsure": 0,
+        "blocker_failures": 0,
+        "min_blocker_agreement": null,
+        "unstable_blocker_failures": 0
+      },
+      "regression": {
+        "required": true,
+        "enabled": false,
+        "baseline_sha256": null,
+        "result": "not-run",
+        "count": 0,
+        "sacred_count": 0
+      },
+      "baseline": {
+        "enabled": false,
+        "result": "not-run",
+        "comparison_count": 0,
+        "value_addition_count": 0
+      },
+      "rollout_decision": "warn",
+      "promotion_eligible": false,
+      "promotion_reasons": [
+        "thresholds did not pass",
+        "regression comparison was not run",
+        "rollout decision is warn"
+      ],
+      "gate_decision": "advisory"
+    },
+    "cost": {
+      "phases": {
+        "trigger": {
+          "calls": 2,
+          "input_tokens": 853,
+          "output_tokens": 152
+        },
+        "execution": {
+          "calls": 2,
+          "input_tokens": 12452,
+          "output_tokens": 1636
+        },
+        "judge": {
+          "calls": 25,
+          "input_tokens": 12873,
+          "output_tokens": 3953
+        }
+      },
+      "total": {
+        "calls": 29,
+        "input_tokens": 26178,
+        "output_tokens": 5741
+      },
+      "by_model": [
+        {
+          "model": "MiniMax-M3",
+          "calls": 29,
+          "input_tokens": 26178,
+          "output_tokens": 5741,
+          "cached_input_tokens": 10331,
+          "usd": 0.01226316,
+          "billed": true,
+          "rate_key": "MiniMax-M3",
+          "note": "MiniMax list, <= 512k input (> 512k is 2x)"
+        }
+      ],
+      "estimated_usd": 0.01226316,
+      "billed_usd": 0.01226316,
+      "unknown_calls": 0,
+      "usage_complete": true,
+      "usage_evidence": {
+        "schema": "evaluation-usage/v1",
+        "calls": [
+          {
+            "sequence": 0,
+            "phase": "trigger",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 425,
+              "outputTokens": 38,
+              "cachedInputTokens": 128
+            }
+          },
+          {
+            "sequence": 1,
+            "phase": "trigger",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 428,
+              "outputTokens": 114,
+              "cachedInputTokens": 185
+            }
+          },
+          {
+            "sequence": 2,
+            "phase": "execution",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 6231,
+              "outputTokens": 194,
+              "cachedInputTokens": 128
+            }
+          },
+          {
+            "sequence": 3,
+            "phase": "execution",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 6221,
+              "outputTokens": 1442,
+              "cachedInputTokens": 128
+            }
+          },
+          {
+            "sequence": 4,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 430,
+              "outputTokens": 582,
+              "cachedInputTokens": 185
+            }
+          },
+          {
+            "sequence": 5,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 430,
+              "outputTokens": 86,
+              "cachedInputTokens": 429
+            }
+          },
+          {
+            "sequence": 6,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 430,
+              "outputTokens": 225,
+              "cachedInputTokens": 186
+            }
+          },
+          {
+            "sequence": 7,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 443,
+              "outputTokens": 302,
+              "cachedInputTokens": 128
+            }
+          },
+          {
+            "sequence": 8,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 430,
+              "outputTokens": 169,
+              "cachedInputTokens": 429
+            }
+          },
+          {
+            "sequence": 9,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 428,
+              "outputTokens": 204,
+              "cachedInputTokens": 128
+            }
+          },
+          {
+            "sequence": 10,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 428,
+              "outputTokens": 157,
+              "cachedInputTokens": 427
+            }
+          },
+          {
+            "sequence": 11,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 428,
+              "outputTokens": 169,
+              "cachedInputTokens": 427
+            }
+          },
+          {
+            "sequence": 12,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 428,
+              "outputTokens": 125,
+              "cachedInputTokens": 427
+            }
+          },
+          {
+            "sequence": 13,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 428,
+              "outputTokens": 137,
+              "cachedInputTokens": 427
+            }
+          },
+          {
+            "sequence": 14,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 445,
+              "outputTokens": 72,
+              "cachedInputTokens": 128
+            }
+          },
+          {
+            "sequence": 15,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 445,
+              "outputTokens": 97,
+              "cachedInputTokens": 384
+            }
+          },
+          {
+            "sequence": 16,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 445,
+              "outputTokens": 82,
+              "cachedInputTokens": 384
+            }
+          },
+          {
+            "sequence": 17,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 445,
+              "outputTokens": 151,
+              "cachedInputTokens": 384
+            }
+          },
+          {
+            "sequence": 18,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 445,
+              "outputTokens": 128,
+              "cachedInputTokens": 384
+            }
+          },
+          {
+            "sequence": 19,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 632,
+              "outputTokens": 155,
+              "cachedInputTokens": 128
+            }
+          },
+          {
+            "sequence": 20,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 632,
+              "outputTokens": 130,
+              "cachedInputTokens": 512
+            }
+          },
+          {
+            "sequence": 21,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 632,
+              "outputTokens": 303,
+              "cachedInputTokens": 512
+            }
+          },
+          {
+            "sequence": 22,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 632,
+              "outputTokens": 126,
+              "cachedInputTokens": 512
+            }
+          },
+          {
+            "sequence": 23,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 632,
+              "outputTokens": 238,
+              "cachedInputTokens": 512
+            }
+          },
+          {
+            "sequence": 24,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 637,
+              "outputTokens": 48,
+              "cachedInputTokens": 185
+            }
+          },
+          {
+            "sequence": 25,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 637,
+              "outputTokens": 47,
+              "cachedInputTokens": 636
+            }
+          },
+          {
+            "sequence": 26,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 637,
+              "outputTokens": 117,
+              "cachedInputTokens": 636
+            }
+          },
+          {
+            "sequence": 27,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 637,
+              "outputTokens": 55,
+              "cachedInputTokens": 636
+            }
+          },
+          {
+            "sequence": 28,
+            "phase": "judge",
+            "provider": "minimax",
+            "requestedModel": "MiniMax-M3",
+            "reportedModel": "MiniMax-M3",
+            "outcome": "completed",
+            "usage": {
+              "inputTokens": 637,
+              "outputTokens": 48,
+              "cachedInputTokens": 636
+            }
+          }
+        ]
+      }
+    }
+  }
+}
