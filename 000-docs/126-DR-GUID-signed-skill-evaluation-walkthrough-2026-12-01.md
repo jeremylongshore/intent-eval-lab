@@ -1,3 +1,12 @@
+---
+title: Signed skill evaluation walkthrough
+date: 2026-12-01
+state_label: INFORMATIVE
+bead: bd_000-projects-h08j.6.13
+---
+
+> **State label: INFORMATIVE.** This guide records one production evaluation.
+
 # Follow one skill from its test specification through signing to a rollout decision
 
 On December 1, 2026, J-Rig ran a 14-skill roster with MiniMax-M3. For
