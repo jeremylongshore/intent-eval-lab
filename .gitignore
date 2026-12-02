@@ -126,3 +126,7 @@ evals/bbb-seed-v1/
 !evidence/signed-skill-walkthrough/evidence-payload-11.json
 !evidence/signed-skill-walkthrough/evidence-payload-11.signed-rows.json
 !evidence/signed-skill-walkthrough/signed-row-provenance.json
+
+# Exact signed row and graded statement from the subsequent allow (run 46754650639).
+!evidence/signed-skill-walkthrough/profiled-allow/audit-tests.statements.json
+!evidence/signed-skill-walkthrough/profiled-allow/evidence-payload-11.signed-rows.json
