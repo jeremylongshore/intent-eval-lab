@@ -140,3 +140,31 @@ case/criterion pairs also survive in the
 
 For the platform's earlier stages, see the [initial evidence-chain record](105-AA-AACR-iep-demonstrably-works-end-to-end-2026-06-29.md)
 and the [August internal report and release-hardening record](113-AA-AACR-iep-phase5-dogfood-release-hardening-2026-08-02.md).
+
+## Replay the later production allow
+
+The original advisory above remains reproducible. A later production run enrolled
+`audit-tests` under the `text-only-v1` profile and compared it with a hosted
+measurement of the original skill under the same profile. Both passed all five
+case/criterion pairs across two prompts. The consumer allowed the enrolled
+skill with zero regressions. Across all 14 skills, the run produced one pass,
+five failures, four advisories and four execution errors.
+[Calibration](https://github.com/jeremylongshore/j-rig-skill-binary-eval/actions/runs/46749666429)
+· [Producer](https://github.com/jeremylongshore/j-rig-skill-binary-eval/actions/runs/46754650639)
+· [Consumer decision](https://github.com/jeremylongshore/intent-audit-harness/actions/runs/46767729995)
+
+From the lab repository root, run the archived replay with Bash, jq, GNU
+coreutils and Cosign (tested with 2.4.1). On first use, Cosign needs access to
+Sigstore's trust roots.
+
+```bash
+bash evidence/signed-skill-walkthrough/profiled-allow/verify.sh
+```
+
+The replay hashes the exact graded statement bytes and binds them to the
+reviewed source, specification, execution profile and baseline. Cosign checks
+the resulting subject against the signed attestation and the pinned GitHub
+workflow identity. A successful replay prints `Verified OK`, the signed
+`pass` decision and the five passing criteria. The separate hosted consumer
+also checked the certificate's producer run and attempt, public inclusion
+and its rollout policy.
