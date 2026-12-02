@@ -571,10 +571,7 @@ KERNEL_EXPECTATIONS = {
     "name_max_length": 64,  # kernel-imposed cap; the doc states no length limit
 }
 
-# The expected finding sets for the CURRENT capture (sub-agents.md @
-# sha 82416220… + 5 claude-plugins-official samples @ eb1510e1). A re-capture
-# that shifts either set fails the self-test loud; a human reconciles (and
-# only a human ever promotes anything into the kernel).
+# Exact findings for the reference pinned by vendor-meta.json and the independently pinned samples.
 EXPECTED_AGREEMENTS = [
     "name-description-only-required-both-sides",
     "color-enum-exact-8-values",
@@ -583,7 +580,7 @@ EXPECTED_AGREEMENTS = [
 ]
 EXPECTED_DIVERGENCES = [
     "name-pattern:kernel-kebab-case-stricter-than-documented",
-    "doc-fields-not-in-kernel:background,disallowedTools,effort,experimental,hooks,"
+    "doc-fields-not-in-kernel:autoCompactWindow,background,disallowedTools,effort,experimental,hooks,"
     "initialPrompt,isolation,maxTurns,mcpServers,memory,omitClaudeMd,permissionMode,skills",
     "kernel-only-fields-not-documented-upstream:metadata",
     "tools-wire-form:kernel-narrows-comma-separated-string-to-array;samples-also-use-flow-array",
@@ -819,8 +816,9 @@ def cmd_self_test(vendor_dir: str) -> int:
     projection = build_projection(vendor_dir)
     fields = projection["frontmatter"]["fields"]
     check(
-        "real capture: 18 documented fields (2 required + 16 optional)",
-        len([f for f, e in fields.items() if e["source"] == "documented"]) == 18
+        "real capture: 19 documented fields (2 required + 17 optional)",
+        len([f for f, e in fields.items() if e["source"] == "documented"]) == 19
+        and fields["autoCompactWindow"]["required"] is False
         and len([f for f, e in fields.items() if e.get("required") is True]) == 2,
     )
     check("real capture: every sample field is documented (provenance rule holds)", projection["samples"]["fields_observed_not_documented"] == [])

@@ -25,12 +25,13 @@
   },
   "contract": "hook-config",
   "events": {
-    "count": 33,
+    "count": 34,
     "enum": [
       "SessionStart",
       "Setup",
       "UserPromptSubmit",
       "UserPromptExpansion",
+      "PreSkillShellCommand",
       "PreToolUse",
       "PermissionRequest",
       "PermissionDenied",
@@ -115,6 +116,12 @@
       "observed_in_samples": false,
       "required": false,
       "scope": "prompt-agent",
+      "source": "documented"
+    },
+    "onFailure": {
+      "observed_in_samples": false,
+      "required": false,
+      "scope": "mcp_tool",
       "source": "documented"
     },
     "once": {
@@ -252,7 +259,7 @@
     ],
     "types_outside_documented_enum": []
   },
-  "spec_version": "unversioned-2026-10-01",
+  "spec_version": "unversioned-2026-11-29",
   "timeout_defaults": {
     "agent": 60,
     "command": 600,

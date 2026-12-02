@@ -188,11 +188,11 @@
     "surfaces_total": 16
   },
   "dashboard_version": "sak-dashboard/v1",
-  "generated_at": "2026-10-01T23:56:37Z",
+  "generated_at": "2026-11-29T17:38:46Z",
   "inputs": {
     "SAK-STATE.json": "8f0c009bb43b7175fcc97521095a2f887df72232ed203156fbeb6a496f32b27d",
     "specs/leading-indicators.v1.json": "4bcb1549ded6bf02d043a81d122c02d36538221e508340bdc1d061994cef4f67",
-    "specs/lineage/coverage-map.json": "2bfe03661739fe23cddf68ec03e13b366cca21cd9e9612d3971f626208e195a3"
+    "specs/lineage/coverage-map.json": "b6c83f7734494cd83f64c88026af0bfcecb5b73b3408a6072c4d56117820db5b"
   },
   "leading_indicators": {
     "action": "Continue per plan",
