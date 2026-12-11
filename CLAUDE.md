@@ -10,7 +10,7 @@ A research umbrella for vendor-neutral evaluation methodology around AI plugins,
 - Productizable harnesses → contributions to `j-rig-skill-binary-eval` (sister project)
 - Public reference content → this repo's `000-docs/` (Apache 2.0)
 
-> **State (updated 2026-07-10):** SAK Class-1 charter RATIFIED (docs 049/081); Skill Refiner PUBLISHED to npm (initial `@intentsolutions/refiner@0.1.0` 2026-06-21; now **`@intentsolutions/refiner`+`refiner-core@0.3.0`** — provider-agnostic `refine score/propose --provider` over free/cheap models — with `@intentsolutions/jrig-cli@0.2.0`, 2026-07-10); the SSoT/spec-compliance machinery (doc 045 + `SAK-INDEX.md` + `scripts/spec-drift-check.sh` / `spec-projection-diff.py` + `.github/workflows/spec-drift-watch.yml`) is the dominant active surface. 000-docs runs through 106+. Any "Skill Refiner" or "Phase B/C gate" block below is a 2026-05-27 snapshot — trust the DRs + `SAK-INDEX.md` + the umbrella CLAUDE.md over them.
+> **State (updated 2026-07-10):** SAK Class-1 charter RATIFIED (docs 049/081); Skill Refiner PUBLISHED to npm (initial `@intentsolutions/refiner@0.1.0` 2026-06-21; now **`@intentsolutions/refiner`+`refiner-core@0.3.0`** — provider-agnostic `refine score/propose --provider` over free/cheap models — with `@intentsolutions/jrig-cli@0.2.0`, 2026-07-10); the SSoT/spec-compliance machinery (doc 045 + `SAK-INDEX.md` + `scripts/spec-drift-check.sh` / `spec-projection-diff.py` + `.github/workflows/spec-drift-watch.yml`) is the dominant active surface. 000-docs is numbered past 120 now (see `000-docs/000-INDEX.md` for the current tail). Any "Skill Refiner" or "Phase B/C gate" block below is a 2026-05-27 snapshot — trust the DRs + `SAK-INDEX.md` + the umbrella CLAUDE.md over them.
 
 ### Current cross-repo evolution (2026-08-01)
 
@@ -118,6 +118,29 @@ Never share state across experiments. Tear down infrastructure after each run un
 
 `scripts/` holds REUSABLE test-harness code, OTEL probes, prompt-suite runners, regression-report generators. One-off scripts go in their experiment's sandbox, not here.
 
+### Commands
+
+There is no build. `pyproject.toml` only configures pytest, ruff, mypy and coverage; no Python package is built. These mirror the CI jobs in `.github/workflows/python-tests.yml` and `ci.yml` (versions are pinned there):
+
+```bash
+pip install 'pytest==9.1.1' 'pytest-cov==7.1.0' 'coverage==7.16.1' pyyaml jsonschema 'numpy==2.3.2' 'scipy==1.16.1'
+
+pytest scripts/tests/ -v --tb=short                     # gate-machinery unit tests (blocking)
+COVERAGE_PROCESS_START=pyproject.toml PYTHONPATH=. \
+  coverage run -m pytest research/phase-a-0-baseline/tests/ && coverage combine && coverage report   # fail_under=60
+pytest scripts/tests/test_<name>.py::test_<case>        # single test
+
+ruff check research/phase-a-0-baseline/scripts/ research/phase-a-0-baseline/tests/          # required
+ruff format --check research/phase-a-0-baseline/scripts/ research/phase-a-0-baseline/tests/ # required
+mypy research/phase-a-0-baseline/scripts/                                                   # advisory
+
+scripts/audit-harness verify        # hash-pinned harness integrity (vendored wrapper)
+npm ci --prefix ci --ignore-scripts && npm test --prefix ci   # Evidence Bundle emitter tests
+lefthook install                    # optional local pre-commit gates; don't also install pre-commit
+```
+
+Many `scripts/*.py` checkers have a `--self-test` mode that CI runs (e.g. `python3 scripts/classifier-walls.py --self-test`); `ci.yml` lists them all.
+
 ## Operational rules
 
 1. **Don't move constituent projects.** They live at `~/000-projects/<name>/`. Symlinks are filesystem view only. Moving would break their git remotes, references, and any in-flight work.
@@ -180,49 +203,19 @@ The former member-store `issues.jsonl`, backups, and Git history remain recovery
 
 Detailed operational state (active engagements, sock-puppet observations, partner-specific notes, patent-sensitive cross-refs) lives in `.private/CLAUDE-private.md` — gitignored, local-only. Read that file in addition to this one when working in this dir on operational tasks.
 
-## AI code review — BOTH REVIEWERS ARE DARK (do not wait for one)
+## AI code review — none active, CI is the merge gate
 
-**As of 2026-07-22 no AI reviewer runs on this repo.** Verified by surveying the
-last four PRs across all six Intent Eval Platform repos: `gemini-code-assist`
-now posts only a sunset notice, and `greptile` has zero activity anywhere.
+The required CI checks are the only merge gate. Never block a merge waiting for an AI review.
 
-- **Gemini Code Assist** — **SUNSET, permanently.** The consumer version on
-  GitHub has ceased all review activity; the bot says so verbatim on live PRs.
-  `.gemini/config.yaml` + `.gemini/styleguide.md` are retained but INERT. This
-  is a vendor decision — it is not a quota that resets and it is not coming back.
-- **Greptile** (`.greptile/config.json` + `rules.md` + `files.json`) — configured
-  to the platform-unified schema (`strictness: 3`, `commentTypes:
-["logic","syntax"]`, `statusCheck: false`, a universal `no-gate-weakening`
-  rule, plus this repo's scoped invariant rules) but **not observed reviewing
-  any PR**. The config stays so the App works if it is reinstalled; do not treat
-  it as an expected reviewer today.
-
-**Operationally: never block a merge waiting for an AI review.** Check whether
-one arrived, read it if so, and otherwise proceed on CI. The deterministic merge gate is this repo's own CI (the partner-name guard + schema-drift gate + doc gates) plus CodeQL. That was
-always the required gate; it is now the only one. Installing or uninstalling the
-GitHub Apps is an admin (UI) action — the in-repo config here does not do it.
-
-**Replacement (decided 2026-07-22, not yet activated):** stand up the advisory
-lane we already run on the marketplace repo —
-`claude-code-plugins/.github/workflows/minimax-review.yml`. The action is
-[`tarmojussila/minimax-code-review`](https://github.com/tarmojussila/minimax-code-review)
-(the upstream mechanism), consumed via our own fork
-`jeremylongshore/minimax-code-review` **pinned to an immutable SHA** — the right
-supply-chain posture for a small single-maintainer action: we do not auto-track
-upstream. It is fork-safe by construction (`pull_request`, not
-`pull_request_target`, plus a same-repo guard, so a forked PR never receives the
-API key) and kill-switched by repo variable.
-
-**Do not copy CCPI's prompts.** The mechanism is generic; the value is prompts
-grounded in the consuming repo's own invariants — CCPI's three lanes are written
-against its validators and its A-grade bar and would be noise here. For this
-repo the reviewer should be pointed at spec + governance discipline — DR/Blueprint authority order, the partner-name guard, schema-drift into `specs/`, and the verbatim-preservation rule for AT-DECR council records.
-
-Activation needs owner secret actions: repo secret `MINIMAX_API_KEY` + repo
-variable `ENABLE_MINIMAX_REVIEW=true` (+ `MINIMAX_MODEL`). Until then this repo
-is CI-only, deliberately.
-
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:ca08a54f -->
+- **MiniMax** (`.github/workflows/minimax-review.yml`) is **switched off** by the owner
+  (repo variable `ENABLE_MINIMAX_REVIEW=false`, 2026-12-09). The workflow stays in place.
+  Setting the variable back to `true` re-enables it. When it is on, it posts two sticky
+  advisory comments (**MiniMax Review** and **MiniMax Adversarial Review**). It builds its
+  prompt from the **base branch's** `.greptile/rules.md` + `.greptile/config.json`, so
+  review focus is edited there, never in the workflow.
+- **Greptile**: the `.greptile/` config doubles as MiniMax's rule source. The Greptile
+  App itself is not observed reviewing; read its review if one appears.
+- **Gemini Code Assist** is sunset. `.gemini/` configs are kept but inert.
 
 ## Beads Issue Tracker
 
