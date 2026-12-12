@@ -1,7 +1,7 @@
 {
   "surface_id": "skills-releases",
-  "sha256": "2577ae88cd215c1287f46675461a210e3b6b2de146d436426d24cee0b0847255",
-  "bytes": 36293,
-  "updated_at": "2026-10-01T09:24:14Z",
-  "source_raw_record": "archive/raw/skills-releases/20261001T092414Z.meta.json"
+  "sha256": "70b0cfdc55c1bd4c4a6d2dfc791bcdfa56e30f7464daa1c95ab615d1ecce6d1d",
+  "bytes": 32469,
+  "updated_at": "2026-12-12T09:14:26Z",
+  "source_raw_record": "archive/raw/skills-releases/20261212T091426Z.meta.json"
 }
