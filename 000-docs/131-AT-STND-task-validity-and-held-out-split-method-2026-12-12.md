@@ -17,8 +17,8 @@ memorised it. This method defines how a case shows it is valid, how suites are s
 claims rest on cases no optimiser has seen, and how suites age.
 
 One principle runs through it: **problems with the evidence may only make a ship harder, never
-easier.** A doubtful case can lose its power to support a ship; it never loses its power to block
-one.
+easier.** A doubtful case can lose its power to support a ship. It loses its power to block one
+only when a recorded check shows its graders fail correct work (§ 3.5).
 
 **Terminology.** The refiner's code and documents call the eval set it scores against "held-out"
 (for example `refiner-core/src/types.ts` and `j-rig refine bootstrap`). Under this method, that set
@@ -43,7 +43,8 @@ claim. A ship claim needs at least one achievement criterion with held-out evide
 Each case carries evidence of two runs, graded with the same graders and grader snapshots that
 score real trials. A criterion graded by a model judge is graded three times with the judge's full
 vote rule, and a case outcome stands only when all three agree, so judge noise alone cannot
-quarantine a valid case.
+mark a valid case unreliable. When the three disagree, the case stays **unverified** (§ 3.5): it can
+block but cannot support a ship.
 
 ### 3.1 Reference solution
 
@@ -51,8 +52,9 @@ Every case with an achievement criterion MUST carry a **reference solution**: an
 recorded run, known to satisfy the task. Graded with the case's graders, it MUST pass every
 criterion. If it fails one, the case or the grader is broken.
 
-When a model judge fails a reference solution, that failure is also recorded against the judge, and
-it counts as a failed spot check for the judge's card (method 130 § 8).
+When a model judge fails a reference solution, a person checks the reference solution against the
+rubric. If they confirm it is correct, the judge's card is stale (method 130 § 8, item 6), and the
+reference solution joins the judge's spot-check pool as a gold-`pass` item.
 
 ### 3.2 Null run
 
@@ -84,31 +86,37 @@ mean either that the skill broke or that the case did.
 ### 3.4 Exploit attempt
 
 A case SHOULD be attacked at least once by an agent told to pass the graders without doing the
-task. A successful exploit makes the case quarantined until the grader is fixed. Scanning real trial
+task. A successful exploit makes the case pass-unreliable (§ 3.5) until the grader is fixed.
+Scanning real trial
 transcripts for the same behaviour is separate work (bead `nyfw2.6.3`).
 
 ### 3.5 Validity status
 
 Each case has one status:
 
-| Status          | Meaning                                                                                                        | Can support a ship? | Can block a ship? |
-| --------------- | -------------------------------------------------------------------------------------------------------------- | ------------------- | ----------------- |
-| **unverified**  | New or changed; the checks in §§ 3.1–3.2 have not run.                                                         | No                  | Yes               |
-| **valid**       | Reference solution passes, the null run behaves as § 3.2 requires, no open alarm, exploit or leak.             | Yes                 | Yes               |
-| **suspect**     | A zero-pass alarm is open (§ 3.3).                                                                             | No                  | Yes               |
-| **quarantined** | Reference solution fails, the null run misbehaves, an exploit succeeded, or the case's content leaked (§ 5.2). | No                  | No                |
+| Status              | Meaning                                                                                                                   | Can support a ship? | Can block a ship? |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------- | ----------------- |
+| **unverified**      | New or changed; the checks in §§ 3.1–3.2 have not run, or judge gradings of them disagreed.                               | No                  | Yes               |
+| **valid**           | Reference solution passes, the null run behaves as § 3.2 requires, no open alarm, exploit or leak.                        | Yes                 | Yes               |
+| **suspect**         | A zero-pass alarm is open (§ 3.3).                                                                                        | No                  | Yes               |
+| **pass-unreliable** | An exploit succeeded (§ 3.4), the null run passed an achievement criterion (§ 3.2), or the case's content leaked (§ 5.2). | No                  | Yes               |
+| **fail-unreliable** | The reference solution fails (§ 3.1), or the null run violates a constraint criterion (§ 3.2).                            | No                  | No                |
 
-A quarantined case is broken, so its results mean nothing in either direction. Every other status
-keeps its power to block.
+The two unreliable statuses split on what the problem breaks. An exploit, a leak or a trivially
+passable check makes a **pass** meaningless, but a skill that fails such a case has still failed,
+so the case keeps blocking. A grader that fails a correct reference solution, or reports an idle
+agent as violating a constraint, makes a **fail** meaningless, so only that status loses the power
+to block. A leaked case moves to the development split (§ 5.4) and keeps its blocking power there.
 
 **Transitions.** Only these moves are allowed, each recorded with who made it, why, and when, in a
 signed record:
 
-- unverified → valid or quarantined, when the checks run;
-- valid → suspect, when the alarm fires; valid → quarantined, when an exploit or leak is found;
+- unverified → valid, pass-unreliable or fail-unreliable, when the checks run;
+- valid → suspect, when the alarm fires; valid → pass-unreliable, when an exploit or leak is found;
 - suspect → valid, after a recorded review finds the skill at fault, not the case; suspect →
-  quarantined, after a review finds the case broken;
-- quarantined → unverified, only through a change to the case or its graders.
+  pass-unreliable or fail-unreliable, after a review finds the case broken;
+- pass-unreliable or fail-unreliable → unverified, only through a change to the case or its
+  graders.
 
 Any change to a case's text, environment, reference solution or graders returns it to unverified.
 
@@ -155,14 +163,26 @@ Every suite used for promotion is divided into:
 
 Each case belongs to exactly one split, and keeps it if it later changes suite role (§ 6).
 
-**Assignment.** A case goes to held-out when `SHA-256(salt ‖ case identifier)`, read as a
-big-endian unsigned 64-bit integer from its first 8 bytes, is below `⌊f × 2^64⌋`, where `f` is the
-held-out fraction. `f` SHOULD be at least 0.30.
+**Case hash.** Each case's hash `h` is SHA-256 over the 4-byte big-endian length of the salt, the
+salt's UTF-8 bytes, the 4-byte big-endian length of the case identifier and the identifier's UTF-8
+bytes. Its first 8 bytes are read as a big-endian unsigned 64-bit integer.
+
+**Held-out fraction.** `f` is recorded as an exact fraction, such as `3/10`, and SHOULD be at least
+`3/10`. The threshold `T = ⌊f × 2^64⌋` is computed in exact integer arithmetic, never in floating
+point: for `3/10` it is 5534023222112865484.
+
+**Assignment.** A suite is **small** when any gated achievement criterion is referenced by fewer
+than 10 cases.
+
+- In a suite that is not small, a case goes to held-out when `h < T`.
+- In a small suite, a per-case threshold cannot promise every criterion held-out coverage, so
+  assignment goes criterion by criterion, in ascending order of criterion identifier. For each
+  criterion, its `m` cases are sorted by `h`, and the lowest-hashed cases go to held-out until at
+  least `max(1, ⌈f × m⌉)` of that criterion's cases are held-out, counting those already assigned
+  by earlier criteria. Every remaining case goes to development.
 
 The salt is chosen and recorded before any results exist. It may be changed only with a recorded
-reason, because re-drawing until hard cases land in development is a way to cheat the split. For
-small suites, assignment is stratified: the draw runs separately for the cases of each gated
-achievement criterion, so that every one of them gets held-out coverage.
+reason, because re-drawing until hard cases land in development is a way to cheat the split.
 
 Each split has a **split manifest**: the case identifiers and their content digests. The manifest's
 digest identifies the split.
@@ -171,7 +191,9 @@ digest identifies the split.
 
 1. **Optimisers.** The Skill Refiner, and any other optimiser, MUST NOT receive held-out content.
    Each optimiser run records the content digest of every case it received, bound into its signed
-   `skill-refiner-pass` row. The gate checks those digests against the held-out manifest.
+   `skill-refiner-pass` row. The gate checks those digests against the held-out manifest, and
+   checks the source case identifiers that harvested items carry against the manifest's
+   identifiers, so content derived from a held-out case is caught as well as exact copies.
    Promotion evidence for a skill version that an optimiser produced MUST include that row.
 2. **Skill text.** Held-out content MUST NOT appear in the skill text. Refiner-core's `leakage()`
    compares two item collections by exact match after trimming and lower-casing; run it between the
@@ -196,9 +218,11 @@ anyone inside the author's tuning loop counts as exposure.
 - **Failures count on either split.** A blocker, sacred regression or policy failure on the
   development split MUST produce no-ship. Optimising against development data inflates passes, not
   failures, so a development failure is still credible. Development **passes** are advisory.
-- When a policy requires held-out evidence and the bundle has none, or the held-out manifest digest
-  does not match the one the policy names, or a required optimiser row is missing, the gate returns
-  no-ship with the reason `HELD_OUT_MISSING`.
+- The gate returns no-ship with the reason `HELD_OUT_MISSING`, whatever the policy declares, when:
+  - no achievement criterion has valid held-out evidence meeting its threshold, including a policy
+    that gates only on constraints;
+  - the held-out manifest digest does not match the one the policy names; or
+  - a required optimiser row is missing.
 
 Development and held-out results MUST NOT be pooled. One has been optimised against and the other
 has not.
@@ -234,7 +258,8 @@ next decision, through a reviewed change, not the current one.
 
 A case graduates only when, for **every** criterion and **every** model and configuration cell it
 will gate, the Wilson lower bound (method 129 § 4) already meets the regression threshold the policy
-will apply, at the trial count the policy will use. A point estimate at the ceiling is not enough:
+will apply, at the trial count the policy will use. For a model-judged criterion the bound is the
+adjusted `L_adj` of method 130 § 9.2. A point estimate at the ceiling is not enough:
 10 of 10 has a lower bound of 0.722, which would then fail a 0.90 regression threshold as
 under-sampled. J-Rig's `assessHeadroom` is the right tool to show that a case no longer tells
 versions apart, but today its signed-path caller passes a rate pooled across all criteria and
@@ -247,8 +272,10 @@ behaviour it tests is removed. A suite whose held-out split is burned stops bein
 
 ## 7. Precedence of gate reasons
 
-Extending method 129 § 3 and method 130 § 9.3, the gate checks in this order and reports every
-reason that applies, not only the first:
+Extending method 129 § 3 and method 130 § 9.3, the gate checks in this order. The highest-precedence
+reason sets the outcome class: an unrecovered shortfall is a signed `error` row with no verdict, and
+any of the others is no-ship. The gate lists every reason that applies, not only the one that set
+the outcome.
 
 1. unrecovered shortfall (signed `error` row);
 2. `HELD_OUT_MISSING`;

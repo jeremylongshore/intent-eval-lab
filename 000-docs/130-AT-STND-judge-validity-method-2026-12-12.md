@@ -85,13 +85,16 @@ The **test** items MUST number at least **100 per criterion, with at least 40 in
 The floor comes from the fitness limits in § 6. The probability that a judge is rated fit depends
 on its true error rate (equal in both classes, no unknowns) and on the gold-set size:
 
-| Gold items (pass / fail) | 2% error | 5% error | 8% error | 10% error |
-| ------------------------ | -------- | -------- | -------- | --------- |
-| 50 (30 / 20)             | 0.94     | 0.71     | 0.43     | 0.28      |
-| 50 (25 / 25)             | 0.99     | 0.83     | 0.54     | 0.36      |
-| 100 (50 / 50)            | 1.00     | 0.99     | 0.88     | 0.70      |
+| Gold items (pass / fail) | 2% item error | 5% item error | 8% item error | 10% item error |
+| ------------------------ | ------------- | ------------- | ------------- | -------------- |
+| 50 (30 / 20)             | 0.94          | 0.71          | 0.43          | 0.28           |
+| 50 (25 / 25)             | 0.99          | 0.83          | 0.54          | 0.36           |
+| 100 (60 / 40)            | 1.00          | 0.95          | 0.77          | 0.58           |
+| 100 (50 / 50)            | 1.00          | 0.99          | 0.88          | 0.70           |
 
-At 50 items only a near-perfect judge reliably passes. At 100, a judge with 5% error almost always
+"Item error" is the probability that an item fails the all-three-runs rule of § 5, not the error
+of a single run. If runs err independently, a 5% per-run error is about a 14% item error. At 50
+items only a near-perfect judge reliably passes. At 100, a judge with 5% item error almost always
 does.
 
 ### 4.4 Labelling
@@ -132,9 +135,14 @@ items (method 129 § 2 rule 1).
 For each item:
 
 - the item is **correct** only if all three runs return the gold label;
-- the item is a **false pass** if any run returns `pass` on a gold-`fail` item;
-- the item is a **false fail** if any run returns `fail` or `unknown` on a gold-`pass` item;
+- the item is a **false pass** if any run returns `pass` on a gold-`fail` item, or if any run on a
+  gold-`fail` item is missing or errored, so a judge that breaks on hard failures cannot hide them;
+- the item is a **false fail** if any run returns `fail` or `unknown`, or is missing or errored, on
+  a gold-`pass` item;
 - the item is **unknown** if any run returns `unknown`.
+
+The item's **judge label** is the gold label when the item is correct. Otherwise it is the wrong
+answer the runs gave, taking `pass` first, then `unknown`, then `fail`.
 
 Requiring all three runs to agree folds instability into accuracy: a judge that flips between runs
 is wrong on that item. At temperature 0 repeats reveal little; they matter most for judges sampled
@@ -149,7 +157,8 @@ Then compute, with `n` the number of test items:
   upper bound is written `f_U`.
 - **False-fail rate:** false-fail items divided by gold-`pass` items, with its Wilson interval.
 - **Unknown rate.**
-- **Cohen's κ** between the judge and the gold labels, with `unknown` mapped to `fail`. κ is a
+- **Cohen's κ** between the item judge labels and the gold labels, with `unknown` mapped to
+  `fail`. κ is a
   diagnostic. Given the accuracy limit and the class balance, it adds no further constraint at
   these sizes, so it is not a fitness limit.
 
@@ -174,6 +183,10 @@ to reach 0.80.
 
 Up to 4 false passes keep a judge fit. Fewer false passes still matter, because `f_U` feeds the
 gate decision (§ 9.2).
+
+**Exact comparison.** The card records `f_U` rounded **up** to 6 decimal places, as an exact
+decimal. The fitness limits, and the gate's comparison in § 9.2, are evaluated with exact
+arithmetic on that value, using method 129 § 5's algebraic test, so rounding cannot flip a result.
 
 **Worked example.** On 100 test items (60 gold `pass`, 40 gold `fail`), a judge gets 54 of the
 `pass` items and 38 of the `fail` items right on all three runs. Accuracy is 92 of 100, lower bound
@@ -208,14 +221,21 @@ A judge card is **stale**, and is treated as missing, when any of these is true:
 2. the criterion's rubric text has changed;
 3. the gold set has changed;
 4. the card is more than **90 days** old;
-5. its spot checks are overdue or have failed.
+5. its spot checks are overdue or have failed;
+6. the judge has failed a confirmed reference solution (method 131 § 3.1).
 
-**Spot checks.** While a card is in use, at least **20** of the judge's live verdicts for the
-criterion are labelled by people under the § 4.4 protocol every 30 days. The card goes stale when
-either:
+**Spot checks.** While a card is in use, the judge's live verdicts for the criterion are labelled
+by people under the § 4.4 protocol every 30 days. The sample is drawn by the judge's verdict, so
+that rare classes are seen: at least **20** verdicts of `pass` and at least 10 of `fail` or
+`unknown` each period, or all of them if there are fewer. The card goes stale when either:
 
 - the Wilson lower bound of the spot-check false-pass rate exceeds the card's `f_U`; or
-- the Wilson upper bound of accuracy on either class in the spot checks falls below 0.80.
+- the Wilson upper bound of accuracy on either gold class in the spot checks falls below 0.80.
+
+These tests catch only clear degradation, because a single period holds few items. So spot checks
+also accumulate. Once the spot checks since the card was measured hold at least 40 gold-`fail`
+items, the gate uses the larger of the card's `f_U` and the Wilson upper bound of the cumulative
+spot-check false-pass rate (§ 9.2).
 
 Live outputs are not class-balanced, so spot checks are compared per class, not by overall
 accuracy.
@@ -242,34 +262,58 @@ A judge with false-pass rate `f` turns some real failures into passes, so the ob
 can be as high as `p + (1 − p) × f`, where `p` is the true rate. For a model-judged criterion this
 method therefore replaces method 129 § 5's comparison `L ≥ t` with:
 
-`L_adj ≥ t`, where `L_adj = (L − f_U) / (1 − f_U)`
+`L_adj ≥ t`, where `L_adj = max(0, (L − f_U) / (1 − f_U))`
 
-and `L` is the method 129 Wilson lower bound, `f_U` the card's false-pass upper bound. Each bound
-holds with nominal one-sided 97.5% confidence, so the adjusted comparison holds with at least
-nominal 95%. `pass^k` thresholds use `L_adj^k` in place of `L^k`. The signed pass rate itself is
-reported uncorrected, and `L_adj` is reported beside it.
+and `L` is the method 129 Wilson lower bound, `f_U` the false-pass upper bound in force (the card's,
+or the larger cumulative spot-check bound of § 8). The clamp at 0 matters: without it, a skill with
+no passes could have a negative `L_adj` whose even powers clear a small `pass^k` threshold.
 
-**Effect on trial floors.** `L_adj ≥ t` is the same as `L ≥ t × (1 − f_U) + f_U`, so a judged
-criterion's floor is method 129's floor for that higher effective threshold:
+`pass^k` thresholds use `L_adj^k` in place of `L^k`. The signed pass rate itself is reported
+uncorrected, and `L_adj` is reported beside it. In exact form, the comparison is method 129 § 5's
+algebraic test at the effective threshold `t_eff = t × (1 − f_U) + f_U`, computed exactly from the
+recorded `f_U` (§ 6). For `pass^k ≥ t_k` the effective threshold is
+`t_k^(1/k) × (1 − f_U) + f_U`.
+
+**Confidence and its assumption.** The observed pass rate is at most `p + (1 − p) × f`, and false
+fails only lower it. Each bound holds with nominal one-sided 97.5% confidence, so by the union bound
+the adjusted comparison holds with at least nominal 95%, without assuming the two are independent.
+This rests on one assumption: the skill's failing outputs fool the judge no more often than the gold
+set's failing items did. An optimiser that tunes a skill against results graded by the same judge
+can learn outputs that fool it, which breaks the assumption exactly where the risk is highest. So
+for a skill version an optimiser produced, a person MUST check a sample of the judge's `pass`
+verdicts on that version's held-out trials before a signed ship: at least 20, or all of them if
+fewer. A single false pass found makes the card stale.
+
+**Effect on trial floors.** A judged criterion's floor is method 129's floor at the effective
+threshold:
 
 | `f_U` | Threshold 0.60 | Threshold 0.70 | Threshold 0.80 |
 | ----- | -------------- | -------------- | -------------- |
 | 0.071 | 7              | 10             | 17             |
 | 0.088 | 7              | 11             | 18             |
-| 0.120 | 8              | 11             | 18             |
+| 0.129 | 8              | 11             | 19             |
+| 0.165 | 8              | 12             | 20             |
+| 0.231 | 9              | 13             | 22             |
+
+The `f_U` values are those of 0 false passes in 50 gold-`fail` items, then 0, 1, 2 and 4 in 40.
 
 **Example.** A skill passes 27 of 30 trials on a judged criterion: `L` = 0.744. With the § 6
 worked-example judge (`f_U` = 0.165), `L_adj` = 0.693, which misses a 0.70 threshold. With 29 of 30
-(`L` = 0.833), `L_adj` = 0.800.
+(`L` = 0.833), `L_adj` = 0.8004, which meets 0.80 by the exact test.
 
-Differences between baseline arms (method 129 § 8) are not adjusted: both arms are graded by the
-same judge. A later method version may refine this.
+**Baseline differences.** Differences between baseline arms (method 129 § 8) are not adjusted. The
+sign of a difference survives judge error when both arms fool the judge equally often, but
+skill-shaped outputs may fool it more than baseline outputs, so this is an assumption, not a
+guarantee. Judge error also shrinks a true difference by the factor `1 − f − g`, where `f` and `g`
+are the false-pass and false-fail rates, so the detectable effect grows by `1 / (1 − f − g)`. A
+later method version may refine this.
 
 ### 9.3 Precedence
 
 Checks apply in this order: unrecovered shortfall (method 129 § 3), then `JUDGE_UNVALIDATED`, then
-`UNDER_SAMPLED`, then the decision. The gate reports every reason that applies, not only the
-first.
+`UNDER_SAMPLED`, then the decision. The highest-precedence reason sets the outcome class: an
+unrecovered shortfall is a signed `error` row with no verdict, and any of the others is no-ship. The
+gate lists every reason that applies, not only the one that set the outcome.
 
 ## 10. What stays forbidden (C3)
 
