@@ -32,22 +32,37 @@ Rules:
 
 1. Judge samples MUST NOT be counted as trials. Repeating a judge on one output measures judge
    variance, not execution variance.
-2. A trial's verdict for a criterion is `pass` or `fail`. A trial with no grade for that criterion
-   is _ungraded_ and is not counted in `n`.
-3. `n` is the number of graded trials for the criterion in the cell, and `c` is how many of them
-   passed.
+2. A trial's verdict for a criterion is `pass` or `fail`. A judge answer of `unknown` counts as
+   `fail` for the decision, and is also counted separately so the judge's unknown rate stays
+   visible. Leaving such trials out would fail open: if a judge is unsure more often on bad
+   outputs, dropping those trials raises the pass rate.
+3. A trial whose grade is missing because grading itself failed (a judge provider error, not a
+   judge answer) is re-graded from its immutable raw run within the retry budget. It is never
+   silently dropped.
+4. `n` is the number of completed trials for the criterion in the cell, and `c` is how many of
+   them passed. After rules 2 and 3, every completed trial is in `n`.
 
 ## 3. Infrastructure failures
 
-A trial that ends in `runner_error` or `timed_out` is a harness failure. It is recorded in the
-ledger, counted in `harness_failure_count`, and excluded from `n` (plan 112 § 7.1). The sampler
-tops the cell up to the target.
+A **harness failure** is a trial that did not run because of the infrastructure: a runner error,
+a provider or transport failure, or a time-out caused by either. It is recorded in the ledger,
+counted in `harness_failure_count`, and excluded from `n` (plan 112 § 7.1). The sampler tops the
+cell up to the target.
 
-If a cell cannot reach its required `n` within the declared retry budget, the failure is
-**unrecovered**. Plan 112 Phase 8 already governs that case: no verdict is produced, and a signed
-`error` row is emitted with a class-first reason. This method does not change that rule.
+An agent that exhausts its declared time or step budget on the task has **failed the task**. That
+trial is completed and graded `fail` on every criterion it did not meet; it is not a harness
+failure. Emitters MUST record which of the two caused a time-out, because the two are treated in
+opposite ways.
 
-A partial cell MUST NOT be decided on the trials that happened to complete.
+Precedence, applied in this order for each cell:
+
+1. **Unrecovered shortfall.** If harness failures or failed re-grading leave the cell short of its
+   target after the declared retry budget, the failure is unrecovered. Plan 112 Phase 8 governs:
+   no verdict, and a signed `error` row with a class-first reason. A partial cell MUST NOT be
+   decided on the trials that happened to complete.
+2. **Under-sampled.** Otherwise, if any criterion's `n` is below its floor (§ 6), the result is
+   no-ship with `UNDER_SAMPLED`.
+3. **Decide.** Otherwise the policy is applied (§ 5 to § 8).
 
 ## 4. Pass rate and its interval
 
@@ -58,12 +73,12 @@ For each statistical unit:
 
 The Wilson interval is REQUIRED. The normal-approximation (Wald) interval MUST NOT be used for a
 decision: it under-covers at small `n` and collapses to zero width when `c = 0` or `c = n`. Normal
-approximations are known to under-cover on datasets smaller than a few hundred items, and gate
-cells are far smaller than that.
+approximations are known to under-cover on datasets smaller than a few hundred items (Bowyer et
+al. 2025), and gate cells are far smaller than that.
 
 J-Rig's `wilsonInterval` in `packages/core/src/sampling/substrate.ts` already implements this
 interval with `z = 1.959963984540054`. Every emitter and verifier MUST produce the same bounds to
-within `1e-9`.
+within `1e-9`, clamped to `[0, 1]`.
 
 **A zero standard error does not mean certainty.** A cell where every trial passed has a sample
 variance of zero, but the agent is still non-deterministic. A dimension may be treated as
@@ -90,17 +105,32 @@ fixed input bytes. An agent execution never qualifies.
 ## 5. Decision semantics
 
 A policy threshold on a pass rate, `t`, is met when **`L ≥ t`**. The gate MUST compare against the
-lower bound, never against `p̂`. This keeps the fail-closed spine of Blueprint A principle 1: the
-interval is computed deterministically from recorded verdicts, and the comparison is
-deterministic.
+lower bound, never against `p̂`. A policy validator MUST reject any threshold outside `0 < t < 1`:
+`t ≤ 0` would ship a criterion that never passes, and `t ≥ 1` can never be met.
+
+**Exact comparison.** Floating-point bounds can make an emitter and a verifier disagree when `L`
+is within rounding of `t`. The decision MUST therefore use the equivalent algebraic test, which
+needs no square root:
+
+`L ≥ t` exactly when `c/n ≥ t` and `n × (c/n − t)² ≥ z² × t × (1 − t)`.
+
+**What the confidence means.** Comparing the lower bound of a two-sided 95% interval is a one-sided
+test at a nominal 97.5%. The Wilson interval is an approximation: in the cases checked while
+writing this method, the worst-case chance of passing a criterion whose true rate is just below
+`t` was about 3%, against the nominal 2.5%. This method accepts that in exchange for Wilson's good
+small-sample behaviour. It does not claim a guaranteed bound; an exact (Clopper–Pearson) interval
+would give one at the cost of more trials, and is a candidate for a later version.
 
 Each criterion in each cell is checked on its own, and the ship decision is the AND of those
 checks. The existing blocker and sacred-regression rules still apply first; a wide interval cannot
 override a blocker.
 
-The method adds no correction for testing several criteria at once. Requiring every criterion to
-pass already makes a false ship less likely as criteria are added; it makes a false no-ship more
-likely, which is the safe direction.
+The method adds no correction for testing several criteria at once, because the decision is an
+AND: a false ship would need every criterion to pass falsely, so the false-ship rate is at most
+that of a single test. Adding criteria makes a false no-ship more likely, which is the safe
+direction. This reasoning holds only for AND. A policy that ships when **any** of several checks
+passes (for example, "adds value on at least one criterion") MUST apply a Holm correction across
+those checks.
 
 ## 6. Trial counts and under-sampled evidence
 
@@ -118,14 +148,35 @@ MUST be at least that large:
 | 0.80          | 16                                         | 25                   | 33                    |
 | 0.90          | 35                                         | 53                   | 69                    |
 
+The zero-failure floor has a closed form: `n = ⌈z² × t / (1 − t)⌉`.
+
 A policy author picks `t` and how many failures the suite should tolerate, then reads the target
 from the table. A target of 10 fits a threshold of 0.70 or lower with zero failures. Thresholds of
 0.80 or above need the larger counts shown.
 
-**Under-sampled.** Evidence for a criterion is **under-sampled** when either:
+**Floor for a `pass^k` threshold.** A threshold `t_k` on `pass^k` is met when `L^k ≥ t_k` (§ 7),
+that is when `L ≥ t_k^(1/k)`. Its floor is the zero-failure floor for `t_k^(1/k)`, and it is never
+below `k`:
 
-- `n < 5`; or
-- `n` is below the zero-failure floor for the policy's threshold.
+| `pass^k` threshold | Needs `L ≥` | Floor `n` |
+| ------------------ | ----------- | --------- |
+| `pass^3` ≥ 0.50    | 0.794       | 15        |
+| `pass^3` ≥ 0.70    | 0.888       | 31        |
+| `pass^5` ≥ 0.80    | 0.956       | 85        |
+
+The default of 10 trials cannot meet any of these. A policy that uses `pass^k` must raise its
+target.
+
+**Floor for a baseline requirement.** A policy that requires the skill to add value (§ 8.1) MUST
+declare the smallest lift it cares about, `δ`. The baseline evidence is under-sampled when its
+minimum detectable effect (§ 8.2) is larger than `δ`.
+
+**Under-sampled.** Evidence for a criterion is **under-sampled** when any of these hold:
+
+- `n < 5`;
+- `n` is below the zero-failure floor for any pass-rate or `pass^k` threshold the policy applies to
+  it, or below `k`;
+- for a baseline requirement, the minimum detectable effect exceeds `δ`.
 
 When a policy requires statistics and receives under-sampled evidence, the gate MUST NOT ship. It
 returns no-ship with the reason `UNDER_SAMPLED`, naming the cell, the criterion, `n` and the floor.
@@ -134,19 +185,32 @@ from a quality failure.
 
 ## 7. Pass-all-k (`pass^k`)
 
-`pass@k` is the chance that **at least one** of `k` tries succeeds. It suits search-style tasks
-where one success is enough. `pass^k` is the chance that **all** `k` tries succeed. It is the
-measure of reliability, and the one that matters for release decisions. A skill users run every
-day has to work every time, not once in `k`.
+`pass@k` is the chance that **at least one** of `k` tries succeeds, estimated as
+`1 − C(n − c, k) / C(n, k)` (Chen et al. 2021). It suits search-style tasks where one success is
+enough. `pass^k` is the chance that **all** `k` tries succeed. It measures reliability, which is
+what a release decision needs: a skill people run daily has to keep working, not succeed once in
+`k`.
+
+`pass^k` is computed per criterion. Under C3 it does not bound the chance that a run meets
+**every** criterion `k` times in a row: three independent criteria each at 0.9 give 0.73 per run
+and 0.39 over three runs. Readers must not take per-criterion `pass^k` values as a whole-run
+reliability figure.
 
 For each statistical unit, with `k` declared by the policy and `n ≥ k`:
 
 - **Estimate:** `pass^k = C(c, k) / C(n, k)`, the unbiased estimator from τ-bench.
-- **Conservative lower bound:** `L^k`, where `L` is the Wilson lower bound from § 4. Trials in a
-  cell are independent and identically distributed by construction, so the true `pass^k` is
-  `p^k`, and `L^k` bounds it from below at the interval's confidence.
+- **Conservative lower bound:** `L^k`, where `L` is the Wilson lower bound from § 4. If trials are
+  independent with a common pass rate `p`, the true `pass^k` is `p^k`, and `L^k` is below it
+  exactly when `L` is below `p`. So `L^k` carries the same one-sided nominal 97.5% as `L`.
+
+When `n < k` the estimate is undefined and the evidence is under-sampled (§ 6).
 
 A policy threshold on `pass^k` MUST be compared against `L^k`, not against the estimate.
+
+**Independence is an assumption the sampler must earn.** Trials are only independent if nothing
+carries over between them. The sampler MUST give each trial a fresh environment, share no state or
+cache between trials, and run the configured sampling parameters. Shared state or provider drift
+makes trials correlated, and correlated trials make every interval in this method too narrow.
 
 **Worked example.** With 9 passes in 10 trials:
 
@@ -164,10 +228,15 @@ succeed only 70% of the time, and the evidence guarantees only about 21%. With 2
 
 ### 8.1 Difference in a cell
 
-The with-skill arm and the without-skill arm of a cell are independent samples. Their difference is
-`Δ = p̂_with − p̂_without`, and its interval MUST be the **Newcombe hybrid score interval**
-(Newcombe 1998, method 10). That interval is built from the two arms' Wilson intervals, so it stays
-consistent with § 4.
+The with-skill arm and the without-skill arm of a cell are run as independent samples. Their
+difference is `Δ = p̂_with − p̂_without`, and its interval MUST be the **Newcombe hybrid score
+interval** (Newcombe 1998, method 10). That interval is built from the two arms' Wilson intervals,
+so it stays consistent with § 4.
+
+The sampler MUST interleave the two arms (alternate them, or randomise their order) so that
+provider drift during a run does not land on one arm. If the arms are instead matched trial by
+trial, for example by a shared seed or instance, they are not independent and need a paired
+interval. Paired designs are reserved for a later version.
 
 The skill **adds value** on a criterion in a cell when the interval's lower bound is above zero.
 
@@ -187,11 +256,15 @@ results equal.
 
 Every baseline comparison MUST report its **minimum detectable effect (MDE)**: the smallest true
 difference the design would detect 80% of the time with the § 8.1 rule. With `n` trials per arm and
-a reference pass rate `p`:
+`p̄` the mean of the two arms' pass rates, the normal-approximation formula is:
 
-`MDE ≈ (1.960 + 0.842) × √(2p(1 − p) / n)`
+`MDE ≈ (1.960 + 0.842) × √(2p̄(1 − p̄) / n)`
 
-| Trials per arm | MDE at `p` = 0.5 | MDE at `p` = 0.7 |
+Using the mean rate makes the formula conservative. Its results match exact power for the
+Newcombe rule to within a few points in the cases checked (for example 0.85 at 10 trials per arm,
+0.82 at 30).
+
+| Trials per arm | MDE at `p̄` = 0.5 | MDE at `p̄` = 0.7 |
 | -------------- | ---------------- | ---------------- |
 | 10             | 0.626            | 0.574            |
 | 30             | 0.362            | 0.331            |
@@ -200,8 +273,8 @@ a reference pass rate `p`:
 | 200            | 0.140            | 0.128            |
 
 **Reading.** SkillsBench reports an average lift of 16.2 percentage points for curated skills.
-Detecting a lift that size in one cell needs about 140 trials per arm. At the default of 10 trials,
-a cell only detects lifts above about 60 points.
+Detecting a lift that size in one cell needs about 150 trials per arm at `p̄` = 0.5, and about 126
+at `p̄` = 0.7. At the default of 10 trials, a cell only detects lifts above about 60 points.
 
 So a baseline result of "not shown" at small `n` means the test could not see the lift. It does not
 mean the skill adds nothing, and an emitter or renderer MUST NOT phrase it that way. The MDE is what
@@ -275,6 +348,12 @@ for reports.
 - Newcombe, _Interval estimation for the difference between independent proportions: comparison
   of eleven methods_, Statistics in Medicine 17(8): 873–890, 1998.
 - SkillsBench: <https://arxiv.org/abs/2602.12670>
+- Bowyer, Aitchison and Ivanova, _Position: Don't use the CLT in LLM evals with fewer than a few
+  hundred datapoints_, ICML 2025: <https://arxiv.org/abs/2503.01747>
+- Chen et al., _Evaluating Large Language Models Trained on Code_, 2021 (the `pass@k` estimator):
+  <https://arxiv.org/abs/2107.03374>
 
 All tables in §§ 4, 6, 7 and 8 were computed with the Wilson formula above and the standard normal
-quantiles `1.959963984540054` and `0.8416212335729143`.
+quantiles `1.959963984540054` and `0.8416212335729143`, and were recomputed independently before
+review. The exact comparison in § 5 was checked against the Wilson bound for every `n` up to 79,
+every `c` and every threshold in steps of 0.01, with no disagreement.
