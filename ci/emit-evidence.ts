@@ -6,7 +6,7 @@
  * ── Why CI-only, in ci/ ──
  *
  * intent-eval-lab is a spec/docs/Python repo with no root Node package or build.
- * This private emitter installs kernel 0.10.0 through ci/package-lock.json
+ * This private emitter installs kernel 0.12.1 through ci/package-lock.json
  * (`npm ci --prefix ci --ignore-scripts`). PR and release CI exercise the same
  * frozen dependencies. The ci/ package is private and never published.
  *
