@@ -52,7 +52,9 @@ jobs:
           fetch-depth: 0
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@v3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: v2.5.2
 
       - name: Stash committed bundle, rebuild in-CI (deterministic)
         # Rebuild from the committed source artifacts so the signed bytes are
