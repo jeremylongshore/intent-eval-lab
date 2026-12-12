@@ -46,7 +46,7 @@ test('metadata matches the independently calculated synthetic vector', () => {
     JSON.parse(
       readFileSync(new URL('./node_modules/@intentsolutions/core/package.json', import.meta.url)),
     ).version,
-    '0.10.0',
+    '0.12.1',
   );
   const fixture = JSON.parse(
     readFileSync(new URL('./canonical-payload.fixture.json', import.meta.url)),
