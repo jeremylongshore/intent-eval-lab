@@ -207,14 +207,10 @@ Detailed operational state (active engagements, sock-puppet observations, partne
 
 The required CI checks are the only merge gate. Never block a merge waiting for an AI review.
 
-- **MiniMax** (`.github/workflows/minimax-review.yml`) is **switched off** by the owner
-  (repo variable `ENABLE_MINIMAX_REVIEW=false`, 2026-12-09). The workflow stays in place.
-  Setting the variable back to `true` re-enables it. When it is on, it posts two sticky
-  advisory comments (**MiniMax Review** and **MiniMax Adversarial Review**). It builds its
-  prompt from the **base branch's** `.greptile/rules.md` + `.greptile/config.json`, so
-  review focus is edited there, never in the workflow.
-- **Greptile**: the `.greptile/` config doubles as MiniMax's rule source. The Greptile
-  App itself is not observed reviewing; read its review if one appears.
+- **MiniMax review is retired** estate-wide (owner decision, 2026-12-10). This repo carries no
+  MiniMax workflow. Do not add a MiniMax review lane without a new owner decision.
+- **Greptile**: the `.greptile/` config is kept. The Greptile App is not observed reviewing;
+  read its review if one appears. It is advisory.
 - **Gemini Code Assist** is sunset. `.gemini/` configs are kept but inert.
 
 ## Beads Issue Tracker
