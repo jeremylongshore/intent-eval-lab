@@ -1052,9 +1052,9 @@ Per audit remediation map. Filed in companion action with appropriate labels (`r
 v7 re-audit (incremental on v7 deltas only) fires when:
 
 1. v7 is committed + pushed to feat branch (allows panel access)
-2. Updated brief pack at `audit/2026-05-28-sak-incremental-audit/brief-pack/` (add `06-plan-033-v7-amendment.md` symlink)
+2. Updated brief pack at `135-RA-sak-incremental-audit/` (add `06-plan-033-v7-amendment.md` symlink)
 3. 7-seat panel re-runs per same methodology
-4. New findings file per seat at `audit/2026-05-28-sak-incremental-audit/findings/<seat>-v7-findings.md`
+4. New findings file per seat at `135-RA-sak-incremental-audit/<seat>-v7-findings.md`
 5. Synthesis appended as `synthesis-v7-addendum.md`
 6. STATUS.md updates based on v7 findings:
    - 0 new P0s → RATIFIED-WITH-DELTAS (the original 17 P1 + 13 P2 remain)

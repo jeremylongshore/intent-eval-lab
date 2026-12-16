@@ -54,24 +54,24 @@ To move from RATIFIED-WITH-DELTAS → RATIFIED:
 ## Files in this audit
 
 ```text
-audit/2026-05-28-sak-incremental-audit/
+135-RA-sak-incremental-audit/
 ├── STATUS.md                                       (this file)
-├── synthesis.md                                    (cross-seat synthesis + remediation map)
-├── brief-pack/
-│   ├── 00-plan-031-sak-amendment.md → symlink
-│   ├── 01-charter-032-draft.md → symlink
-│   ├── 02-dr-028-prior-ratification.md → symlink
-│   ├── 03-agentskills-spec-snapshot.md → symlink
-│   ├── 04-claude-docs-spec-tree.md → symlink
-│   └── 05-skillopt-digest.md → symlink
-└── findings/
-    ├── hickey-sak-findings.md      (6 findings: 2 P0, 2 P1, 2 P2)
-    ├── beck-sak-findings.md        (6 findings: 2 P0, 2 P1, 2 P2)
-    ├── karpathy-sak-findings.md    (6 findings: 2 P0, 2 P1, 2 P2)
-    ├── huyen-sak-findings.md       (6 findings: 2 P0, 3 P1, 1 P2)
-    ├── lamport-sak-findings.md     (6 findings: 2 P0, 2 P1, 2 P2)
-    ├── cunningham-sak-findings.md  (6 findings: 0 P0, 3 P1, 3 P2)
-    └── kleppmann-sak-findings.md   (6 findings: 2 P0, 3 P1, 1 P2)
+├── 00-plan-031-sak-amendment.md → symlink
+├── 01-charter-032-draft.md → symlink
+├── 02-dr-028-prior-ratification.md → symlink
+├── 03-agentskills-spec-snapshot.md → symlink
+├── 04-claude-docs-spec-tree.md → symlink
+├── 05-skillopt-digest.md → symlink
+├── hickey-sak-findings.md      (6 findings: 2 P0, 2 P1, 2 P2)
+├── beck-sak-findings.md        (6 findings: 2 P0, 2 P1, 2 P2)
+├── karpathy-sak-findings.md    (6 findings: 2 P0, 2 P1, 2 P2)
+├── huyen-sak-findings.md       (6 findings: 2 P0, 3 P1, 1 P2)
+├── lamport-sak-findings.md     (6 findings: 2 P0, 2 P1, 2 P2)
+├── cunningham-sak-findings.md  (6 findings: 0 P0, 3 P1, 3 P2)
+└── kleppmann-sak-findings.md   (6 findings: 2 P0, 3 P1, 1 P2)
+
+audit/2026-05-28-sak-incremental-audit/
+└── synthesis.md                                    (cross-seat synthesis + remediation map)
 ```
 
 ## Methodology note

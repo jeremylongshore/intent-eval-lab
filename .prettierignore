@@ -22,8 +22,9 @@ specs/_vendor/**
 projects/**
 
 # Frozen brief-pack — verbatim point-in-time copies captured for the 2026-05-26
-# plan audit; reformatting them would falsify the snapshot.
-000-docs/audit/2026-05-26-plan-audit/brief-pack/**
+# plan audit; reformatting them would falsify the snapshot. The brief pack is the
+# numbered `NN-*` files of the cluster folder.
+000-docs/134-RA-refiner-plan-audit/[0-9][0-9]-*
 
 # Offline self-test corpus parsed literally by scripts/classifier-walls.py — its
 # byte shape is load-bearing for the substring pre-wall; keep it byte-stable.

@@ -1,6 +1,6 @@
 ---
 date: 2026-05-28
-status: NEEDS-AMENDMENT — incremental Plan Audit 2026-05-28 returned 12 P0 + 17 P1 across 7 seats with 3 convergent themes. See `000-docs/audit/2026-05-28-sak-incremental-audit/synthesis.md` + STATUS.md. Plan 031 v7 amendment must fold C1/C2/C3 remediations BEFORE ISEDC Class-1 charter (DR-032 draft) convenes. Hard gate: SAK-labeled beads (sak + iec-E11*) NOT claimable under NEEDS-AMENDMENT per `audit/2026-05-28-sak-incremental-audit/STATUS.md`. Refiner-labeled beads remain claimable under DR-028 RATIFIED.
+status: NEEDS-AMENDMENT — incremental Plan Audit 2026-05-28 returned 12 P0 + 17 P1 across 7 seats with 3 convergent themes. See `000-docs/audit/2026-05-28-sak-incremental-audit/synthesis.md` + `000-docs/135-RA-sak-incremental-audit/STATUS.md`. Plan 031 v7 amendment must fold C1/C2/C3 remediations BEFORE ISEDC Class-1 charter (DR-032 draft) convenes. Hard gate: SAK-labeled beads (sak + iec-E11*) NOT claimable under NEEDS-AMENDMENT per `135-RA-sak-incremental-audit/STATUS.md`. Refiner-labeled beads remain claimable under DR-028 RATIFIED.
 supersedes_relationship: AMENDS plan 027 v5 (does NOT supersede). Plan 027 v5 body remains canonical for §§ 1-13; this doc adds § 14 SAK and is the v6 amendment.
 author: Jeremy Longshore (executor: Claude as drafting CTO; CTO-mode delegation 2026-05-28)
 ---
@@ -321,7 +321,7 @@ Incremental scope:
 
 - **NOT re-audited**: §§ 1-13 (ratified per DR-028; covered by 2026-05-26 plan audit deliverable cluster)
 - **RE-AUDITED**: § 14 SAK content only — 11 sub-sections (14.1 through 14.11)
-- **Brief pack updates** (delta only): add to existing `audit/2026-05-26-plan-audit/brief-pack/`:
+- **Brief pack updates** (delta only): add to existing `134-RA-refiner-plan-audit/`:
   - `11-sak-amendment-v6.md` (THIS doc as the artifact)
   - `12-claude-docs-spec-tree-2026-05-27.md` (the existing spec-tree from prior session that establishes 2.1.152 + `disallowed-tools` ground truth)
   - `13-agentskills-spec-v1.0-snapshot.md` (the spec snapshot)

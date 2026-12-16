@@ -121,5 +121,5 @@ extend-exclude = [
   # Machine-captured audit-data snapshots (bead dumps, brief-pack JSON) — words
   # truncated at JSON-string boundaries are not authored prose.
   "000-docs/*-data.json",
-  "000-docs/audit/**/*.json",
+  "000-docs/134-RA-refiner-plan-audit/*.json",
 ]

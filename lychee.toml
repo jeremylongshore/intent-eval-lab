@@ -38,6 +38,7 @@ exclude_path = [
   # Frozen brief-pack — verbatim point-in-time copies of live docs captured for the
   # 2026-05-26 plan audit. Their internal relative links are valid in the originals'
   # 000-docs/ location; editing the copies would falsify the snapshot, so they are
-  # excluded the same way as vendored content.
-  "000-docs/audit/2026-05-26-plan-audit/brief-pack",
+  # excluded the same way as vendored content. The brief pack is the numbered
+  # `NN-*` files of the cluster folder (the value is a regular expression).
+  "000-docs/134-RA-refiner-plan-audit/[0-9]{2}-",
 ]
