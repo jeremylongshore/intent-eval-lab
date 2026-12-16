@@ -41,7 +41,7 @@ Enforcement travels _with the code_. This repo does **not** reference any
 `~/.claude/` path from a hook or workflow.
 
 - The audit-harness is **vendored** at `.audit-harness/` (snapshot of
-  `@intentsolutions/audit-harness` v1.1.5; `PROVENANCE` records the source commit).
+  `@intentsolutions/audit-harness` v3.1.0; `PROVENANCE` records the source commit).
 - The wrapper `scripts/audit-harness` dispatches to `.audit-harness/scripts/*`.
 - `.harness-hash` pins the load-bearing files; `.harness-hash-extra-patterns`
   declares the pin scope (CI workflows, schema redirect stubs, the vendored
