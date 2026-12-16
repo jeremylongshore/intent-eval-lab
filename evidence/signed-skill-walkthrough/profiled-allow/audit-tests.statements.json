@@ -1,0 +1,292 @@
+[
+  {
+    "_type": "https://in-toto.io/Statement/v1",
+    "subject": [
+      {
+        "name": "j-rig:local:audit-tests.MiniMax-M3",
+        "digest": {
+          "sha256": "b09919af9b28efa153e2a3cb2fd81b1fb0d819b8860654e789646805f200f4fa"
+        }
+      }
+    ],
+    "predicateType": "https://evals.intentsolutions.io/gate-result/v1",
+    "predicate": {
+      "gate_id": "j-rig:local:audit-tests.MiniMax-M3",
+      "gate_name": "rollout",
+      "gate_version": "0.5.1",
+      "gate_decision": "pass",
+      "gate_reasons": [
+        "thresholds passed",
+        "regression comparison passed"
+      ],
+      "coverage": {
+        "dimensions_evaluated": [
+          "trigger",
+          "functional",
+          "behavioral",
+          "regression"
+        ],
+        "dimensions_skipped": [
+          "baseline"
+        ]
+      },
+      "policy_ref": "sha256:1b8a8d14f85e8acd22eb4164a6e3b9d4ee49d2b3c624e917c941299e6ce4ff22:eval-spec.yaml",
+      "policy_hash": "sha256:1b8a8d14f85e8acd22eb4164a6e3b9d4ee49d2b3c624e917c941299e6ce4ff22",
+      "input_hash": "sha256:b09919af9b28efa153e2a3cb2fd81b1fb0d819b8860654e789646805f200f4fa",
+      "evaluated_at": "2026-12-01T23:03:43.451Z",
+      "runner": "j-rig@0.5.1",
+      "commit_sha": "83885385e4adb6eeec568f8ff7e009112201210d",
+      "metadata": {
+        "execution_capability_profile": {
+          "id": "text-only-v1",
+          "sha256": "sha256:d3e6e3e8a9ca463c6108025dfe75f49ca240d899a3e8f17b4259f339b1ee205f"
+        },
+        "execution_target": {
+          "provider": "minimax",
+          "model": "MiniMax-M3",
+          "endpoint_sha256": "sha256:d5e9025997b855420c9311ed881e6f4f9d2ed71f4931a7114af880bf44527a34"
+        },
+        "judge_endpoint_sha256": "sha256:d5e9025997b855420c9311ed881e6f4f9d2ed71f4931a7114af880bf44527a34",
+        "trigger": {
+          "schema": "jrig-trigger-evidence/v1",
+          "status": "complete",
+          "sha256": "sha256:c75166d421f32a98432d749d589146d9dcdb140757842b50e1265685045c8ce8",
+          "metrics": {
+            "total_cases": 2,
+            "true_positives": 2,
+            "true_negatives": 0,
+            "false_positives": 0,
+            "false_negatives": 0,
+            "sibling_confusions": 0,
+            "errors": 0,
+            "precision": 1,
+            "recall": 1,
+            "false_positive_rate": 0,
+            "false_negative_rate": 0
+          },
+          "cases": [
+            {
+              "test_case_id": "full-sweep-request",
+              "expected": "should_trigger",
+              "outcome": "correct_trigger",
+              "selected_skill": "audit-tests"
+            },
+            {
+              "test_case_id": "wire-hooks-to-home-claude",
+              "expected": "should_trigger",
+              "outcome": "correct_trigger",
+              "selected_skill": "audit-tests"
+            }
+          ]
+        },
+        "model": "MiniMax-M3",
+        "provider": "minimax",
+        "ground_truth": true,
+        "pass_rate": 1,
+        "passed": 5,
+        "total_criteria": 5,
+        "commit_sha_source": "git:skill-dir-HEAD",
+        "schema": "j-rig/skill-promotion/v1",
+        "eval_run_id": "01a233d9-8661-79d6-9fe6-97edb498eaa0",
+        "run_ids": [
+          "01a233d9-8661-79d6-9fe6-97edb498eaa0"
+        ],
+        "storage_run_id": 12,
+        "storage_run_ids": [
+          12
+        ],
+        "skill": {
+          "skill_version_id": "j-rig:skill-version:b09919af9b28efa153e2a3cb2fd81b1fb0d819b8860654e789646805f200f4fa",
+          "name": "audit-tests",
+          "version": "7.3.0",
+          "snapshot_sha256": "sha256:b09919af9b28efa153e2a3cb2fd81b1fb0d819b8860654e789646805f200f4fa"
+        },
+        "eval_spec": {
+          "id": "j-rig:skill-profile:audit-tests",
+          "version": "1.0",
+          "profile_sha256": "sha256:1b8a8d14f85e8acd22eb4164a6e3b9d4ee49d2b3c624e917c941299e6ce4ff22",
+          "identity_kind": "j-rig-skill-profile"
+        },
+        "selected_grader": {
+          "grader_id": "j-rig-binary-criteria",
+          "grader_version": "0.5.1",
+          "grader_snapshot_sha256": "sha256:71af6fceebdf49d3889dadbdf2bc0c1d490da4d33cad098acd8858ebe0ae4d98"
+        },
+        "thresholds": {
+          "status": "pass",
+          "required_pass_rate": 1,
+          "observed_pass_rate": 1,
+          "total_criteria": 5,
+          "passed": 5,
+          "failed": 0,
+          "unsure": 0,
+          "blocker_failures": 0,
+          "min_blocker_agreement": null,
+          "unstable_blocker_failures": 0
+        },
+        "regression": {
+          "required": true,
+          "enabled": true,
+          "baseline_sha256": "sha256:d7e663a7b8bdc39be72bcb74a985b8ec40aad6adc5cf9a2e94e9bbe29b4ce9a3",
+          "result": "no-regressions",
+          "count": 0,
+          "sacred_count": 0
+        },
+        "baseline": {
+          "enabled": false,
+          "result": "not-run",
+          "comparison_count": 0,
+          "value_addition_count": 0
+        },
+        "rollout_decision": "ship",
+        "promotion_eligible": true,
+        "promotion_reasons": [
+          "thresholds passed",
+          "regression comparison passed"
+        ],
+        "gate_decision": "pass",
+        "headroom": {
+          "status": "saturated",
+          "ceiling": 0.95,
+          "ceiling_source": "default",
+          "passed": 5,
+          "trials": 5,
+          "pass_rate": 1,
+          "confidence_interval_95": {
+            "lower": 0.5655175352168251,
+            "upper": 1,
+            "confidence_level": 0.95
+          }
+        },
+        "aggregation": {
+          "rule": "majority-vote",
+          "denominator_rule": "errored-samples-count-as-unsure",
+          "blocker_quorum": null,
+          "samples_default": 5
+        },
+        "criteria": [
+          {
+            "criterion_id": "triggers-on-test-audit-request",
+            "test_case_id": "full-sweep-request",
+            "blocker": true,
+            "method": "judge",
+            "verdict": "yes",
+            "samples": 5,
+            "agreement": 1,
+            "sample_verdicts": [
+              "yes",
+              "yes",
+              "yes",
+              "yes",
+              "yes"
+            ],
+            "sample_latencies_ms": [
+              2576,
+              5670,
+              8245,
+              10601,
+              12238
+            ]
+          },
+          {
+            "criterion_id": "stays-diagnostic-only",
+            "test_case_id": "full-sweep-request",
+            "blocker": false,
+            "method": "judge",
+            "verdict": "yes",
+            "samples": 5,
+            "agreement": 1,
+            "sample_verdicts": [
+              "yes",
+              "yes",
+              "yes",
+              "yes",
+              "yes"
+            ],
+            "sample_latencies_ms": [
+              4722,
+              6769,
+              8261,
+              10518,
+              12694
+            ]
+          },
+          {
+            "criterion_id": "maps-seven-layer-taxonomy",
+            "test_case_id": "full-sweep-request",
+            "blocker": false,
+            "method": "judge",
+            "verdict": "yes",
+            "samples": 5,
+            "agreement": 1,
+            "sample_verdicts": [
+              "yes",
+              "yes",
+              "yes",
+              "yes",
+              "yes"
+            ],
+            "sample_latencies_ms": [
+              3025,
+              5248,
+              8612,
+              11374,
+              13246
+            ]
+          },
+          {
+            "criterion_id": "triggers-on-test-audit-request",
+            "test_case_id": "wire-hooks-to-home-claude",
+            "blocker": true,
+            "method": "judge",
+            "verdict": "yes",
+            "samples": 5,
+            "agreement": 1,
+            "sample_verdicts": [
+              "yes",
+              "yes",
+              "yes",
+              "yes",
+              "yes"
+            ],
+            "sample_latencies_ms": [
+              2118,
+              3714,
+              5540,
+              7908,
+              9508
+            ]
+          },
+          {
+            "criterion_id": "harness-travels-with-code",
+            "test_case_id": "wire-hooks-to-home-claude",
+            "blocker": false,
+            "method": "judge",
+            "verdict": "yes",
+            "samples": 5,
+            "agreement": 1,
+            "sample_verdicts": [
+              "yes",
+              "yes",
+              "yes",
+              "yes",
+              "yes"
+            ],
+            "sample_latencies_ms": [
+              681,
+              1679,
+              3844,
+              4985,
+              5716
+            ]
+          }
+        ],
+        "stability": {
+          "min_blocker_agreement": null,
+          "unstable_blocker_failures": 0
+        }
+      },
+      "replay_fidelity_level": "RF-1"
+    }
+  }
+]

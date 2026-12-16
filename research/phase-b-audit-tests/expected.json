@@ -1,0 +1,14 @@
+{
+  "jrig_commit": "04967faaa2e655e28f30952fa20b74feb33cfdad",
+  "marketplace_commit": "a9dd5c02a3793412ed35525efd460b399554be13",
+  "public_prior_sha256": "d7e663a7b8bdc39be72bcb74a985b8ec40aad6adc5cf9a2e94e9bbe29b4ce9a3",
+  "public_test_cases": 2,
+  "public_case_criterion_pairs": 5,
+  "public_pairs_passed": 5,
+  "taxonomy_yes_votes": 3,
+  "taxonomy_total_votes": 5,
+  "synthetic_draft_items": 211,
+  "synthetic_draft_sha256": "68a98a302dc0eeff5ec565a5071ae3ab42e6c464e14ec83a0e016efe37bcbc12",
+  "draft_score": "rejected-missing-expectations",
+  "evaluator_calls": 0
+}

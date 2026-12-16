@@ -37,7 +37,7 @@ jobs:
       # equals the local one: vendored upstream snapshots, the gitignored
       # projects/ symlinks, the frozen self-test fixture corpus, and raw research
       # output are not authored prose to lint.
-      - uses: DavidAnson/markdownlint-cli2-action@ded1f9488f68a970bc66ea5619e13e9b52e601cd # v23.2.0
+      - uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
         with:
           globs: |
             **/*.md
@@ -78,7 +78,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "20"
       # Pinned exact so local `prettier --check` matches CI byte-for-byte —
