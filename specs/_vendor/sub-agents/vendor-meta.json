@@ -1,7 +1,7 @@
 {
   "surface_id": "sub-agents",
-  "sha256": "f7a49266d42328f2a24ab778e2c28689d527b57da737e52b8928f6e275ca01e3",
-  "bytes": 107123,
-  "updated_at": "2026-09-30T09:22:40Z",
-  "source_raw_record": "archive/raw/sub-agents/20260930T092240Z.meta.json"
+  "sha256": "d915459043d8c5889f5ac5163e1962504e1fecb91a5056296a7cf1ea4486dc15",
+  "bytes": 113589,
+  "updated_at": "2026-12-16T06:22:28Z",
+  "source_raw_record": "archive/raw/sub-agents/20261216T062228Z.meta.json"
 }

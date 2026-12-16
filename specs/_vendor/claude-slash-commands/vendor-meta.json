@@ -1,7 +1,7 @@
 {
   "surface_id": "claude-slash-commands",
-  "sha256": "5bab300fa2392fe456e6a4834a6672290bcf971af49b34ed98fe61945bfeeb7a",
-  "bytes": 100594,
-  "updated_at": "2026-10-01T09:24:14Z",
-  "source_raw_record": "archive/raw/claude-slash-commands/20261001T092414Z.meta.json"
+  "sha256": "e7e56ff8b615b83f32d87ddf68ab60f462e88574f3e09c60167c8f0c14dd012d",
+  "bytes": 109555,
+  "updated_at": "2026-12-16T06:22:28Z",
+  "source_raw_record": "archive/raw/claude-slash-commands/20261216T062228Z.meta.json"
 }
