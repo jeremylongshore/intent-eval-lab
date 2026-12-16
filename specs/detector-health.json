@@ -10,20 +10,15 @@
       "target_pct": 100.0
     },
     "no-fetch-error-streaks": {
-      "detail": "effectively unmonitored (fetch_error_streak >= 3): anthropic-engineering (streak=28)",
-      "pass": false,
+      "detail": "all 16 tracked surfaces under the streak threshold (3)",
+      "pass": true,
       "streak_threshold": 3,
-      "surfaces_at_or_over_threshold": [
-        {
-          "fetch_error_streak": 28,
-          "surface": "anthropic-engineering"
-        }
-      ]
+      "surfaces_at_or_over_threshold": []
     },
     "watcher-run-recent": {
-      "detail": "last successful watcher run 2026-11-29T17:38:43Z was 0.0h ago (max gap 26h)",
+      "detail": "last successful watcher run 2026-12-16T06:22:32Z was 0.0h ago (max gap 26h)",
       "gap_hours": 0.0,
-      "last_run_utc": "2026-11-29T17:38:43Z",
+      "last_run_utc": "2026-12-16T06:22:32Z",
       "max_gap_hours": 26.0,
       "pass": true
     }
@@ -32,44 +27,44 @@
     {
       "adopted": true,
       "authority_tier": "official-spec",
-      "baseline_sha256": "bf4137a702014f82a022de532e597c5f92ea86fb53fe29ea27bee3bbc1d19738",
+      "baseline_sha256": "acbdc4d59714f24ec5a47031c9ea1e55c7f7074388406dbf5a11135f7d95b788",
       "contract": "skill-frontmatter",
       "divergences_outstanding": 7,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "agentskills-spec"
     },
     {
       "adopted": false,
       "authority_tier": "release-feed",
-      "baseline_sha256": "f99507064aeba1e13c4ff77d3b1d84a9f74a575bbeb088038dbaa505a31ae70f",
+      "baseline_sha256": "80fd69e24b9aeb6d0d214246474d5ee234ee0963694a91cc53c340be3872ed1b",
       "contract": "cross-cutting-signal",
       "divergences_outstanding": 0,
-      "fetch_error_streak": 28,
-      "last_ok_utc": "2026-10-29T15:59:28Z",
+      "fetch_error_streak": 0,
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "anthropic-engineering"
     },
     {
       "adopted": false,
       "authority_tier": "changelog",
-      "baseline_sha256": "4192cfdae7e1401a199984dcc4910cdb8491550eadb2150a541d55d4464aa5ad",
+      "baseline_sha256": "3c0b3358afe21995e90b4830cbf5a46e97e77ce285b1a0a26c8c9c31834d8c00",
       "contract": "version-signal",
       "divergences_outstanding": 0,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "claude-code-changelog"
     },
     {
       "adopted": false,
       "authority_tier": "changelog",
-      "baseline_sha256": "f0443805839ed550582a6c8f1d9707a2796224912dd7cbe2a43109d5f95e9ec0",
+      "baseline_sha256": "a879de7cac63fbfb4e1686ed7a7dd9f39cef196e93fa0dfde924b05be8694064",
       "contract": "version-signal",
       "divergences_outstanding": 0,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "claude-code-npm"
     },
@@ -80,40 +75,40 @@
       "contract": "version-signal",
       "divergences_outstanding": 0,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "claude-code-releases"
     },
     {
       "adopted": true,
       "authority_tier": "reference",
-      "baseline_sha256": "2d47606a51923554f32df7e157d62e56af10d0172ef71a722debbbf017ec3111",
+      "baseline_sha256": "143858af8e8831f1379710694d9c89ddbde804090ea8c4aa6c201bd129f519cd",
       "contract": "hook-config",
       "divergences_outstanding": 1,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "claude-hooks"
     },
     {
       "adopted": true,
       "authority_tier": "reference",
-      "baseline_sha256": "7587a3251756cd151948718b70fff20fd26e3a4b545858d172d0941d57ab8f10",
+      "baseline_sha256": "63e45fbd2d3980dcdd7f30b601d47ecfd51f4a2af741c6d3a89f265fd9684da6",
       "contract": "hook-config",
       "divergences_outstanding": 0,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "claude-settings"
     },
     {
       "adopted": false,
       "authority_tier": "reference",
-      "baseline_sha256": "1397959cc8633f421c4ca9054848653c203c3fbcb771335ff84d865eefcc9f83",
+      "baseline_sha256": "e7e56ff8b615b83f32d87ddf68ab60f462e88574f3e09c60167c8f0c14dd012d",
       "contract": "skill-frontmatter",
       "divergences_outstanding": 0,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "claude-slash-commands"
     },
@@ -124,7 +119,7 @@
       "contract": "mcp-config",
       "divergences_outstanding": 0,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "mcp-releases"
     },
@@ -135,51 +130,51 @@
       "contract": "mcp-config",
       "divergences_outstanding": 1,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "mcp-schema-ts"
     },
     {
       "adopted": true,
       "authority_tier": "official-spec",
-      "baseline_sha256": "995a3ad8dbd15a3ff8322779ef4be3a90c599f3bd696215de6b2933e4dac96f6",
+      "baseline_sha256": "4c4de0cbb0faa00f884f681c5dc1b93f806789d733736ac5ff7f2edd21d39f1c",
       "contract": "mcp-config",
       "divergences_outstanding": 0,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "mcp-spec-docs"
     },
     {
       "adopted": true,
       "authority_tier": "anthropic-doc",
-      "baseline_sha256": "dce8b5351ae0131498086056e6f47820f9ce5f457801b89d28d75b3743d48434",
+      "baseline_sha256": "a136d153bec979c2d7ad0acd6997f0278729ad889fe6d78c3d6acfc0bfea3cd3",
       "contract": "skill-frontmatter",
       "divergences_outstanding": 0,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "platform-skills-overview"
     },
     {
       "adopted": true,
       "authority_tier": "reference",
-      "baseline_sha256": "4f38a9eda591e607aff74f79458e19d1738f20642199941c6d05805bd1dac189",
+      "baseline_sha256": "8e0ad11b3d287acd0e064d6ea22c9e9022a03abfe90b6342451bef31c387f37d",
       "contract": "marketplace-catalog",
       "divergences_outstanding": 1,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "plugin-marketplaces"
     },
     {
       "adopted": true,
       "authority_tier": "reference",
-      "baseline_sha256": "bcd6278cef41259de55b509ae9d9f91c9d2fba1c369798ec1a6667738ae32986",
+      "baseline_sha256": "35c2c5c58c78680d908c7d6fcded41bebb92e51e171de5317a3409309ffe8450",
       "contract": "plugin-manifest",
       "divergences_outstanding": 1,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "plugins-reference"
     },
@@ -190,52 +185,50 @@
       "contract": "skill-frontmatter",
       "divergences_outstanding": 0,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "skills-releases"
     },
     {
       "adopted": true,
       "authority_tier": "reference",
-      "baseline_sha256": "ea4073e89b1cc4dca489ef6dec2d24b9e4c88a7c63e8978a62cd5080abc68621",
+      "baseline_sha256": "d915459043d8c5889f5ac5163e1962504e1fecb91a5056296a7cf1ea4486dc15",
       "contract": "agent-definition",
       "divergences_outstanding": 1,
       "fetch_error_streak": 0,
-      "last_ok_utc": "2026-11-29T17:38:38Z",
+      "last_ok_utc": "2026-12-16T06:22:24Z",
       "monitored": true,
       "surface": "sub-agents"
     }
   ],
-  "evaluated_at": "2026-11-29T17:38:46Z",
-  "failing_conditions": [
-    "no-fetch-error-streaks"
-  ],
+  "evaluated_at": "2026-12-16T06:22:33Z",
+  "failing_conditions": [],
   "health_version": "detector-health/v1",
   "inputs": {
-    "specs/lineage/coverage-map.json": "b6c83f7734494cd83f64c88026af0bfcecb5b73b3408a6072c4d56117820db5b",
-    "specs/snapshots/.sha/agentskills-spec.sha": "04e8e9eb7feca0d6f3487252c03b3d5cb289030a8cfb165b65cc3dfcbc5fd49a",
-    "specs/snapshots/.sha/anthropic-engineering.sha": "f7b2166fb88215842ced23bb35ac38bbc13c313fb4a0fd862032c5684ebd33db",
-    "specs/snapshots/.sha/claude-code-changelog.sha": "036b09a549b79a23e6611686608fd7e0c2cfc2cc80e8a305e6ccf302fef7c9bf",
-    "specs/snapshots/.sha/claude-code-npm.sha": "631b06bb0b2db02cc92fcc09ac439b170da22a26be4ae8cb9ecc1d1e8e523f64",
+    "specs/lineage/coverage-map.json": "0c3c5126cde1757fd7bac8eed545c50f5cd08e00eb82ca5f654e3853bd11f472",
+    "specs/snapshots/.sha/agentskills-spec.sha": "47f86687789745a42cc91d03779f5a9f1b012845be2663a2ea714da5f7b114e3",
+    "specs/snapshots/.sha/anthropic-engineering.sha": "9a1bba232bdd78f679a6f00ebd88563f5755e36ffc5ba36249fef8cd92be17b1",
+    "specs/snapshots/.sha/claude-code-changelog.sha": "c1167cc4314115c575e6528cf136f9c2e52bb20bbecfbd02bb07dc661758cbed",
+    "specs/snapshots/.sha/claude-code-npm.sha": "6d99a16b619f18f90900a34dbd7f9d5f4f98d5455f980fd048ac74a9ea58c1ff",
     "specs/snapshots/.sha/claude-code-releases.sha": "40e6fa03facce13fbf32fa6edcbab623dd49c3579d7e1d72e64c983a68bf8807",
-    "specs/snapshots/.sha/claude-hooks.sha": "9dd279f315483994e35817996af23779cd7a4da6881a6da18c7997296142dcb9",
-    "specs/snapshots/.sha/claude-settings.sha": "ea9a87d12976080db1397300820a45488ad517cd86f6c2a7233816e21181c602",
-    "specs/snapshots/.sha/claude-slash-commands.sha": "710e7e41a7633c35b03cd525928ce9facbe4ee2655c8ad063f6ec093589a516b",
+    "specs/snapshots/.sha/claude-hooks.sha": "c17438e996c2f72ef12e0aeb8511878f263dc426116de74fe60e3f83f9770cc6",
+    "specs/snapshots/.sha/claude-settings.sha": "cca1553ad2fe5ecd38e2c1e8470cf93325c872efed4240b76ad12a5ef1bc7532",
+    "specs/snapshots/.sha/claude-slash-commands.sha": "a36d67c7cf846cc017b0c8b5d1528943788a149cd94de7fb0df548cd5d83cfdb",
     "specs/snapshots/.sha/mcp-releases.sha": "abacf9472a98686b4a292a255a81707532fbb14a1eeaf4976cc0a93cb2428a29",
     "specs/snapshots/.sha/mcp-schema-ts.sha": "39d1a3d0c446945204b2b244d3a70a74e3976d11b5e13895115299e89b28980a",
-    "specs/snapshots/.sha/mcp-spec-docs.sha": "3b8f854a65a74d523a81debd60f9a759f063e82f5bce127a8a692ee33c3f15db",
-    "specs/snapshots/.sha/platform-skills-overview.sha": "70530633a2f9ad6101a674412fbe8f370130f7b6c77cae5abc1fd8550f4fc0de",
-    "specs/snapshots/.sha/plugin-marketplaces.sha": "7e3270d47007af08f026207e870abbf32a3fecb3c1ddb5528f0eb31d7fe14cc1",
-    "specs/snapshots/.sha/plugins-reference.sha": "fd71666cf4aa178b04e749fba52ef4912e8661ffd42d9a48a2eb63a191056bdc",
+    "specs/snapshots/.sha/mcp-spec-docs.sha": "13e8a770cdf7de558b66ba0761296f3d5408b3113e06186c206208e51d6cd90f",
+    "specs/snapshots/.sha/platform-skills-overview.sha": "a8260abe33de0412d6b66d7357a61e3fa4be1a6bf32511e1c10739b2599373ca",
+    "specs/snapshots/.sha/plugin-marketplaces.sha": "9c8fbd61f0d263744874a36d295b4eb83d60773224314ee30eb2b17039a1f0b9",
+    "specs/snapshots/.sha/plugins-reference.sha": "fa0a0c995948d5ec18d8ee934f6bb7b1e08d616cfb018f25977bbb582e078cdf",
     "specs/snapshots/.sha/skills-releases.sha": "698ed71afca22f55068c34b7d92ea5b6551f6bd4ce8a126a5b1b4c68de349668",
-    "specs/snapshots/.sha/sub-agents.sha": "d08046caa2909005cf6e348c4222ff9c6a3807780e114d7c7d2e465164eb74cf",
-    "specs/snapshots/.state.json": "254cc778a529a43f330eba6da5efa4fe7e5901cb4ff6f138b20a9c0c2beb6250",
-    "specs/upstream-surface-registry.v1.json": "bdf5f4d516328c1ca1ce93a21bb72df7f1b366d5d96d47b3cee950d590af2146"
+    "specs/snapshots/.sha/sub-agents.sha": "a7fdc3b6ec443ec181d7c7e51c936aceb6e11f2bc5b39d719c4bf8f481f328eb",
+    "specs/snapshots/.state.json": "ced1fef46949d0946894c7f61db1443f3d5f776a9cc4d098d22652853463c56f",
+    "specs/upstream-surface-registry.v1.json": "b62095d44e1499c8c440ebaf8c116b6c958646d586360b6035b1fa274f8ebf85"
   },
   "lineage": {
     "convergence_triggers_fired": 0,
     "divergences_outstanding": 12,
     "surfaces_adopted": 11
   },
-  "verdict": "DEGRADED"
+  "verdict": "HEALTHY"
 }

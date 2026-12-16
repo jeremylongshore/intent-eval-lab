@@ -4,7 +4,7 @@
   <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/releases"/>
   <link type="application/atom+xml" rel="self" href="https://github.com/anthropics/skills/releases.atom"/>
   <title>Release notes from skills</title>
-  <updated>2026-11-29T17:38:40Z</updated>
+  <updated>2026-12-16T06:22:29Z</updated>
 </feed>
 
 <?xml version="1.0" encoding="UTF-8"?>
@@ -13,7 +13,88 @@
   <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commits/main"/>
   <link type="application/atom+xml" rel="self" href="https://github.com/anthropics/skills/commits/main.atom"/>
   <title>Recent Commits to skills:main</title>
-  <updated>2026-11-16T14:22:47Z</updated>
+  <updated>2026-12-04T17:28:56Z</updated>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/c82f95bc9d46711013adb11f692bcd915f559ce0</id>
+    <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commit/c82f95bc9d46711013adb11f692bcd915f559ce0"/>
+    <title>
+        Update claude-api skill: harness audit, vision, and SDK examples (#2335)
+    </title>
+    <updated>2026-12-04T17:28:56Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/122662504?s=30&amp;v=4"/>
+    <author>
+      <name>rlancemartin</name>
+      <uri>https://github.com/rlancemartin</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update claude-api skill: harness audit, vision, and SDK examples (#2335)
+
+* Update claude-api skill: harness audit, image coordinates, and SDK examples
+
+Add guides for auditing agent harnesses and working with image coordinates, and expand the SDK examples. Update API guidance to match current behavior, including tool approvals, thinking-block checks, and platform support.
+
+Co-authored-by: lance &amp;lt;lance@anthropic.com&amp;gt;
+
+* Fix tool loop, approval, and container handling in claude-api skill
+
+Prevent the updated examples from running cut-off or unapproved tool calls, and preserve containers, citations, and caller data between requests. Also correct code execution results, eval retries, file limits, and combined audit rules.
+
+Co-authored-by: lance &amp;lt;lance@anthropic.com&amp;gt;
+
+---------
+
+Co-authored-by: Claude &amp;lt;noreply@anthropic.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
+  <entry>
+    <id>tag:github.com,2008:Grit::Commit/6e83444ffacecd38b93d1be8381967de84a427f6</id>
+    <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commit/6e83444ffacecd38b93d1be8381967de84a427f6"/>
+    <title>
+        Update claude-api skill: Claude Fable 5.2, API version 2026-10-21, an…
+    </title>
+    <updated>2026-12-01T23:11:23Z</updated>
+    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/122662504?s=30&amp;v=4"/>
+    <author>
+      <name>rlancemartin</name>
+      <uri>https://github.com/rlancemartin</uri>
+    </author>
+    <content type="html">
+      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update claude-api skill: Claude Fable 5.2, API version 2026-10-21, and new guides (#2327)
+
+* Update claude-api skill: Claude Fable 5.2, API version 2026-10-21, and new guides
+
+Bring the skill up to date with the current public docs: Claude Fable 5.2 and
+Claude Mythos 5.2, API version 2026-10-21, model retirements, and Managed
+Agents as the default for new agents. Add guides for message threads,
+OpenTelemetry, latency optimization, and Claude Models on Google Cloud
+(Anthropic managed).
+
+Keep the existing public-only wording in SKILL.md, shared/evals/ and
+shared/model-migration.md. Make the latency probe report every resent request,
+and refuse --fresh on captures that replay thinking blocks.
+
+Co-authored-by: lance &amp;lt;lance@anthropic.com&amp;gt;
+
+* Update claude-api skill: align guidance with the published docs
+
+Match the Claude Fable 5.2 prompting advice, the prefix check notes and the
+Amazon Bedrock caching note to the wording and figures in the public docs.
+
+Co-authored-by: lance &amp;lt;lance@anthropic.com&amp;gt;
+
+* Update claude-api skill: match more guidance to the published docs
+
+Bring the Managed Agents, OpenTelemetry, cost, latency, Admin API and
+authentication notes in line with the public docs, and shorten details
+the docs don&amp;#39;t cover.
+
+Co-authored-by: lance &amp;lt;lance@anthropic.com&amp;gt;
+
+---------
+
+Co-authored-by: Claude &amp;lt;noreply@anthropic.com&amp;gt;&lt;/pre&gt;
+    </content>
+  </entry>
   <entry>
     <id>tag:github.com,2008:Grit::Commit/e4bb5d960d87126ff3b3a8af1a104b7db67560ba</id>
     <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commit/e4bb5d960d87126ff3b3a8af1a104b7db67560ba"/>
@@ -493,114 +574,6 @@ launch wave:
   create-only on sessions, deployments gain an update endpoint
 
 No-Verification-Needed: markdown-only skill content sync&lt;/pre&gt;
-    </content>
-  </entry>
-  <entry>
-    <id>tag:github.com,2008:Grit::Commit/b29e7cf65e5cb78a5ac33d582270551bc74a14eb</id>
-    <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commit/b29e7cf65e5cb78a5ac33d582270551bc74a14eb"/>
-    <title>
-        Update claude-api skill: Claude Opus 5 (#1476)
-    </title>
-    <updated>2026-07-24T20:12:34Z</updated>
-    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/122662504?s=30&amp;v=4"/>
-    <author>
-      <name>rlancemartin</name>
-      <uri>https://github.com/rlancemartin</uri>
-    </author>
-    <content type="html">
-      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update claude-api skill: Claude Opus 5 (#1476)
-
-* Update claude-api skill: Claude Opus 5
-
-- Add Claude Opus 5 (`claude-opus-5`) as the default model across all
-  SDK examples, model tables, pricing, and migration guidance.
-- Add an Opus 5 migration section covering the API changes that come
-  with it, and move Opus 4.8 into the previous-generation slot.
-- Drop the Opus 4.7 fast-mode guidance, which no longer applies.
-- Scope the server-side fallbacks beta header to the current version.
-
-* Update claude-api skill: Opus 5 fast-follow corrections
-
-- Server-side refusal fallbacks are available on Claude Platform on AWS,
-  not just the Claude API. Correct the availability statements in
-  SKILL.md, the migration guide, and the platform-availability table.
-- Simplify the effort guidance: start at `high` (the API default) and
-  sweep down, rather than starting at `xhigh` for coding work.
-- Add a time-to-first-token section with the prompt instruction that
-  reduces pre-answer thinking on latency-sensitive routes.
-- Replace the two separate thinking-disabled mitigations with the single
-  combined instruction that covers both failure modes.&lt;/pre&gt;
-    </content>
-  </entry>
-  <entry>
-    <id>tag:github.com,2008:Grit::Commit/1f630fdf9259cec4a14913127dfd7c3b69ef72eb</id>
-    <link type="text/html" rel="alternate" href="https://github.com/anthropics/skills/commit/1f630fdf9259cec4a14913127dfd7c3b69ef72eb"/>
-    <title>
-        Update claude-api skill: Managed Agents July launch wave, partner pri…
-    </title>
-    <updated>2026-07-22T18:20:09Z</updated>
-    <media:thumbnail height="30" width="30" url="https://avatars.githubusercontent.com/u/122662504?s=30&amp;v=4"/>
-    <author>
-      <name>rlancemartin</name>
-      <uri>https://github.com/rlancemartin</uri>
-    </author>
-    <content type="html">
-      &lt;pre style=&#39;white-space:pre-wrap;width:81ex&#39;&gt;Update claude-api skill: Managed Agents July launch wave, partner pricing, tool-runner corrections (#1463)
-
-Syncs the claude-api skill with the current upstream source.
-
-## Managed Agents — five new features
-
-- `effort` on the agent&amp;#39;s `model` object (a level string or `{&amp;quot;type&amp;quot;: &amp;quot;&amp;lt;level&amp;gt;&amp;quot;}`).
-  It is agent-configuration only: setting it in a per-session `model` override is
-  silently ignored.
-- Optional `version` on agent update, for optimistic concurrency. Omit it for
-  last-write-wins.
-- `initial_events` on session create, collapsing create plus first send into one
-  call. Validation is all-or-nothing and only `user.message` and
-  `user.define_outcome` are accepted.
-- Environment and memory-store webhooks: four `environment.*` events and three
-  `memory_store.*` events.
-- Event deltas on per-thread streams. Previews are thread-scoped, so a child
-  thread&amp;#39;s previews never reach the session-level stream.
-
-## Corrections to behavior the skill already documented
-
-- Tool output offload triggers at 100,000 characters (~25k tokens), not 100K
-  tokens, and covers built-in tools rather than MCP alone.
-- `system.message` works on four models, checks only the primary model, appends
-  system context instead of replacing the prompt, and is accepted during a
-  `requires_action` idle when it trails a tool result in the same request.
-- Vault-to-MCP credential matching is normalized (scheme and host lowercased,
-  default ports and trailing slashes stripped), not byte-exact.
-- Multiagent depth greater than 1 is a validation error, not silently ignored.
-- Outcome `interrupted` fires even when evaluation never started, and then
-  carries an empty-string `outcome_evaluation_start_id`.
-- Deployment jitter is 15% of the run interval, floor 5s, cap 9 minutes.
-- Webhooks retry three times with jittered 5-120s backoff, then drop silently.
-  Auto-disable is duration-based with three named triggers.
-- `session.status_terminated` means completion or error.
-- `agent.thinking` is a progress signal and carries no thinking content.
-- `processed_at` is already populated on first sighting for
-  `user.define_outcome`, `user.custom_tool_result`, and `user.tool_result`.
-- Session creation does not provision the sandbox.
-- Skill `version` applies to Anthropic-authored skills too.
-- Console-created vault credentials are header-injection only, and vault
-  environment-variable substitution skips secrets in URL paths.
-- Console trace URLs need the real workspace ID when the API key is not in the
-  Default workspace.
-
-## Elsewhere in the skill
-
-- Note partner pricing under the first-party price table: Microsoft Foundry
-  bills at standard API rates, while Amazon Bedrock and Vertex AI are
-  partner-operated with separate pricing.
-- Correct the tool-runner human-in-the-loop guidance, which previously pointed
-  readers at the manual loop for approval gates the runner&amp;#39;s per-turn hooks
-  already cover.
-- Repoint links away from the retired documentation hosts.
-- Dedupe eagerly loaded SKILL.md content that the per-section files already
-  cover.&lt;/pre&gt;
     </content>
   </entry>
 </feed>

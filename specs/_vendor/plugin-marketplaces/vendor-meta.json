@@ -1,7 +1,7 @@
 {
   "surface_id": "plugin-marketplaces",
-  "sha256": "4f38a9eda591e607aff74f79458e19d1738f20642199941c6d05805bd1dac189",
-  "bytes": 49648,
-  "updated_at": "2026-11-29T17:38:40Z",
-  "source_raw_record": "archive/raw/plugin-marketplaces/20261129T173840Z.meta.json"
+  "sha256": "8e0ad11b3d287acd0e064d6ea22c9e9022a03abfe90b6342451bef31c387f37d",
+  "bytes": 49985,
+  "updated_at": "2026-12-16T06:22:28Z",
+  "source_raw_record": "archive/raw/plugin-marketplaces/20261216T062228Z.meta.json"
 }

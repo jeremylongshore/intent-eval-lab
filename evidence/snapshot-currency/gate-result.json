@@ -2,12 +2,13 @@
   "_type": "https://in-toto.io/Statement/v1",
   "predicate": {
     "advisory_severity": "warn",
-    "commit_sha": "5a80441e954772ed810ad82c1d4efb10be308cab",
+    "commit_sha": "4d21f87ca387df58ea88a95bd518cc750823eb76",
     "coverage": {
       "dimensions_evaluated": [
         "claude-code-changelog",
         "claude-code-npm",
         "platform-skills-overview",
+        "anthropic-engineering",
         "skills-releases",
         "agentskills-spec",
         "mcp-schema-ts",
@@ -21,11 +22,9 @@
         "mcp-releases",
         "claude-code-releases"
       ],
-      "dimensions_skipped": [
-        "anthropic-engineering"
-      ]
+      "dimensions_skipped": []
     },
-    "evaluated_at": "2026-11-29T17:38:40.000Z",
+    "evaluated_at": "2026-12-16T06:22:27.000Z",
     "gate_decision": "advisory",
     "gate_id": "spec-drift-watch:ci:snapshot-currency",
     "gate_name": "spec-snapshot-currency",
@@ -33,6 +32,7 @@
       "snapshot-drift:claude-code-changelog",
       "snapshot-drift:claude-code-npm",
       "snapshot-drift:platform-skills-overview",
+      "snapshot-drift:anthropic-engineering",
       "snapshot-drift:agentskills-spec",
       "snapshot-drift:mcp-schema-ts",
       "snapshot-drift:mcp-spec-docs",
@@ -41,14 +41,13 @@
       "snapshot-drift:claude-slash-commands",
       "snapshot-drift:plugins-reference",
       "snapshot-drift:sub-agents",
-      "snapshot-drift:plugin-marketplaces",
-      "unobserved-surfaces:anthropic-engineering"
+      "snapshot-drift:plugin-marketplaces"
     ],
     "gate_version": "1.0.0",
-    "input_hash": "sha256:301174e25b5eb02878443dceb4bc70c2b89f536876f2f1aba59199d89c5f5263",
+    "input_hash": "sha256:71dd80bc8c55f5282513cf9ee558827c6af662a159b98abcad769b74e8e4d78d",
     "metadata": {
       "authority": "Blueprint B § 7.4 (gate-result/v1); DR-010 Q3 unification thesis",
-      "checked_at": "2026-11-29T17:38:38Z",
+      "checked_at": "2026-12-16T06:22:24Z",
       "sources_total": 16
     },
     "policy_hash": "sha256:017ccad9dc494f12116e572c6b8edd0f50c5f781c742566110507fdfd36866eb",
@@ -59,7 +58,7 @@
   "subject": [
     {
       "digest": {
-        "sha256": "301174e25b5eb02878443dceb4bc70c2b89f536876f2f1aba59199d89c5f5263"
+        "sha256": "71dd80bc8c55f5282513cf9ee558827c6af662a159b98abcad769b74e8e4d78d"
       },
       "name": "spec-drift-watch:ci:snapshot-currency"
     }

@@ -2,33 +2,33 @@
 
 # Detector health
 
-## Verdict: DEGRADED
+## Verdict: HEALTHY
 
-Failing condition(s) first:
+All composite-predicate conditions pass:
 
-- **FAIL** `no-fetch-error-streaks` — effectively unmonitored (fetch_error_streak >= 3): anthropic-engineering (streak=28)
-- ok `watcher-run-recent` — last successful watcher run 2026-11-29T17:38:43Z was 0.0h ago (max gap 26h)
+- ok `watcher-run-recent` — last successful watcher run 2026-12-16T06:22:32Z was 0.0h ago (max gap 26h)
+- ok `no-fetch-error-streaks` — all 16 tracked surfaces under the streak threshold (3)
 - ok `coverage-at-target` — 16/16 registered surfaces monitored (100.0% of target 100%)
 
-Lineage: 11 surfaces adopted, 12 divergences outstanding, 0 convergence triggers fired. Evaluated at 2026-11-29T17:38:46Z.
+Lineage: 11 surfaces adopted, 12 divergences outstanding, 0 convergence triggers fired. Evaluated at 2026-12-16T06:22:33Z.
 
 ## Drift table (per registered surface)
 
 | Surface | Contract | Monitored | Baseline | Error streak | Adopted | Divergences outstanding |
 |---|---|---|---|---|---|---|
-| agentskills-spec | skill-frontmatter | yes | `bf4137a70201…` | 0 | yes | 7 |
-| anthropic-engineering | cross-cutting-signal | yes | `f99507064aeb…` | 28 | — | 0 |
-| claude-code-changelog | version-signal | yes | `4192cfdae7e1…` | 0 | — | 0 |
-| claude-code-npm | version-signal | yes | `f0443805839e…` | 0 | — | 0 |
+| agentskills-spec | skill-frontmatter | yes | `acbdc4d59714…` | 0 | yes | 7 |
+| anthropic-engineering | cross-cutting-signal | yes | `80fd69e24b9a…` | 0 | — | 0 |
+| claude-code-changelog | version-signal | yes | `3c0b3358afe2…` | 0 | — | 0 |
+| claude-code-npm | version-signal | yes | `a879de7cac63…` | 0 | — | 0 |
 | claude-code-releases | version-signal | yes | `556b4faba702…` | 0 | — | 0 |
-| claude-hooks | hook-config | yes | `2d47606a5192…` | 0 | yes | 1 |
-| claude-settings | hook-config | yes | `7587a3251756…` | 0 | yes | 0 |
-| claude-slash-commands | skill-frontmatter | yes | `1397959cc863…` | 0 | — | 0 |
+| claude-hooks | hook-config | yes | `143858af8e88…` | 0 | yes | 1 |
+| claude-settings | hook-config | yes | `63e45fbd2d39…` | 0 | yes | 0 |
+| claude-slash-commands | skill-frontmatter | yes | `e7e56ff8b615…` | 0 | — | 0 |
 | mcp-releases | mcp-config | yes | `1b180712c47f…` | 0 | yes | 0 |
 | mcp-schema-ts | mcp-config | yes | `8cf7e2b82126…` | 0 | yes | 1 |
-| mcp-spec-docs | mcp-config | yes | `995a3ad8dbd1…` | 0 | yes | 0 |
-| platform-skills-overview | skill-frontmatter | yes | `dce8b5351ae0…` | 0 | yes | 0 |
-| plugin-marketplaces | marketplace-catalog | yes | `4f38a9eda591…` | 0 | yes | 1 |
-| plugins-reference | plugin-manifest | yes | `bcd6278cef41…` | 0 | yes | 1 |
+| mcp-spec-docs | mcp-config | yes | `4c4de0cbb0fa…` | 0 | yes | 0 |
+| platform-skills-overview | skill-frontmatter | yes | `a136d153bec9…` | 0 | yes | 0 |
+| plugin-marketplaces | marketplace-catalog | yes | `8e0ad11b3d28…` | 0 | yes | 1 |
+| plugins-reference | plugin-manifest | yes | `35c2c5c58c78…` | 0 | yes | 1 |
 | skills-releases | skill-frontmatter | yes | `8ab0fc2a54fa…` | 0 | yes | 0 |
-| sub-agents | agent-definition | yes | `ea4073e89b1c…` | 0 | yes | 1 |
+| sub-agents | agent-definition | yes | `d915459043d8…` | 0 | yes | 1 |

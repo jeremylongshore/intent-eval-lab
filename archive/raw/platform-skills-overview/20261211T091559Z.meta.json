@@ -1,0 +1,12 @@
+{
+  "record": "20261211T091559Z",
+  "surface_id": "platform-skills-overview",
+  "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md",
+  "fetched_at": "2026-12-11T09:15:59Z",
+  "status": "SHAPE_CHANGED",
+  "http_code": 200,
+  "sha256": "a136d153bec979c2d7ad0acd6997f0278729ad889fe6d78c3d6acfc0bfea3cd3",
+  "bytes": 26504,
+  "body_stored": false,
+  "body_ref": "20261209T091617Z"
+}
