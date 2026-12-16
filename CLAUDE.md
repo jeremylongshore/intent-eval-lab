@@ -171,10 +171,10 @@ Skill Refiner is RATIFIED (DR-028, 2026-05-27) and PUBLISHED to npm (initial `@i
 | 3     | `000-docs/029-DR-BAND-skill-refiner-bandwidth-model-2026-05-27.md`                           | FTE-week budget per phase (8.8 FTE-weeks total ≈ ~3 calendar months bandwidth-gated + external blockers). Critical-path beads. Pre-mortem.         |
 | 4     | `000-docs/025-PP-PLAN-skill-refiner-2026-05-26.md`                                           | Companion plan (v3 framing); SUPERSEDED-BY 027.                                                                                                    |
 | 5     | `000-docs/audit/2026-05-26-plan-audit/STATUS.md`                                             | Current state: **RATIFIED** as of 2026-05-27                                                                                                       |
-| 6     | `000-docs/audit/2026-05-26-plan-audit/synthesis.md`                                          | 7-seat Plan Audit panel synthesis (Hickey/Beck/Karpathy/Huyen/Lamport/Cunningham/Kleppmann); 6 convergent P0s; 4 tensions                          |
-| 7     | `000-docs/audit/2026-05-26-plan-audit/findings/*-findings.md`                                | 7 individual Plan Audit seat reports + 6 thinker tension arbitrations                                                                              |
-| 8     | `000-docs/audit/2026-05-26-plan-audit/remediation-map.md`                                    | Finding → plan-section / bead-ID action map                                                                                                        |
-| 9     | `000-docs/audit/2026-05-26-plan-audit/internal-review-2026-05-27.md`                         | Pre-flight 4-reviewer pass (article-consistency + architect + code + fact-checker) that produced v4.1 P0 patches                                   |
+| 6     | `000-docs/134-RA-refiner-plan-audit/synthesis.md`                                            | 7-seat Plan Audit panel synthesis (Hickey/Beck/Karpathy/Huyen/Lamport/Cunningham/Kleppmann); 6 convergent P0s; 4 tensions                          |
+| 7     | `000-docs/134-RA-refiner-plan-audit/*-findings.md`                                           | 7 individual Plan Audit seat reports + 6 thinker tension arbitrations                                                                              |
+| 8     | `000-docs/134-RA-refiner-plan-audit/remediation-map.md`                                      | Finding → plan-section / bead-ID action map                                                                                                        |
+| 9     | `000-docs/134-RA-refiner-plan-audit/internal-review-2026-05-27.md`                           | Pre-flight 4-reviewer pass (article-consistency + architect + code + fact-checker) that produced v4.1 P0 patches                                   |
 
 **Headline decisions (DR-028 ratified):**
 

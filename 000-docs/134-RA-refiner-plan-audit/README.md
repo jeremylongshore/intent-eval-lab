@@ -20,7 +20,7 @@
 | Ward Cunningham  | `ward-cunningham-reviewer`  | GAPS, SCOPE INTEGRITY            |
 | Martin Kleppmann | `martin-kleppmann-reviewer` | RISK, RISK MITIGATION            |
 
-## Brief pack (10 docs in `brief-pack/`)
+## Brief pack (10 docs, the `00-*` to `10-*` files in this folder)
 
 | #   | File                                | Source                                                                                                            |
 | --- | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -42,10 +42,10 @@ Before opening the formal panel, a **cheap-first pre-flight review** (`internal-
 
 ## Output (will populate)
 
-- `findings/<seat-name>-findings.md` — 7 individual files, one per seat
+- `<seat-name>-findings.md` — 7 individual files, one per seat
 - `synthesis.md` — acting-CTO synthesis (convergent vs divergent findings)
 - `remediation-map.md` — finding-ID → plan-section / bead-ID
-- `STATUS.md` — `OPEN` → `RATIFIED` (or `RATIFIED-WITH-DELTAS` after Step 5)
+- `../audit/2026-05-26-plan-audit/STATUS.md` — `OPEN` → `RATIFIED` (or `RATIFIED-WITH-DELTAS` after Step 5)
 
 ## Severity rubric (per § 12)
 

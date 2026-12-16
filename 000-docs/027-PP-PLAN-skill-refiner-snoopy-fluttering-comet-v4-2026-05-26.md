@@ -24,7 +24,7 @@ Projection-SHA256: c8a78a7bf72087b4ee3d5d53efb451928226dccfe9d0cf949a20c9bc23a6d
 - 2026-05-26 v2 — j-rig Keeper / Pre-Trip / Evidence sub-product framing (superseded)
 - 2026-05-26 v3 — Skill Refiner peer-product collapse (current brand canon)
 - 2026-05-26 v4 — fold-in of: ecosystem-integration rigor, SkillMD/agentskills.io spec pinning, per-repo bead structure, ASCII diagram catalog, tri-linkage discipline, plan-audit phase, execution sequence
-- 2026-05-27 v4.1 — P0 patches from internal pre-Plan-Audit review (`000-docs/audit/2026-05-26-plan-audit/internal-review-2026-05-27.md`): § 4 Phase B L3 mechanism `PostToolUse:Bash` → `PreToolUse:Bash` (Anthropic hooks reference: PostToolUse cannot block already-ran bash); § 4 Phase B exit criterion uncoupled from Phase E public hosting (resolves prior Phase B↔E circular dependency); § 4 Phase A `score()` `modelTier` union narrowed to `'haiku' | 'sonnet'` (AC-5 binds Opus to final-validation only); AC-11 rewritten to split open-standard layer (6 fields) from Claude Code extension layer (8 fields, including new `disallowed-tools` from v2.1.152) with locally-forked snapshots replacing moving-target external dependency. 12 P1 findings deferred to § 13 Step 5 remediation queue post-Plan-Audit § 12.
+- 2026-05-27 v4.1 — P0 patches from internal pre-Plan-Audit review (`000-docs/134-RA-refiner-plan-audit/internal-review-2026-05-27.md`): § 4 Phase B L3 mechanism `PostToolUse:Bash` → `PreToolUse:Bash` (Anthropic hooks reference: PostToolUse cannot block already-ran bash); § 4 Phase B exit criterion uncoupled from Phase E public hosting (resolves prior Phase B↔E circular dependency); § 4 Phase A `score()` `modelTier` union narrowed to `'haiku' | 'sonnet'` (AC-5 binds Opus to final-validation only); AC-11 rewritten to split open-standard layer (6 fields) from Claude Code extension layer (8 fields, including new `disallowed-tools` from v2.1.152) with locally-forked snapshots replacing moving-target external dependency. 12 P1 findings deferred to § 13 Step 5 remediation queue post-Plan-Audit § 12.
 - 2026-05-27 v5 (THIS) — DR-028 amendments folded inline per `000-docs/028-AT-DECR-isedc-council-session-7-skill-refiner-plan-ratification-2026-05-27.md` (ISEDC Session 7 ratification + 13-thinker tension arbitration). See **§ DR-028 Amendments Index** below for the per-section change list. Phase D removed (anti-goal in Blueprint A § 3.X). AC-12 rewritten (T3 COLLAPSE consensus). New AC-13 (RefinerStrategy interface). New Phase A.0 (null-hypothesis baseline). SkillVersion entity ships with `version_kind` + `parent_version_id` + `source_snapshot_hash` (T1 DISCRIMINATOR resolution). Phase-budget weeks superseded by FTE-week model at `029-DR-BAND-skill-refiner-bandwidth-model-2026-05-27.md`. § 13 Step 7 hard gate machine-enforced via `intent-eval-lab/scripts/bd-claim-precheck.sh`.
 
 ## DR-028 Amendments Index (v5 changes — read first)
@@ -1442,7 +1442,7 @@ Dropped from prior AAR-023 panel: Fowler (his lens is refactoring-of-code; less 
 
 ### Methodology
 
-**Phase 1 — Brief pack assembly** (acting CTO prepares). Lives at `intent-eval-lab/000-docs/audit/2026-05-26-plan-audit/brief-pack/`:
+**Phase 1 — Brief pack assembly** (acting CTO prepares). Lives at `intent-eval-lab/000-docs/134-RA-refiner-plan-audit/`:
 
 1. `00-plan-under-audit.md` — this plan (snoopy-fluttering-comet v4)
 2. `01-companion-plan-025.md` — IEP Skill Refiner companion plan
@@ -1473,19 +1473,20 @@ Each seat instructed: read the entire brief pack before writing findings. No sea
 ### Output deliverable cluster
 
 ```text
-intent-eval-lab/000-docs/audit/2026-05-26-plan-audit/
+intent-eval-lab/000-docs/134-RA-refiner-plan-audit/
 ├── README.md                        # entry point; names panel, links pack and findings
-├── brief-pack/                      # the 10 docs above
-├── findings/
-│   ├── hickey-findings.md
-│   ├── beck-findings.md
-│   ├── karpathy-findings.md
-│   ├── huyen-findings.md
-│   ├── lamport-findings.md
-│   ├── cunningham-findings.md
-│   └── kleppmann-findings.md
+├── 00-* through 10-*                # the 10 docs above (brief pack)
+├── hickey-findings.md
+├── beck-findings.md
+├── karpathy-findings.md
+├── huyen-findings.md
+├── lamport-findings.md
+├── cunningham-findings.md
+├── kleppmann-findings.md
 ├── synthesis.md
-├── remediation-map.md               # finding-ID → plan-section / bead-ID
+└── remediation-map.md               # finding-ID → plan-section / bead-ID
+
+intent-eval-lab/000-docs/audit/2026-05-26-plan-audit/
 └── STATUS.md                        # OPEN | RATIFIED | CLOSED + dates
 ```
 
@@ -1587,7 +1588,7 @@ This is the **mandatory ordered choreography** that takes us from ratified plan 
 ### Step 0 — Pre-execution research (resolve open items)
 
 **Owner:** acting CTO (Claude)
-**Output:** filled-in checklist in `intent-eval-lab/000-docs/audit/2026-05-26-plan-audit/brief-pack/`
+**Output:** filled-in checklist in `intent-eval-lab/000-docs/134-RA-refiner-plan-audit/`
 
 1. **Fetch SkillOpt paper** (arXiv 2605.23904) via WebFetch; cache locally at `intent-eval-lab/research/2605.23904-skillopt.pdf` (NEW directory); produce 1-page digest at `intent-eval-lab/000-docs/NNN-RR-LITS-skillopt-paper-digest-2026-05-26.md` confirming the plan's citations match the paper's actual claims
 2. **Fetch agentskills.io spec snapshot** via WebFetch against `agentskills.io/specification`; cache at `intent-eval-lab/research/agentskills-spec-v1.0.0.md` AND refresh `~/000-projects/claude-code-plugins/000-docs/agentskills-spec-snapshot.md` if more than 90 days stale; pin the version in this plan's AC-11 and in the SkillVersion entity schema
@@ -1661,8 +1662,8 @@ Estimated GH issue count: ~20 (1 RC-_issue per repo × 5 + 3 product epic umbrel
 **Owner:** acting CTO
 **Output:** two validation reports
 
-1. `/validate-consistency` invoked at umbrella `~/000-projects/intent-eval-platform/` level. Output to `intent-eval-lab/000-docs/audit/2026-05-26-plan-audit/validate-consistency-report.md`. Expected: 0 BLOCKERs.
-2. `intent-eval-platform/intent-eval-lab/scripts/validate-trilink.sh` invoked. Output to `intent-eval-lab/000-docs/audit/2026-05-26-plan-audit/validate-trilink-report.md`. Expected: exit code 0 (zero violations).
+1. `/validate-consistency` invoked at umbrella `~/000-projects/intent-eval-platform/` level. Output to `intent-eval-lab/000-docs/134-RA-refiner-plan-audit/validate-consistency-report.md`. Expected: 0 BLOCKERs.
+2. `intent-eval-platform/intent-eval-lab/scripts/validate-trilink.sh` invoked. Output to `intent-eval-lab/000-docs/134-RA-refiner-plan-audit/validate-trilink-report.md`. Expected: exit code 0 (zero violations).
 
 If either reports BLOCKERs / violations: stop, fix at the source (doc, bead, or GH issue), re-run, until both clean.
 
@@ -1671,7 +1672,7 @@ If either reports BLOCKERs / violations: stop, fix at the source (doc, bead, or 
 ### Step 4 — Convene § 12 Plan Audit
 
 **Owner:** acting CTO orchestrates; 7 panel seats execute in parallel via Task tool
-**Output:** the full audit deliverable cluster at `intent-eval-lab/000-docs/audit/2026-05-26-plan-audit/`
+**Output:** the full audit deliverable cluster at `intent-eval-lab/000-docs/134-RA-refiner-plan-audit/`
 
 Per § 12 methodology. Brief pack already assembled in Step 0. Run 7 seats in parallel; synthesize; ratify.
 
@@ -1705,7 +1706,7 @@ Re-run Step 3 (validation) after remediations land.
 
 ```bash
 bd remember --key skill-refiner-plan-ratified-2026-05-26 \
-  "Plan snoopy-fluttering-comet v4 ratified per Plan Audit. ≤0 BLOCKERs, ≤3 MAJORs. Audit deliverable cluster at intent-eval-lab/000-docs/audit/2026-05-26-plan-audit/. ISEDC DR at NNN-AT-DECR-isedc-session-N-plan-audit-ratification. Execution begins Step 7."
+  "Plan snoopy-fluttering-comet v4 ratified per Plan Audit. ≤0 BLOCKERs, ≤3 MAJORs. Audit deliverable cluster at intent-eval-lab/000-docs/134-RA-refiner-plan-audit/. ISEDC DR at NNN-AT-DECR-isedc-session-N-plan-audit-ratification. Execution begins Step 7."
 ```
 
 6c. Seed Skill Refiner section in each of 5 IEP repo CLAUDE.md files + umbrella CLAUDE.md per § 3.5 PR-5 touch-points table. Each seed section cites:
