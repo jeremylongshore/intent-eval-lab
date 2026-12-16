@@ -145,8 +145,18 @@ jobs:
       # every run — an inert dead-man). The branch survives eviction. The cache
       # restore that follows is now just the fast path; on a cache hit it overwrites
       # .state.json with a copy of equal freshness, since the same run writes both.
+      #
+      # Schedule and dispatch only. Those are the runs that capture and append, so
+      # they are the only runs that need the branch's bookkeeping. On a pull request
+      # or a push the gates below must judge the files that commit carries: the
+      # freshness step's own contract is "on a PR both operands are committed
+      # files". Restoring here on every event put the bot branch's unmerged captures
+      # under every PR that touched a watched path, so an unrelated PR was measured
+      # against upstream drift it did not introduce (run 48264493673, a docs-only
+      # PR, had its freshness step fail on restored captures).
       - name: Restore prior bookkeeping from the promotion branch
         id: restore_promo
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -uo pipefail
@@ -348,8 +358,13 @@ jobs:
           else
             echo "selftest=fail" >> "${GITHUB_OUTPUT}"
           fi
-          python3 scripts/spec-projection-diff.py --check > /tmp/projection-report.txt 2>&1
-          rc=$?
+          # `shell: bash` runs this script under `bash -e`, and `set -uo pipefail`
+          # above does not switch that off. A bare command followed by `rc=$?`
+          # therefore never reaches the `case` on a non-zero exit: the step dies,
+          # writes no outputs, and continue-on-error turns that into a pass. The
+          # `||` keeps the exit code and keeps the step alive to report it.
+          rc=0
+          python3 scripts/spec-projection-diff.py --check > /tmp/projection-report.txt 2>&1 || rc=$?
           cat /tmp/projection-report.txt
           # Distinguish "the shape changed" (1) from "the differ could not run" (2).
           # Collapsing them would report a missing snapshot or a broken registry as
@@ -393,8 +408,12 @@ jobs:
         continue-on-error: true
         run: |
           set -uo pipefail
-          python3 scripts/projection-freshness.py > /tmp/freshness-report.txt 2>&1
-          rc=$?
+          # Same `bash -e` trap as the step above: capture the exit code with `||`.
+          # Before this, exit 1 (drift) and exit 2 (inoperable) both killed the
+          # step with no outputs, so the fail step below never fired for either
+          # (run 49734207333 logged exit 2 here and concluded success).
+          rc=0
+          python3 scripts/projection-freshness.py > /tmp/freshness-report.txt 2>&1 || rc=$?
           cat /tmp/freshness-report.txt
           # 0 clean / 1 drift / 2 inoperable — kept distinct. An inoperable gate is
           # as red as a failing one: a gate that did not run is not a gate that passed.
