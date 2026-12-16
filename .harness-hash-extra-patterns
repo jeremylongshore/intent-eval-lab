@@ -40,6 +40,9 @@ specs/evidence-bundle/v0.1.0-draft/schema/*.schema.json
 # audit-harness release requires a fresh `scripts/audit-harness init`.
 .audit-harness/scripts/*.sh
 .audit-harness/scripts/*.py
+# v3.1.0 ships a Node helper beside the shell and Python scripts (the TypeScript
+# CRAP analyzer). Same enforcement surface, so it is pinned with them.
+.audit-harness/scripts/*.mjs
 .audit-harness/bin/audit-harness.js
 scripts/audit-harness
 
