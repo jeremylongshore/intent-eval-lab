@@ -1,7 +1,12 @@
 # Lychee link-checker config for intent-eval-lab
 #
-# Verifies links across markdown corpus. Offline mode in CI (validates
-# format + relative paths); nightly online sweep verifies external URLs.
+# The required `lychee` job in .github/workflows/doc-quality.yml runs this
+# config with --offline. Offline mode resolves every relative link to a file://
+# URL and passes it only if the target exists in the checkout. External http(s)
+# URLs are skipped by offline mode; no scheduled job verifies them.
+#
+# The job then runs scripts/lychee-floor.sh, which fails when the run verified
+# fewer links than the floor. A run that excludes everything is not a pass.
 
 verbose = "info"
 no_progress = true
@@ -16,11 +21,16 @@ exclude = [
   "^https://twitter\\.com",
   "^https://x\\.com",
   "^https://linkedin\\.com",
-  # Local-filesystem URLs referenced in prose as commands/paths (e.g. the
-  # `bd backup sync` target file:///home/jeremy/000-projects/beads-backups/).
-  # These are operator paths on a dev box, never resolvable in a CI checkout —
-  # include_verbatim extracts them even from code spans, so exclude the scheme.
-  "^file://",
+  # One literal file:// URL written in prose: the `bd backup sync` target in
+  # 000-docs/027-PP-PLAN-skill-refiner-*.md. It names a directory on an
+  # operator's machine, never a file in this repo, and include_verbatim extracts
+  # it from its code span. Excluded by its own path, not by scheme.
+  #
+  # Never exclude "^file://". Offline mode turns every relative link into a
+  # file:// URL, so excluding the scheme excludes every link this check exists
+  # to verify: the run then reports all links as excluded and passes having
+  # checked none.
+  "^file:///.*/beads-backups/?$",
 ]
 
 # Skip linkbacks to GitHub anchors that change frequently

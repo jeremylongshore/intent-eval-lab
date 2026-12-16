@@ -68,10 +68,24 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Proves the floor guard below can fail before it is trusted to pass.
+      - name: Link-floor guard self-test
+        run: bash scripts/lychee-floor.sh --self-test
+      # --offline verifies relative links only: each one becomes a file:// URL
+      # and must exist in the checkout. External URLs are skipped. `format` and
+      # `output` are the action defaults, written out because the guard step
+      # reads that exact report.
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: --offline --config lychee.toml "**/*.md"
           fail: true
+          format: markdown
+          output: lychee/out.md
+      # lychee exits 0 when every link was excluded, so a clean exit alone does
+      # not show that anything was checked. Fail unless the run verified at
+      # least the floor set in scripts/lychee-floor.sh.
+      - name: Fail if lychee verified too few links
+        run: bash scripts/lychee-floor.sh lychee/out.md
 
   prettier-md:
     name: prettier

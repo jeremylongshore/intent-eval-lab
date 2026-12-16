@@ -23,6 +23,31 @@ RATIFIED-WITH-DELTAS, non-refiner, missing-status, lookup-failure, and
 injection cases. A real local claim wrapper must run the bead-id path before
 `bd update <id> --claim`; CI cannot replace that local hard gate.
 
+## `lychee-floor.sh`
+
+The script is the floor under the required `lychee` link check in
+`.github/workflows/doc-quality.yml`. lychee exits 0 when no link is broken and
+also when every link was excluded, so the job runs this script on the report
+lychee wrote and fails unless the run verified at least the floor
+(`MIN_VERIFIED_DEFAULT` in the script). A missing or unreadable report fails.
+
+The link check runs offline. It verifies relative links to files in this
+repository and skips external URLs. Never add `^file://` to the `exclude` list
+in `lychee.toml`: offline mode turns every relative link into a `file://` URL,
+so that one entry excludes the whole corpus.
+
+Local use, with the same lychee arguments as the workflow:
+
+```bash
+lychee --offline --config lychee.toml --format markdown \
+  --output /tmp/lychee-out.md "**/*.md"
+bash scripts/lychee-floor.sh /tmp/lychee-out.md
+bash scripts/lychee-floor.sh --self-test
+```
+
+The script is hash-pinned. Changing it, or the floor, needs a fresh
+`scripts/audit-harness init` in the same commit.
+
 ## Cross-repo CI contract
 
 `.github/workflows/claim-precheck-reusable.yml` is the canonical CI adapter.
