@@ -11,6 +11,26 @@ Post-0.3.0 work: continuous-spec-compliance / Spec Authority Kernel (SAK) skelet
 
 ### Added
 
+#### Reproducible evidence and review controls (2026-12-06)
+
+- Replay the historical signed `audit-tests` policy block and the later production
+  allow from archived evidence. The walkthrough identifies the inputs and policy
+  for each decision. Phase B also has an offline Refiner admission rehearsal.
+  [Block replay](https://github.com/jeremylongshore/intent-eval-lab/pull/431) ·
+  [Allow replay](https://github.com/jeremylongshore/intent-eval-lab/pull/434) ·
+  [Phase B rehearsal](https://github.com/jeremylongshore/intent-eval-lab/pull/433)
+- Added a reproducible input audit for the Phase A.0 correction proposal. It
+  found unequal starting inputs across the 60 pairs and ten loop specimens
+  with no proposals, limiting the original comparative-effectiveness claim.
+  [Correction and input audit](https://github.com/jeremylongshore/intent-eval-lab/pull/409)
+- The Spec Authority Kernel now checks community notice, continuous advisory
+  coverage and reviewed quarantine evidence before a transition to blocking.
+  The watcher can recognize compact engineering carousel markup and updates
+  its dashboard when the coverage map changes.
+  [Transition requirements](https://github.com/jeremylongshore/intent-eval-lab/pull/415) ·
+  [Coverage map](https://github.com/jeremylongshore/intent-eval-lab/pull/427) ·
+  [Watcher extraction](https://github.com/jeremylongshore/intent-eval-lab/pull/428)
+
 #### Engineering index article extraction (2026-10-26)
 
 - Recover the engineering watcher's featured-article signal after the observed

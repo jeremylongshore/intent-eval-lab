@@ -22,6 +22,8 @@ This repo is the working surface for that work.
 
 The current cross-repo execution blueprint is [`112-PP-PLAN-eval-platform-evolution-smevals-parity-and-superiority-2026-08-01.md`](./000-docs/112-PP-PLAN-eval-platform-evolution-smevals-parity-and-superiority-2026-08-01.md), tracked by master bead `bd_000-projects-htjt` under plan `IEP-EVAL-EVOLUTION-001`. It coordinates the lab, kernel, J-Rig, audit harness, rollout gate, and dashboard as independently branched and released repositories. Phase 0 is the authority/documentation lock; implementation starts only after the contract and compatibility bead is ready.
 
+To trace a real skill through grading, signing, and the rollout decision, follow the [signed skill evaluation walkthrough](./000-docs/126-DR-GUID-signed-skill-evaluation-walkthrough-2026-12-01.md).
+
 ## What's here
 
 ```text
