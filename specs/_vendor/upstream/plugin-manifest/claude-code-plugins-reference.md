@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://code.claude.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://code.claude.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -23,7 +31,7 @@ Start at the section that matches what you're looking up:
 * A `userConfig` option or a `channels` entry: the [User configuration](#user-configuration) and [Channels](#channels) schemas
 * `${CLAUDE_PLUGIN_ROOT}` or another variable a plugin can reference: [Environment variables](#environment-variables)
 * Where each component's files go: [Standard layout](#standard-layout)
-* A message from `claude plugin validate`: the [troubleshooting page](https://code.claude.com/docs/en/plugins/troubleshooting.md) lists each message with its fix and links to the relevant sections on this page
+* A message from the `claude plugin validate` command: [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md)
 
 ## Manifest file
 
@@ -204,7 +212,9 @@ Set `icon` to the path of an image file inside the plugin, such as `./logo.png`,
 
 ### `defaultEnabled`
 
-Whether the plugin starts enabled when the user hasn't set it in [`enabledPlugins`](https://code.claude.com/docs/en/settings-reference#enabledplugins). Defaults to `true`. A plugin that an enabled plugin depends on starts enabled regardless. The same field in the marketplace entry overrides this one.
+Whether the plugin starts enabled when the user hasn't set it in [`enabledPlugins`](https://code.claude.com/docs/en/settings-reference#enabledplugins). Defaults to `true`. The same field in the marketplace entry overrides this one. For a plugin synced from the user's claude.ai account, see [Control which synced plugins load](https://code.claude.com/docs/en/plugins/loading.md#control-which-synced-plugins-load).
+
+When a user installs a marketplace plugin and it starts enabled, the marketplace plugins it depends on also start enabled, even when those plugins set this field to `false`.
 
 Once a user's `enabledPlugins` entry is written, it persists across plugin updates, so changing `defaultEnabled` in a later release doesn't change the setting for an existing user.
 
@@ -332,10 +342,10 @@ Each server config is a strict object with these fields. An unknown key fails va
 | `initializationOptions` | No | Options sent in the initialize request |
 | `settings` | No | Settings sent by `workspace/didChangeConfiguration` |
 | `workspaceFolder` | No | Workspace folder path for the server |
-| `startupTimeout` | No | Milliseconds to wait for startup, a positive integer |
-| `shutdownTimeout` | No | Milliseconds to wait for a graceful shutdown, a positive integer. When the timeout elapses, Claude Code terminates the server process. When unset, no timeout applies |
+| `startupTimeout` | No | Milliseconds to wait for the server to answer the initialize request, a positive integer. When set, Claude Code stops a server that exceeds it. When unset, Claude Code waits until the server answers. See [Configure a slow language server](https://code.claude.com/docs/en/plugins/components.md#configure-a-slow-language-server) |
+| `shutdownTimeout` | No | Milliseconds to wait for a graceful shutdown, a positive integer. When the timeout elapses, Claude Code terminates the server process. Defaults to `60000` on v2.1.333 or later |
 | `requestTimeout` | No | Milliseconds to wait for the server to answer a request, a positive integer. Defaults to `60000`, so a request the server never answers fails after 60 seconds. Requires v2.1.288 or later |
-| `restartOnCrash` | No | Whether to restart the server after it crashes. Defaults to `true`. Set to `false` to leave a crashed server stopped instead of restarting it |
+| `restartOnCrash` | No | Whether to restart the server after it crashes. Defaults to `true`. Set to `false` to leave a crashed server stopped instead of restarting it. Also controls whether the server restarts after a [startup timeout](https://code.claude.com/docs/en/plugins/components.md#configure-a-slow-language-server) |
 | `maxRestarts` | No | Restart attempts before giving up, zero or more |
 | `diagnostics` | No | Whether to push diagnostics into context after edits. Defaults to `true` |
 
@@ -434,7 +444,7 @@ Each value is a strict object with these fields. An unknown key fails validation
 | `default` | No | Value used when the user provides nothing: a string, number, boolean, or array of strings |
 | `options` | No | For `string`, the values the field accepts, shown as a picker in `/config`. See [Limit a field to fixed options](#limit-a-field-to-fixed-options). Requires Claude Code v2.1.271 or later |
 | `multiple` | No | For `string`, allows an array of strings |
-| `sensitive` | No | If `true`, masks input and stores the value in secure storage instead of `settings.json` |
+| `sensitive` | No | If `true`, masks input and stores the value in [Claude Code's credential store](https://code.claude.com/docs/en/settings-reference.md#pluginconfigs) instead of `settings.json` |
 | `min` / `max` | No | Bounds for `number` |
 
 Each option of each enabled plugin also appears as a row in the `/config` panel, except `sensitive` options and `multiple` lists. The `/config` rows require Claude Code v2.1.269 or later.
@@ -485,7 +495,7 @@ If you declare `options` on any field, users on Claude Code versions before v2.1
 
 ### Where values are stored
 
-Non-sensitive values are saved under [`pluginConfigs`](https://code.claude.com/docs/en/settings-reference#pluginconfigs) in the user's `settings.json`. Sensitive values go to the platform's secure credential store instead. The [settings page](https://code.claude.com/docs/en/settings-reference.md#pluginconfigs) lists which settings files `pluginConfigs` is read from.
+Non-sensitive values are saved under [`pluginConfigs`](https://code.claude.com/docs/en/settings-reference#pluginconfigs) in the user's `settings.json`. Sensitive values go to [Claude Code's credential store](https://code.claude.com/docs/en/settings-reference.md#pluginconfigs) instead.
 
 ### Reference a saved value
 
@@ -669,7 +679,7 @@ The `strict` field decides whether the entry may add components to a plugin that
 
 The entry either serves as the manifest, adds components to it, or conflicts with it:
 
-* **No `plugin.json`**: the entry is the manifest, regardless of `strict`. Entry `hooks` loads only in the inline object form. For a file path or array there, the `/plugin` **Errors** tab shows a `not yet supported in a marketplace entry` error
+* **No `plugin.json`**: the entry is the manifest, regardless of the `strict` field. Write the entry's `hooks` field as an inline object. If you write a file path or array instead, the `/plugin` **Errors** tab shows an error such as `not yet supported in a marketplace entry`
 * **`plugin.json` present, `strict` unset or `true`**: Claude Code loads the manifest and appends the entry's `commands`, `agents`, `skills`, `outputStyles`, and `themes` to it. For `hooks`, the entry's matchers for an event replace the manifest's matchers for that same event, and events only the manifest declares keep theirs
 * **`plugin.json` present, `strict: false`**: an entry that declares any of `commands`, `agents`, `skills`, `hooks`, `outputStyles`, or `themes` is a conflict, and the plugin fails to load with `Plugin <name> has conflicting manifests`
 
@@ -690,4 +700,4 @@ For the full precedence table, see [Strict mode](https://code.claude.com/docs/en
 * [Add components to a plugin](https://code.claude.com/docs/en/plugins/components.md): what each component does at runtime, with an example that validates
 * [Marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference.md): the entry fields a marketplace can set for your plugin
 * [Plugin commands reference](https://code.claude.com/docs/en/plugins/cli-reference.md#plugin-validate): `claude plugin validate` flags and output
-* [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md#claude-plugin-validate-reports-errors): each validation message with its fix
+* [Troubleshoot plugins](https://code.claude.com/docs/en/plugins/troubleshooting.md#claude-plugin-validate-reports-errors): validation messages with their fixes

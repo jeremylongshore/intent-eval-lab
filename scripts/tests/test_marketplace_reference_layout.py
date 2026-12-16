@@ -305,3 +305,35 @@ def test_unrecognized_precedence_structure_refuses(tmp_path, old, new):
     with pytest.raises(SystemExit) as exc:
         extract(tmp_path, precedence_reference().replace(old, new))
     assert exc.value.code == 2
+
+
+NO_MANIFEST_RULE = "* **No `plugin.json`**: use extra fields, including [`gamma`, and `delta`](fixture)."
+
+
+def test_reworded_no_manifest_rule_names_the_same_fields(tmp_path):
+    """The 2026-12-10 capture reworded this rule without changing its field list."""
+    doc = precedence_reference()
+    reworded = doc.replace(
+        NO_MANIFEST_RULE,
+        "* **No `plugin.json`**: the entry is the manifest. Entry fields such as [`gamma`, and `delta`](fixture) apply.",
+    )
+    assert reworded != doc
+    expected = extract(tmp_path, doc)["plugin_entry"]["fields_named_in_precedence_rules"]
+    assert {"gamma", "delta"} <= set(expected)
+    assert extract(tmp_path, reworded)["plugin_entry"]["fields_named_in_precedence_rules"] == expected
+
+
+@pytest.mark.parametrize(
+    "rule",
+    [
+        "* **No `plugin.json`**: use extra fields, for example [`gamma`, and `delta`](fixture).",
+        "* **No `plugin.json`**: Entry fields such as [`gamma`](fixture) apply, including [`gamma`, and `delta`](fixture).",
+    ],
+    ids=["no-recognized-lead-in", "two-lead-ins"],
+)
+def test_no_manifest_rule_needs_exactly_one_recognized_lead_in(tmp_path, rule):
+    doc = precedence_reference()
+    assert NO_MANIFEST_RULE in doc
+    with pytest.raises(SystemExit) as exc:
+        extract(tmp_path, doc.replace(NO_MANIFEST_RULE, rule))
+    assert exc.value.code == 2

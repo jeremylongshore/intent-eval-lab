@@ -357,13 +357,21 @@ def _extract_current_reference_doc(lines: list[str]) -> dict[str, Any]:
         if link not in inheritance:
             _refuse("entry field precedence section link missing or changed")
         combination = _current_section(entries, heading, ("## ", "### "))
-        for marker, start, end in (
-            ("Both the entry and the plugin", "the display fields ", ". "),
-            ("**No `plugin.json`**", "including [", "]("),
-            ("**`plugin.json` present**", "six component fields, ", ", are combined"),
+        # Each rule states its field list after one of a small set of exact
+        # lead-ins. The no-manifest rule was reworded between the 2026-11-29
+        # and 2026-12-10 captures ("... applies, including [list]" became
+        # "Entry fields such as [list] apply"); both name the same list, so
+        # both are read. A line carrying none, or more than one, refuses.
+        for marker, starts, end in (
+            ("Both the entry and the plugin", ("the display fields ",), ". "),
+            ("**No `plugin.json`**", ("including [", "Entry fields such as ["), "]("),
+            ("**`plugin.json` present**", ("six component fields, ",), ", are combined"),
         ):
             line = _current_anchor(combination, marker, "entry field precedence")
-            _, found, rest = line.partition(start)
+            present = [start for start in starts if start in line]
+            if len(present) != 1:
+                _refuse("unrecognized entry field list in precedence rules")
+            _, found, rest = line.partition(present[0])
             listing, closed, _ = rest.partition(end)
             names = _BACKTICK.findall(listing)
             if not found or not closed or not re.fullmatch(r"`[A-Za-z][A-Za-z0-9]*`(?:, (?:and )?`[A-Za-z][A-Za-z0-9]*`)*", listing):
