@@ -1,7 +1,7 @@
 {
   "surface_id": "claude-code-releases",
-  "sha256": "50b16eb98e07bcf3a44f3e9914cea13995405fd576cd8b35c5c0387bcf01d6d4",
-  "bytes": 184539,
-  "updated_at": "2026-10-01T09:24:14Z",
-  "source_raw_record": "archive/raw/claude-code-releases/20261001T092414Z.meta.json"
+  "sha256": "a3299681f70f168349f996aed2fc87d6c31bbce0370a113ca9ee4cd43296f487",
+  "bytes": 216462,
+  "updated_at": "2026-12-16T06:22:28Z",
+  "source_raw_record": "archive/raw/claude-code-releases/20261216T062228Z.meta.json"
 }

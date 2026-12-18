@@ -1,7 +1,7 @@
 {
   "surface_id": "anthropic-engineering",
-  "sha256": "5369ffb2a2e807d79a9a6b21da66ef150eb3dd282fe9c34ad50648411e3e5930",
-  "bytes": 176546,
-  "updated_at": "2026-09-29T09:23:10Z",
-  "source_raw_record": "archive/raw/anthropic-engineering/20260929T092310Z.meta.json"
+  "sha256": "74d93b9c0545a6df519b1a49f9adc661d2216e450d3e9417c6a032769b0a617a",
+  "bytes": 348018,
+  "updated_at": "2026-12-16T06:22:28Z",
+  "source_raw_record": "archive/raw/anthropic-engineering/20261216T062228Z.meta.json"
 }

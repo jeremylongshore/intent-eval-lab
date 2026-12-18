@@ -25,12 +25,13 @@
   },
   "contract": "hook-config",
   "events": {
-    "count": 33,
+    "count": 35,
     "enum": [
       "SessionStart",
       "Setup",
       "UserPromptSubmit",
       "UserPromptExpansion",
+      "PreSkillShellCommand",
       "PreToolUse",
       "PermissionRequest",
       "PermissionDenied",
@@ -45,6 +46,7 @@
       "TaskCompleted",
       "Stop",
       "StopFailure",
+      "Interrupt",
       "TeammateIdle",
       "InstructionsLoaded",
       "ConfigChange",
@@ -117,6 +119,12 @@
       "scope": "prompt-agent",
       "source": "documented"
     },
+    "onFailure": {
+      "observed_in_samples": false,
+      "required": false,
+      "scope": "command|http|mcp_tool",
+      "source": "documented"
+    },
     "once": {
       "observed_in_samples": false,
       "required": false,
@@ -136,10 +144,11 @@
       "source": "documented"
     },
     "shell": {
-      "enum": [
+      "enum_candidates": [
         "bash",
         "powershell"
       ],
+      "enum_clause_open": true,
       "observed_in_samples": false,
       "required": false,
       "scope": "command",
@@ -252,7 +261,7 @@
     ],
     "types_outside_documented_enum": []
   },
-  "spec_version": "unversioned-2026-10-01",
+  "spec_version": "unversioned-2026-12-16",
   "timeout_defaults": {
     "agent": 60,
     "command": 600,

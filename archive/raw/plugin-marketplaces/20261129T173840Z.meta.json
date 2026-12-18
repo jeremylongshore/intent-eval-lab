@@ -1,0 +1,12 @@
+{
+  "record": "20261129T173840Z",
+  "surface_id": "plugin-marketplaces",
+  "url": "https://code.claude.com/docs/en/plugins/marketplace-reference.md",
+  "fetched_at": "2026-11-29T17:38:40Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "4f38a9eda591e607aff74f79458e19d1738f20642199941c6d05805bd1dac189",
+  "bytes": 49648,
+  "body_stored": true,
+  "body_ref": "20261129T173840Z"
+}

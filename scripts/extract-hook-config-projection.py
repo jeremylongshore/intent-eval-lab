@@ -32,7 +32,16 @@ enum clauses additionally tolerates a literal "(default)" marker (the shell
 field: Accepts `"bash"` (default) or `"powershell"`); (3) enum tokens are
 stripped of surrounding double quotes (the doc backticks JSON string
 literals); (4) the section slicer is fence-aware — the hooks page embeds
-bash/json code fences whose comment lines start with '#'.
+bash/json code fences whose comment lines start with '#'; (5) the per-type
+timeout defaults are read from either documented layout — the inline
+"Defaults: " clause in the timeout row, or (captures from 2026-12-10) the
+opening sentence of the "#### Timeouts" section the row links to; (6) a row
+that describes values without declaring the set closed (the shell row since
+2026-12: 'The value `"bash"` runs ...') yields enum_candidates +
+enum_clause_open, never an enum; (7) a field documented in more than one
+handler-field table (onFailure, under command, http and mcp_tool) keeps
+every scope, joined with '|' in table order; tables that disagree on such a
+field exit 2.
 
 Provenance rule (conservative by construction): a handler field the page
 documents is source "documented"; a field used in samples but absent from
@@ -101,6 +110,16 @@ _NESTING_SENTENCE = "The configuration has three levels of nesting:"
 _FIVE_TYPES_SENTENCE = "There are five types:"
 _NO_MATCHER_CELL = "no matcher support"
 _DEFAULTS_MARKER = "Defaults: "
+# Since the 2026-12-10 capture the timeout row no longer states the defaults
+# inline: it links to a dedicated "#### Timeouts" section whose opening sentence
+# carries the same per-handler-type values.
+_TIMEOUTS_HEADING = "#### Timeouts"
+_TIMEOUTS_LINK = "[Timeouts](#timeouts)"
+_TIMEOUTS_SENTENCE = "By default, "
+_TIMEOUT_PART_SPLIT = re.compile(r", (?:and )?(?=an? `)")
+_TIMEOUT_PART = re.compile(
+    r"an? (`[a-z_]+`(?:, `[a-z_]+`)*(?:,? or `[a-z_]+`)?) hook (?:can run )?for (\d+)(?: seconds)?"
+)
 _EXPECTED_COLUMNS = ["Field", "Required", "Description"]
 _CELL_SPLIT = re.compile(r"(?<!\\)\|")
 _BACKTICK = re.compile(r"`([^`]+)`")
@@ -203,6 +222,28 @@ def _enum_from_description(desc: str) -> list[str] | None:
     return None
 
 
+_VALUE_MARKER = "The value "
+_QUOTED_LITERAL = re.compile(r'`"([^`"]+)"`')
+
+
+def _value_candidates(desc: str) -> list[str] | None:
+    """Open value clause -> candidate values, or None.
+
+    Since the 2026-12 captures the `shell` row no longer says 'Accepts `"bash"`
+    or `"powershell"`'; it describes each value in a sentence that opens 'The
+    value `"bash"` runs ...'. That sentence names values without declaring the
+    set closed, so it must not become an `enum` - but recording nothing would
+    render a later added or removed value invisible to the field-level diff.
+    The quoted string literals in that one sentence are recorded as candidates
+    instead (the split the agent-definition projection already makes)."""
+    idx = desc.find(_VALUE_MARKER)
+    if idx == -1:
+        return None
+    sentence, _, _ = desc[idx:].partition(". ")
+    tokens = list(dict.fromkeys(_QUOTED_LITERAL.findall(sentence)))
+    return tokens if len(tokens) >= 2 else None
+
+
 def _field_rows(section: list[str], what: str, scope: str) -> dict[str, dict[str, Any]]:
     """One handler-field table -> {field: {required, scope, source, enum?}}.
     The Required column carries lowercase yes/no on this page (059 deviation)."""
@@ -222,17 +263,38 @@ def _field_rows(section: list[str], what: str, scope: str) -> dict[str, dict[str
         enum = _enum_from_description(desc)
         if enum:
             entry["enum"] = enum
+        else:
+            candidates = _value_candidates(desc)
+            if candidates:
+                entry["enum_candidates"] = candidates
+                entry["enum_clause_open"] = True
         fields[field] = entry
     return fields
 
 
-def _timeout_defaults(desc: str) -> dict[str, int]:
+def _merge_field_table(fields: dict[str, dict[str, Any]], table: dict[str, dict[str, Any]]) -> None:
+    """Fold one handler-field table into the merged field map.
+
+    A field documented in more than one table (first seen 2026-11:
+    `onFailure` under command, http and mcp_tool) keeps every scope, joined
+    with '|' in table order. A plain dict.update would keep only the last
+    table and record a three-handler field as mcp_tool-only. Tables that
+    disagree on anything but scope (requiredness, value set) are a shape this
+    projection cannot state in one entry: exit 2, never a silent pick."""
+    for field, entry in table.items():
+        seen = fields.get(field)
+        if seen is None:
+            fields[field] = entry
+            continue
+        if {k: v for k, v in seen.items() if k != "scope"} != {k: v for k, v in entry.items() if k != "scope"}:
+            print(f"ERROR: handler field {field!r} is documented differently in two tables ({seen['scope']} vs {entry['scope']})", file=sys.stderr)
+            sys.exit(2)
+        seen["scope"] = f"{seen['scope']}|{entry['scope']}"
+
+
+def _inline_timeout_defaults(desc: str, idx: int) -> dict[str, int]:
     """'Defaults: 600 for `command`, `http`, and `mcp_tool`; 30 for `prompt`;
     60 for `agent`.' -> {handler type: seconds}."""
-    idx = desc.find(_DEFAULTS_MARKER)
-    if idx == -1:
-        print(f"ERROR: {_DEFAULTS_MARKER!r} anchor not found in the timeout row", file=sys.stderr)
-        sys.exit(2)
     clause = desc[idx + len(_DEFAULTS_MARKER) :]
     stop = clause.find(".")
     if stop != -1:
@@ -246,6 +308,58 @@ def _timeout_defaults(desc: str) -> dict[str, int]:
         for token in _BACKTICK.findall(m.group(2)):
             defaults[_strip_quotes(token)] = int(m.group(1))
     return defaults
+
+
+def _section_timeout_defaults(lines: list[str]) -> dict[str, int]:
+    """'By default, a `command`, `http`, or `mcp_tool` hook can run for 600
+    seconds, a `prompt` hook for 30, and an `agent` hook for 60.' (the opening
+    sentence of the Timeouts section) -> {handler type: seconds}.
+
+    Every part of the sentence must parse and no handler type may be stated
+    twice: a reworded sentence is an anchor failure (exit 2), never a partial
+    answer a diff could mistake for a changed default."""
+    section = _section(lines, _TIMEOUTS_HEADING, ("## ", "### ", "#### "))
+    mask = _fence_mask(section)
+    sentences = [ln for ln, fenced in zip(section, mask, strict=True) if not fenced and ln.startswith(_TIMEOUTS_SENTENCE)]
+    if len(sentences) != 1:
+        print(
+            f"ERROR: expected exactly one {_TIMEOUTS_SENTENCE!r} sentence in the Timeouts section, found {len(sentences)}",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+    clause, closed, _ = sentences[0][len(_TIMEOUTS_SENTENCE) :].partition(". ")
+    if not closed and clause.endswith("."):
+        clause = clause[:-1]
+    defaults: dict[str, int] = {}
+    for part in _TIMEOUT_PART_SPLIT.split(clause):
+        m = _TIMEOUT_PART.fullmatch(part)
+        if not m:
+            print(f"ERROR: unparseable timeout-defaults part in the Timeouts section: {part!r}", file=sys.stderr)
+            sys.exit(2)
+        for token in _BACKTICK.findall(m.group(1)):
+            if token in defaults:
+                print(f"ERROR: handler type {token!r} stated twice in the Timeouts section defaults", file=sys.stderr)
+                sys.exit(2)
+            defaults[token] = int(m.group(2))
+    return defaults
+
+
+def _timeout_defaults(desc: str, lines: list[str]) -> dict[str, int]:
+    """Per-handler-type timeout defaults, from whichever of the two documented
+    layouts the page uses: the inline 'Defaults: ' clause in the timeout row, or
+    a timeout row that links to the Timeouts section. A row carrying neither is
+    an anchor failure (exit 2)."""
+    idx = desc.find(_DEFAULTS_MARKER)
+    if idx != -1:
+        return _inline_timeout_defaults(desc, idx)
+    if _TIMEOUTS_LINK not in desc:
+        print(
+            f"ERROR: {_DEFAULTS_MARKER!r} anchor not found in the timeout row, and the row does not link to "
+            f"{_TIMEOUTS_LINK}",
+            file=sys.stderr,
+        )
+        sys.exit(2)
+    return _section_timeout_defaults(lines)
 
 
 def _strip_markup(cell: str) -> str:
@@ -311,13 +425,15 @@ def extract_reference_doc(doc_path: str) -> dict[str, Any]:
         sys.exit(2)
 
     # 6. The five handler-field tables.
-    fields = _field_rows(_section(lines, _COMMON_HEADING, ("## ", "### ", "#### ")), "Common fields", "common")
-    fields.update(_field_rows(_section(lines, _COMMAND_HEADING, ("## ", "### ", "#### ")), "Command hook fields", "command"))
-    fields.update(_field_rows(_section(lines, _HTTP_HEADING, ("## ", "### ", "#### ")), "HTTP hook fields", "http"))
-    fields.update(_field_rows(_section(lines, _MCP_HEADING, ("## ", "### ", "#### ")), "MCP tool hook fields", "mcp_tool"))
-    fields.update(
-        _field_rows(_section(lines, _PROMPT_AGENT_HEADING, ("## ", "### ", "#### ")), "Prompt and agent hook fields", "prompt-agent")
-    )
+    fields: dict[str, dict[str, Any]] = {}
+    for heading, what, scope in (
+        (_COMMON_HEADING, "Common fields", "common"),
+        (_COMMAND_HEADING, "Command hook fields", "command"),
+        (_HTTP_HEADING, "HTTP hook fields", "http"),
+        (_MCP_HEADING, "MCP tool hook fields", "mcp_tool"),
+        (_PROMPT_AGENT_HEADING, "Prompt and agent hook fields", "prompt-agent"),
+    ):
+        _merge_field_table(fields, _field_rows(_section(lines, heading, ("## ", "### ", "#### ")), what, scope))
     if "timeout" not in fields:
         print("ERROR: the common-fields table lost its timeout row", file=sys.stderr)
         sys.exit(2)
@@ -341,7 +457,7 @@ def extract_reference_doc(doc_path: str) -> dict[str, Any]:
             "no_matcher_support_events": sorted(no_matcher),
             "regex_fallback_documented": regex_fallback,
         },
-        "timeout_defaults": _timeout_defaults(timeout_desc),
+        "timeout_defaults": _timeout_defaults(timeout_desc, lines),
     }
 
 
@@ -557,23 +673,20 @@ KERNEL_EXPECTATIONS = {
     "matcher_min_length": 1,  # kernel requires an explicit non-empty matcher
 }
 
-# The expected finding sets for the CURRENT capture (hooks.md @ sha 94e33cf5…, re-vendored 2026-10-01,
-# + 4 claude-plugins-official samples @ eb1510e1). A re-capture that shifts
-# either set fails the self-test loud; a human reconciles (and only a human
-# ever promotes anything into the kernel).
+# Exact findings for the reference pinned by vendor-meta.json and the independently pinned samples.
 EXPECTED_AGREEMENTS = [
     "type-enum-exact-5-handler-kinds",
     "command-required-for-command-handlers-both-sides",
     "samples-corroborate:events-and-types-within-documented-enums",
 ]
 EXPECTED_DIVERGENCES = [
-    # Since the 2026-10-01 re-vendor: three documented events the kernel's closed
-    # enum (30 values) rejects. A kernel fold, tracked separately; never fixed here.
-    "event-enum:doc-events-kernel-rejects:DirectoryAdded,PostModelSwitch,PreModelSwitch",
+    # The reference includes additional events beyond the kernel's closed enum.
+    # Changes to the kernel are tracked separately.
+    "event-enum:doc-events-kernel-rejects:DirectoryAdded,Interrupt,PostModelSwitch,PreModelSwitch,PreSkillShellCommand",
     "shape:kernel-flattens-3-level-nesting-to-single-hook-entry-carrying-event-and-matcher",
     "matcher:doc-allows-omit-empty-star-match-all;kernel-requires-explicit-non-empty",
     "doc-handler-fields-not-in-kernel:allowedEnvVars,args,async,asyncRewake,headers,if,"
-    "input,model,once,prompt,server,shell,statusMessage,timeout,tool,url",
+    "input,model,onFailure,once,prompt,server,shell,statusMessage,timeout,tool,url",
     "kernel-only-fields-not-documented-upstream:metadata",
     "per-type-required-fields:kernel-models-command-handler-only;unmodeled-required:prompt,server,tool,url",
     "samples:handler-fields-outside-documented-set:rewakeMessage,rewakeSummary",
@@ -643,7 +756,7 @@ def kernel_cross_check(projection: dict[str, Any]) -> tuple[list[str], list[str]
         divergences.append("kernel-only-fields-not-documented-upstream:" + ",".join(kernel_only))
 
     unmodeled_required = sorted(
-        f for f, e in fields.items() if e["required"] and e["scope"] not in ("common", "command")
+        f for f, e in fields.items() if e["required"] and not set(e["scope"].split("|")) & {"common", "command"}
     )
     if unmodeled_required:
         divergences.append(
@@ -660,6 +773,11 @@ def kernel_cross_check(projection: dict[str, Any]) -> tuple[list[str], list[str]
 
 
 # ── Deterministic offline self-test ──────────────────────────────────────────
+
+_FIXTURE_TIMEOUT_ROW = (
+    "| `timeout` | no | Seconds before canceling. Defaults: 600 for `command`, `http`, and `mcp_tool`; "
+    "30 for `prompt`; 60 for `agent`. Some events lower it |"
+)
 
 _FIXTURE_DOC = """# Fixture hooks reference
 
@@ -836,6 +954,95 @@ def cmd_self_test(vendor_dir: str) -> int:
             m["timeout_defaults"] == {"agent": 60, "command": 600, "http": 600, "mcp_tool": 600, "prompt": 30},
         )
 
+        # The second documented timeout layout: the row links to a Timeouts
+        # section whose opening sentence states the defaults.
+        def extract_variant(text: str) -> dict[str, Any]:
+            with open(doc_path, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            return extract_reference_doc(doc_path)
+
+        def exits_2(text: str) -> bool:
+            try:
+                extract_variant(text)
+            except SystemExit as exc:
+                return exc.code == 2
+            return False
+
+        linked_row = "| `timeout` | no | Seconds before canceling. See [Timeouts](#timeouts) for the defaults and for async hooks |"
+        sentence = (
+            "By default, a `command`, `http`, or `mcp_tool` hook can run for 600 seconds, "
+            "a `prompt` hook for 30, and an `agent` hook for 60. To change a hook's limit, set its `timeout` field."
+        )
+        section_doc = _FIXTURE_DOC.replace(_FIXTURE_TIMEOUT_ROW, linked_row).replace(
+            "Nothing here.\n", "#### Timeouts\n\n```text\nBy default, a fenced decoy\n```\n\n" + sentence + "\n"
+        )
+        check("fixture doc: both timeout layouts present in the fixture set", section_doc != _FIXTURE_DOC and linked_row in section_doc)
+        check(
+            "fixture doc: timeout defaults read from the linked Timeouts section (fenced decoy skipped)",
+            extract_variant(section_doc)["timeout_defaults"] == {"agent": 60, "command": 600, "http": 600, "mcp_tool": 600, "prompt": 30},
+        )
+        check(
+            "fixture doc: a changed default in the Timeouts section is reported, not masked",
+            extract_variant(section_doc.replace("a `prompt` hook for 30", "a `prompt` hook for 45"))["timeout_defaults"]["prompt"] == 45,
+        )
+        check(
+            "fixture doc: timeout row with neither layout exits 2",
+            exits_2(_FIXTURE_DOC.replace(_FIXTURE_TIMEOUT_ROW, "| `timeout` | no | Seconds before canceling |")),
+        )
+        check("fixture doc: linked row without a Timeouts section exits 2", exits_2(_FIXTURE_DOC.replace(_FIXTURE_TIMEOUT_ROW, linked_row)))
+        check(
+            "fixture doc: reworded Timeouts sentence exits 2",
+            exits_2(section_doc.replace("a `prompt` hook for 30", "prompt hooks get half a minute")),
+        )
+        check(
+            "fixture doc: handler type stated twice in the Timeouts sentence exits 2",
+            exits_2(section_doc.replace("an `agent` hook for 60", "an `prompt` hook for 60")),
+        )
+        check("fixture doc: two Timeouts sentences exit 2", exits_2(section_doc.replace(sentence, sentence + "\n\n" + sentence)))
+
+        # An open value clause yields candidates; a closed 'Accepts' clause stays an enum.
+        open_shell = _FIXTURE_DOC.replace(
+            'Accepts `"bash"` (default) or `"powershell"`.',
+            'The value `"bash"` runs the command in `sh`, and `"powershell"` runs it in PowerShell. Defaults to `"bash"`.',
+        )
+        shell = extract_variant(open_shell)["handler_fields"]["shell"]
+        check(
+            "fixture doc: open value clause recorded as enum_candidates, never enum",
+            open_shell != _FIXTURE_DOC
+            and "enum" not in shell
+            and shell.get("enum_candidates") == ["bash", "powershell"]
+            and shell.get("enum_clause_open") is True,
+        )
+        check(
+            "fixture doc: closed clauses carry no candidates",
+            all("enum_candidates" not in e and "enum_clause_open" not in e for e in m["handler_fields"].values()),
+        )
+
+        # A field documented in several handler tables keeps every scope; tables
+        # that disagree on it are an unstateable shape, not a last-table-wins pick.
+        url_row = "| `url` | yes | URL to send the POST request to |"
+        server_row = "| `server` | yes | Name of a configured MCP server |"
+        shared_row = '| `onFailure` | no | `"continue"` or `"block"` |'
+        shared = extract_variant(
+            _FIXTURE_DOC.replace(url_row, url_row + "\n" + shared_row).replace(server_row, server_row + "\n" + shared_row)
+        )["handler_fields"]
+        check(
+            "fixture doc: a field in two handler tables keeps both scopes",
+            url_row in _FIXTURE_DOC and server_row in _FIXTURE_DOC and shared.get("onFailure", {}).get("scope") == "http|mcp_tool",
+        )
+        check(
+            "fixture doc: single-table fields keep a single scope",
+            all("|" not in e["scope"] for f, e in shared.items() if f != "onFailure"),
+        )
+        check(
+            "fixture doc: a field documented differently in two tables exits 2",
+            exits_2(
+                _FIXTURE_DOC.replace(url_row, url_row + "\n" + shared_row).replace(
+                    server_row, server_row + "\n" + shared_row.replace("| no |", "| yes |")
+                )
+            ),
+        )
+
         sample_paths = []
         for i, sample in enumerate((_FIXTURE_SAMPLE_A, _FIXTURE_SAMPLE_B)):
             p = os.path.join(tmp, f"s{i}.hooks.json")
@@ -869,10 +1076,25 @@ def cmd_self_test(vendor_dir: str) -> int:
     check("committed projection is fresh (--check)", cmd_check(vendor_dir) == 0)
     projection = build_projection(vendor_dir)
     fields = projection["handler_fields"]
-    check("real capture: 33 documented lifecycle events", projection["events"]["count"] == 33)
     check(
-        "real capture: 18 documented handler fields (6 required)",
-        len(fields) == 18 and len([f for f, e in fields.items() if e["required"]]) == 6,
+        "real capture: 35 documented lifecycle events, Interrupt among them",
+        projection["events"]["count"] == 35 and "Interrupt" in projection["events"]["enum"],
+    )
+    check(
+        "real capture: timeout defaults read from the Timeouts section",
+        projection["timeout_defaults"] == {"agent": 60, "command": 600, "http": 600, "mcp_tool": 600, "prompt": 30},
+    )
+    check(
+        "real capture: shell values recorded as open-clause candidates, not a closed enum",
+        "enum" not in fields["shell"]
+        and fields["shell"].get("enum_candidates") == ["bash", "powershell"]
+        and fields["shell"].get("enum_clause_open") is True,
+    )
+    check(
+        "real capture: 19 documented handler fields (6 required), onFailure under all three tables that document it",
+        len(fields) == 19
+        and fields["onFailure"]["scope"] == "command|http|mcp_tool"
+        and len([f for f, e in fields.items() if e["required"]]) == 6,
     )
     check(
         "real capture: provenance rule — rewake fields observed-in-samples only",

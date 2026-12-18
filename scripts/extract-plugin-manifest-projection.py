@@ -618,10 +618,7 @@ KERNEL_EXPECTATIONS = {
     "name_max_length": 64,  # kernel-imposed cap; the doc states no length limit
 }
 
-# The expected finding sets for the CURRENT capture (plugins-reference.md @
-# sha bbb4618e… + 5 claude-plugins-official samples @ eb1510e1). A re-capture
-# that shifts either set fails the self-test loud; a human reconciles (and
-# only a human ever promotes anything into the kernel).
+# Exact findings for the reference pinned by vendor-meta.json and the independently pinned samples.
 EXPECTED_AGREEMENTS = [
     "name-only-required-both-sides",
     "field-type:description",
@@ -635,13 +632,10 @@ EXPECTED_AGREEMENTS = [
     "samples-corroborate:no-observed-only-fields",
 ]
 EXPECTED_DIVERGENCES = [
-    "component-paths:kernel-models-only-commands;missing:agents,channels,"
-    "dependencies,experimental.evals,experimental.monitors,experimental.themes,hooks,lspServers,"
-    "mcpServers,outputStyles,skills,userConfig,workflows",
-    "commands-type:kernel-narrows-string|array-to-array",
-    "metadata-fields-not-in-kernel:$schema,defaultEnabled,displayName",
-    # "kernel-only-fields-not-documented-upstream:metadata" RETIRED 2026-10-01:
-    # upstream now documents `metadata`, so the kernel field is no longer kernel-only.
+    "commands-type:kernel-narrows-Path, array of paths, or object-to-array",
+    "unified-table-fields-not-in-kernel:$schema,agents,channels,defaultEnabled,dependencies,displayName,documentationUrl,"
+    "engines,experimental,experimental.evals,experimental.monitors,experimental.themes,hooks,icon,lspServers,mcpServers,"
+    "network,outputStyles,privacyPolicyUrl,skills,supportUrl,termsOfServiceUrl,types,userConfig,workflows",
     "name-maxlength:kernel-64-cap-not-documented-upstream",
 ]
 
@@ -661,13 +655,14 @@ def kernel_cross_check(projection: dict[str, Any]) -> tuple[list[str], list[str]
         divergences.append("required-set:mismatch")
 
     for field in ("description", "homepage", "keywords", "license", "repository", "version"):
-        if fields.get(field, {}).get("type") == k["field_types"][field]:
+        doc_type = fields.get(field, {}).get("type", "").lower()
+        if doc_type == k["field_types"][field] or (field == "keywords" and doc_type == "array of strings" and k["field_types"][field] == "array"):
             agreements.append(f"field-type:{field}")
         else:
             divergences.append(f"field-type:{field}")
 
     if (
-        fields.get("author", {}).get("type") == "object"
+        fields.get("author", {}).get("type", "").lower() == "object"
         and k["author_subfields"] == ["email", "name", "url"]
         and set(samples["author_subfields_observed"]) <= set(k["author_subfields"])
     ):
@@ -702,6 +697,10 @@ def kernel_cross_check(projection: dict[str, Any]) -> tuple[list[str], list[str]
     missing_meta = sorted(metadata_fields - set(k["properties"]))
     if missing_meta:
         divergences.append("metadata-fields-not-in-kernel:" + ",".join(missing_meta))
+
+    unified_only = sorted(f for f, entry in fields.items() if entry.get("table") == "fields" and f not in k["properties"])
+    if unified_only:
+        divergences.append("unified-table-fields-not-in-kernel:" + ",".join(unified_only))
 
     kernel_only = sorted(set(k["properties"]) - set(fields))
     if kernel_only:
@@ -843,7 +842,7 @@ def cmd_self_test(vendor_dir: str) -> int:
     check("committed projection is fresh (--check)", cmd_check(vendor_dir) == 0)
     projection = build_projection(vendor_dir)
     fields = projection["manifest"]["fields"]
-    check("real capture: 26 documented fields (1 required + 11 metadata + 14 component-path)", len([f for f, e in fields.items() if e["source"] == "documented"]) == 26)
+    check("real capture: 35 unified-table fields; only name is required", len([f for f, e in fields.items() if e["source"] == "documented" and e["table"] == "fields"]) == 35 and [f for f, e in fields.items() if e["required"]] == ["name"])
     check("real capture: every sample field is documented (provenance rule holds)", projection["samples"]["fields_observed_not_documented"] == [])
     check("real capture: no wall-clock keys in projection", "fetched_at" not in render(projection) and "generated" not in render(projection))
 
