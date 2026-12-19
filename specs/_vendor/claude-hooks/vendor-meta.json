@@ -1,7 +1,7 @@
 {
   "surface_id": "claude-hooks",
-  "sha256": "94e33cf5e328fb21343332d39fe2093becb27bf9e93b8c3601b2787468eea839",
-  "bytes": 248712,
-  "updated_at": "2026-10-01T09:24:14Z",
-  "source_raw_record": "archive/raw/claude-hooks/20261001T092414Z.meta.json"
+  "sha256": "0fd22f67c5a2f98e0f008beb18b2618d11f4cdee2b639833acec7c920688650e",
+  "bytes": 306243,
+  "updated_at": "2026-12-18T09:11:48Z",
+  "source_raw_record": "archive/raw/claude-hooks/20261218T091148Z.meta.json"
 }
