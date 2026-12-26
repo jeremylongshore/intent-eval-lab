@@ -1,0 +1,12 @@
+{
+  "record": "20261224T091205Z",
+  "surface_id": "plugins-reference",
+  "url": "https://code.claude.com/docs/en/plugins/manifest-reference.md",
+  "fetched_at": "2026-12-24T09:12:05Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "498164f808f09889350f9ee80147357c6a21a23d74be58c252045aadce7e0dd2",
+  "bytes": 44399,
+  "body_stored": false,
+  "body_ref": "20261222T091250Z"
+}

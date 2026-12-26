@@ -1,7 +1,7 @@
 {
   "surface_id": "claude-code-changelog",
-  "sha256": "da05018aedf08212a86cb8c26aa88fa9676fbc3bda86ece9687c4c222bdcf6cc",
-  "bytes": 872057,
-  "updated_at": "2026-10-01T09:24:14Z",
-  "source_raw_record": "archive/raw/claude-code-changelog/20261001T092414Z.meta.json"
+  "sha256": "41c273f528b08b5d5528e87f5e6d8d93bfc62d5b9a9746b506e28a756debc294",
+  "bytes": 1732602,
+  "updated_at": "2026-12-24T09:12:05Z",
+  "source_raw_record": "archive/raw/claude-code-changelog/20261224T091205Z.meta.json"
 }

@@ -1,0 +1,12 @@
+{
+  "record": "20261215T091656Z",
+  "surface_id": "skills-releases",
+  "url": "https://github.com/anthropics/skills/releases.atom + commits/main.atom",
+  "fetched_at": "2026-12-15T09:16:56Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "34a3226745eb6fd6d0012de8a793014335dfea0d57f000c643cd1bd9cf3b129a",
+  "bytes": 32469,
+  "body_stored": true,
+  "body_ref": "20261215T091656Z"
+}

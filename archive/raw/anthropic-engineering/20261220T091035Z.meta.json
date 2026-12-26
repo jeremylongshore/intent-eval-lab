@@ -1,0 +1,12 @@
+{
+  "record": "20261220T091035Z",
+  "surface_id": "anthropic-engineering",
+  "url": "https://www.anthropic.com/engineering",
+  "fetched_at": "2026-12-20T09:10:35Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "cc06d74cd8e37cdde46f566567302a43c6996af3e75ae483420e4e733cb006d6",
+  "bytes": 349016,
+  "body_stored": true,
+  "body_ref": "20261220T091035Z"
+}
