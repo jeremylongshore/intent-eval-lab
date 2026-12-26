@@ -2,6 +2,7 @@
 
 /**
  * @category Common Types
+ * @TJS-type ["string", "number", "boolean", "null", "object", "array"]
  */
 export type JSONValue =
   string | number | boolean | null | JSONObject | JSONArray;
@@ -48,7 +49,7 @@ export const JSONRPC_VERSION = "2.0";
  * - Unless empty, MUST start and end with an alphanumeric character (`[a-z0-9A-Z]`).
  * - Interior characters may be alphanumeric, hyphens (`-`), underscores (`_`), or dots (`.`).
  *
- * @see [General fields: `_meta`](/specification/draft/basic/index#meta) for more details.
+ * @see [General fields: `_meta`](/specification/draft/basic/index#_meta) for more details.
  * @category Common Types
  */
 export type MetaObject = Record<string, unknown>;
@@ -57,7 +58,7 @@ export type MetaObject = Record<string, unknown>;
  * Extends {@link MetaObject} with additional request-specific fields. All key naming rules from `MetaObject` apply.
  *
  * @see {@link MetaObject} for key naming rules and reserved prefixes.
- * @see [General fields: `_meta`](/specification/draft/basic/index#meta) for more details.
+ * @see [General fields: `_meta`](/specification/draft/basic/index#_meta) for more details.
  * @category Common Types
  */
 export interface RequestMetaObject extends MetaObject {
@@ -114,7 +115,7 @@ export interface RequestMetaObject extends MetaObject {
  * Extends {@link MetaObject} with additional notification-specific fields. All key naming rules from `MetaObject` apply.
  *
  * @see {@link MetaObject} for key naming rules and reserved prefixes.
- * @see [General fields: `_meta`](/specification/draft/basic/index#meta) for more details.
+ * @see [General fields: `_meta`](/specification/draft/basic/index#_meta) for more details.
  * @category Common Types
  */
 export interface NotificationMetaObject extends MetaObject {
@@ -137,7 +138,7 @@ export interface NotificationMetaObject extends MetaObject {
  * Extends {@link MetaObject} with additional result-specific fields. All key naming rules from `MetaObject` apply.
  *
  * @see {@link MetaObject} for key naming rules and reserved prefixes.
- * @see [General fields: `_meta`](/specification/draft/basic/index#meta) for more details.
+ * @see [General fields: `_meta`](/specification/draft/basic/index#_meta) for more details.
  * @category Common Types
  */
 export interface ResultMetaObject extends MetaObject {
@@ -334,6 +335,9 @@ export interface ParseError extends Error {
  *
  * @see {@link https://www.jsonrpc.org/specification#error_object | JSON-RPC 2.0 Error Object}
  *
+ * @example Missing method
+ * {@includeCode ./examples/InvalidRequestError/missing-method.json}
+ *
  * @category Errors
  */
 export interface InvalidRequestError extends Error {
@@ -363,20 +367,19 @@ export interface MethodNotFoundError extends Error {
  *
  * In MCP, this error is returned in various contexts when request parameters fail validation:
  *
- * - **Tools**: Unknown tool name or invalid tool arguments
+ * - **Tools**: Unknown tool name, or a request that does not satisfy the `CallToolRequest` schema. Invalid tool arguments are instead reported as tool execution errors, with `isError` set to true
  * - **Prompts**: Unknown prompt name or missing required arguments
  * - **Pagination**: Invalid or expired cursor values
- * - **Logging**: Invalid log level
- * - **Elicitation**: Server requests an elicitation mode not declared in client capabilities
- * - **Sampling**: Missing tool result or tool results mixed with other content
+ * - **Logging** (deprecated): Invalid log level
+ * - **Sampling** (deprecated): Missing tool result or tool results mixed with other content
  *
  * @see {@link https://www.jsonrpc.org/specification#error_object | JSON-RPC 2.0 Error Object}
  *
  * @example Unknown tool
  * {@includeCode ./examples/InvalidParamsError/unknown-tool.json}
  *
- * @example Invalid tool arguments
- * {@includeCode ./examples/InvalidParamsError/invalid-tool-arguments.json}
+ * @example Malformed tool call
+ * {@includeCode ./examples/InvalidParamsError/malformed-tool-call.json}
  *
  * @example Unknown prompt
  * {@includeCode ./examples/InvalidParamsError/unknown-prompt.json}
@@ -595,7 +598,8 @@ export interface InputRequiredResult extends Result {
 }
 
 /* Request parameter type that includes input responses and request state.
- * These parameters may be included in any client-initiated request.
+ * These parameters may be included in `prompts/get`, `resources/read`, and
+ * `tools/call` requests.
  */
 export interface InputResponseRequestParams extends RequestParams {
   /* New field to carry the responses for the server's requests from the
@@ -849,7 +853,7 @@ export interface ServerCapabilities {
      */
     subscribe?: boolean;
     /**
-     * Whether this server supports notifications for changes to the resource list.
+     * Whether this server supports notifications for changes to the resource list or the resource template list.
      */
     listChanged?: boolean;
   };
@@ -884,6 +888,12 @@ export interface ServerCapabilities {
 
 /**
  * An optionally-sized icon that can be displayed in a user interface.
+ *
+ * @example Sized PNG icon
+ * {@includeCode ./examples/Icon/sized-png-icon.json}
+ *
+ * @example Scalable SVG icon for dark theme
+ * {@includeCode ./examples/Icon/scalable-svg-icon-for-dark-theme.json}
  *
  * @category Common Types
  */
@@ -970,6 +980,9 @@ export interface BaseMetadata {
 
 /**
  * Describes the MCP implementation.
+ *
+ * @example Server implementation with icon
+ * {@includeCode ./examples/Implementation/server-implementation-with-icon.json}
  *
  * @category `server/discover`
  */
@@ -1246,7 +1259,7 @@ export interface ReadResourceResultResponse extends JSONRPCResultResponse {
 }
 
 /**
- * An optional notification from the server to the client, informing it that the list of resources it can read from has changed. This is only delivered on a {@link SubscriptionsListenRequest | subscriptions/listen} stream when the client requested it via the `resourcesListChanged` filter field.
+ * An optional notification from the server to the client, informing it that the list of resources or resource templates it can read from has changed. This is only delivered on a {@link SubscriptionsListenRequest | subscriptions/listen} stream when the client requested it via the `resourcesListChanged` filter field.
  *
  * @example Resources list changed
  * {@includeCode ./examples/ResourceListChangedNotification/resources-list-changed.json}
@@ -1476,6 +1489,9 @@ export interface Resource extends BaseMetadata, Icons {
 /**
  * A template description for resources available on the server.
  *
+ * @example File resource template with annotations
+ * {@includeCode ./examples/ResourceTemplate/file-resource-template-with-annotations.json}
+ *
  * @category `resources/templates/list`
  */
 export interface ResourceTemplate extends BaseMetadata, Icons {
@@ -1654,6 +1670,9 @@ export interface GetPromptResultResponse extends JSONRPCResultResponse {
 /**
  * A prompt or prompt template that the server offers.
  *
+ * @example Code review prompt with arguments
+ * {@includeCode ./examples/Prompt/code-review-prompt-with-arguments.json}
+ *
  * @category `prompts/list`
  */
 export interface Prompt extends BaseMetadata, Icons {
@@ -1672,6 +1691,9 @@ export interface Prompt extends BaseMetadata, Icons {
 
 /**
  * Describes an argument that a prompt can accept.
+ *
+ * @example Required argument with title
+ * {@includeCode ./examples/PromptArgument/required-argument-with-title.json}
  *
  * @category `prompts/list`
  */
@@ -1698,6 +1720,9 @@ export type Role = "user" | "assistant";
  *
  * This is similar to {@link SamplingMessage}, but also supports the embedding of
  * resources from the MCP server.
+ *
+ * @example User message with text content
+ * {@includeCode ./examples/PromptMessage/user-message-with-text-content.json}
  *
  * @category `prompts/get`
  */
@@ -1804,6 +1829,9 @@ export interface ListToolsResultResponse extends JSONRPCResultResponse {
  * @example Invalid tool input error
  * {@includeCode ./examples/CallToolResult/invalid-tool-input-error.json}
  *
+ * @example Missing required tool argument
+ * {@includeCode ./examples/CallToolResult/missing-required-argument-error.json}
+ *
  * @category `tools/call`
  */
 export interface CallToolResult extends Result {
@@ -1815,8 +1843,8 @@ export interface CallToolResult extends Result {
   /**
    * An optional JSON value that represents the structured result of the tool call.
    *
-   * This can be any JSON value (object, array, string, number, boolean, or null)
-   * that conforms to the tool's outputSchema if one is defined.
+   * This can be any JSON value (object, array, string, number, boolean, or null).
+   * If the tool defines an outputSchema, the value conforms to it unless `isError` is `true`.
    */
   structuredContent?: unknown;
 
@@ -1907,6 +1935,12 @@ export interface ToolListChangedNotification extends JSONRPCNotification {
  * Clients should never make tool use decisions based on `ToolAnnotations`
  * received from untrusted servers.
  *
+ * @example Read-only tool
+ * {@includeCode ./examples/ToolAnnotations/read-only-tool.json}
+ *
+ * @example Destructive, idempotent tool
+ * {@includeCode ./examples/ToolAnnotations/destructive-idempotent-tool.json}
+ *
  * @category `tools/list`
  */
 export interface ToolAnnotations {
@@ -1965,8 +1999,14 @@ export interface ToolAnnotations {
  * @example With no parameters
  * {@includeCode ./examples/Tool/with-no-parameters.json}
  *
+ * @example With a composition input schema
+ * {@includeCode ./examples/Tool/tool-with-composition-input-schema.json}
+ *
  * @example With output schema for structured content
  * {@includeCode ./examples/Tool/with-output-schema-for-structured-content.json}
+ *
+ * @example With an array output schema
+ * {@includeCode ./examples/Tool/tool-with-array-output-schema.json}
  *
  * @category `tools/list`
  */
@@ -1986,6 +2026,11 @@ export interface Tool extends BaseMetadata, Icons {
    * composition keywords (`oneOf`, `anyOf`, `allOf`, `not`), conditional keywords
    * (`if`/`then`/`else`), reference keywords (`$ref`, `$defs`, `$anchor`), and any other
    * standard validation or annotation keywords.
+   *
+   * When using composition keywords, declare `properties` at the schema root and keep the
+   * branches to presence assertions such as `required`. A subschema that fails on a type
+   * error is indistinguishable from one that does not apply, so type constraints placed
+   * inside `oneOf` branches are not enforced for whichever branch does not match.
    *
    * Property schemas may carry an `x-mcp-header` annotation to mirror the
    * argument value into an HTTP header on the Streamable HTTP transport. See
@@ -2140,15 +2185,17 @@ export interface CreateMessageRequestParams {
   metadata?: JSONObject;
   /**
    * Tools that the model may use during generation.
-   * The client MUST return an error if this field is provided but {@link ClientCapabilities.sampling.tools} is not declared.
+   * Servers MUST NOT provide this field unless the client declares {@link ClientCapabilities.sampling.tools}.
    */
   tools?: Tool[];
   /**
    * Controls how the model uses tools.
-   * The client MUST return an error if this field is provided but {@link ClientCapabilities.sampling.tools} is not declared.
+   * Servers MUST NOT provide this field unless the client declares {@link ClientCapabilities.sampling.tools}.
    * Default is `{ mode: "auto" }`.
    */
   toolChoice?: ToolChoice;
+
+  _meta?: MetaObject;
 }
 
 /**
@@ -2264,6 +2311,9 @@ export type SamplingMessageContentBlock =
 
 /**
  * Optional annotations for the client. The client can use annotations to inform how objects are used or displayed
+ *
+ * @example Annotations for user audience
+ * {@includeCode ./examples/Annotations/annotations-for-user-audience.json}
  *
  * @category Common Types
  */
@@ -2741,6 +2791,8 @@ export interface ListRootsRequest {
  */
 export interface ListRootsResult {
   roots: Root[];
+
+  _meta?: MetaObject;
 }
 
 /**
@@ -2808,6 +2860,8 @@ export interface ElicitRequestFormParams {
     };
     required?: string[];
   };
+
+  _meta?: MetaObject;
 }
 
 /**
@@ -2835,6 +2889,8 @@ export interface ElicitRequestURLParams {
    * @format uri
    */
   url: string;
+
+  _meta?: MetaObject;
 }
 
 /**
@@ -2859,8 +2915,8 @@ export interface ElicitRequest {
 }
 
 /**
- * Restricted schema definitions that only allow primitive types
- * without nested objects or arrays.
+ * Restricted schema definitions for strings, numbers, booleans, and enums,
+ * without nested objects. The only arrays allowed are multi-select enums.
  *
  * @category `elicitation/create`
  */
@@ -3126,6 +3182,9 @@ export type EnumSchema =
  * @example Input multiple fields
  * {@includeCode ./examples/ElicitResult/input-multiple-fields.json}
  *
+ * @example Input a fractional number
+ * {@includeCode ./examples/ElicitResult/input-fractional-number.json}
+ *
  * @example Accept URL mode (no content)
  * {@includeCode ./examples/ElicitResult/accept-url-mode-no-content.json}
  *
@@ -3144,8 +3203,18 @@ export interface ElicitResult {
    * The submitted form data, only present when action is `"accept"` and mode was `"form"`.
    * Contains values matching the requested schema.
    * Omitted for out-of-band mode responses.
+   *
+   * @TJS-type object
+   * @additionalProperties {
+   *   "anyOf": [
+   *     { "type": "array", "items": { "type": "string" } },
+   *     { "type": ["string", "number", "boolean"] }
+   *   ]
+   * }
    */
   content?: { [key: string]: string | number | boolean | string[] };
+
+  _meta?: MetaObject;
 }
 
 /* Client messages */
