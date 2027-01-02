@@ -1,0 +1,12 @@
+{
+  "record": "20261219T091025Z",
+  "surface_id": "claude-code-releases",
+  "url": "https://github.com/anthropics/claude-code/releases.atom",
+  "fetched_at": "2026-12-19T09:10:25Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "7e570c58f8f2a78ae5a5a6294d48f3a087b61028ed7c58869dacccf8232c6bb9",
+  "bytes": 185371,
+  "body_stored": true,
+  "body_ref": "20261219T091025Z"
+}

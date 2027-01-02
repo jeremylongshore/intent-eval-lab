@@ -1,0 +1,12 @@
+{
+  "record": "20261218T091148Z",
+  "surface_id": "claude-code-npm",
+  "url": "npm view @anthropic-ai/claude-code version",
+  "fetched_at": "2026-12-18T09:11:48Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "b42707a3e6784056428947182c236f9236273518f4b1c7a377d8eebfaf01fab5",
+  "bytes": 8,
+  "body_stored": true,
+  "body_ref": "20261218T091148Z"
+}

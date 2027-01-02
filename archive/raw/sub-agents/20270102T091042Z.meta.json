@@ -1,0 +1,12 @@
+{
+  "record": "20270102T091042Z",
+  "surface_id": "sub-agents",
+  "url": "https://code.claude.com/docs/en/sub-agents.md",
+  "fetched_at": "2027-01-02T09:10:42Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "1b612cc21c7646fc7866805043198fab524e9efca1b6cbfeac168f627c06de24",
+  "bytes": 113908,
+  "body_stored": false,
+  "body_ref": "20261229T091245Z"
+}

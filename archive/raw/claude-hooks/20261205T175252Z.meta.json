@@ -1,0 +1,12 @@
+{
+  "record": "20261205T175252Z",
+  "surface_id": "claude-hooks",
+  "url": "https://code.claude.com/docs/en/hooks.md",
+  "fetched_at": "2026-12-05T17:52:52Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "d06f1bbe0e142dd42488018f77fbcc423bce5643b81a454191edf095839b46f5",
+  "bytes": 299973,
+  "body_stored": true,
+  "body_ref": "20261205T175252Z"
+}

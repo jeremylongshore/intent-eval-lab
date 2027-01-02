@@ -1,0 +1,12 @@
+{
+  "record": "20261222T091250Z",
+  "surface_id": "claude-code-changelog",
+  "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+  "fetched_at": "2026-12-22T09:12:50Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "b3ba863e1b054b45cf0ac044c1df0164216bea6278453420f5cc370901a99191",
+  "bytes": 1732330,
+  "body_stored": true,
+  "body_ref": "20261222T091250Z"
+}

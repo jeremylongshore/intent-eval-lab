@@ -1,0 +1,12 @@
+{
+  "record": "20261229T091245Z",
+  "surface_id": "mcp-spec-docs",
+  "url": "https://modelcontextprotocol.io/specification/draft",
+  "fetched_at": "2026-12-29T09:12:45Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "447c24d6cc74e57ae23a9290b7544caf764475ae7a27dcbcee5603935b8dc5d2",
+  "bytes": 168415,
+  "body_stored": true,
+  "body_ref": "20261229T091245Z"
+}
