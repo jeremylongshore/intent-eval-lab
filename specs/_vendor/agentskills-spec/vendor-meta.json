@@ -1,7 +1,7 @@
 {
   "surface_id": "agentskills-spec",
-  "sha256": "4c649bdf0e0a51c9e215d9f91009ecdca05ee9d073edb6f37c20265bbd829e11",
-  "bytes": 7697,
-  "updated_at": "2026-09-29T09:23:10Z",
-  "source_raw_record": "archive/raw/agentskills-spec/20260929T092310Z.meta.json"
+  "sha256": "acbdc4d59714f24ec5a47031c9ea1e55c7f7074388406dbf5a11135f7d95b788",
+  "bytes": 8059,
+  "updated_at": "2026-12-11T09:15:59Z",
+  "source_raw_record": "archive/raw/agentskills-spec/20261211T091559Z.meta.json"
 }

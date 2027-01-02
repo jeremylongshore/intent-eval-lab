@@ -1,0 +1,12 @@
+{
+  "record": "20261225T091203Z",
+  "surface_id": "claude-slash-commands",
+  "url": "https://code.claude.com/docs/en/slash-commands.md",
+  "fetched_at": "2026-12-25T09:12:03Z",
+  "status": "FETCH_OK",
+  "http_code": 200,
+  "sha256": "d6488dd722900ad86c403c8e276a272e35220aab835ab2060ca97d9398c1a999",
+  "bytes": 109767,
+  "body_stored": false,
+  "body_ref": "20261222T091250Z"
+}

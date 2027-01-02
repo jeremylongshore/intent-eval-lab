@@ -1,0 +1,12 @@
+{
+  "record": "20261212T091426Z",
+  "surface_id": "claude-settings",
+  "url": "https://code.claude.com/docs/en/settings.md",
+  "fetched_at": "2026-12-12T09:14:26Z",
+  "status": "SHAPE_CHANGED",
+  "http_code": 200,
+  "sha256": "387cf0278f1b1b2787881392bea0ae60f63d051ad3053cf4d882e896eaa63913",
+  "bytes": 46229,
+  "body_stored": false,
+  "body_ref": "20261211T091559Z"
+}
